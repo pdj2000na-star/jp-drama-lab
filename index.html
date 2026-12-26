@@ -565,6 +565,43 @@
     color: #1A140B;
     border-color: #F5A623;
   }
+  .ep-nav-bar {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    gap: 6px;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .ep-arrow-btn {
+    height: 40px;
+    border-radius: 11px;
+    border: 1px solid rgba(255,255,255,.16);
+    background: #232734;
+    color: #E8EBF2;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ep-arrow-btn:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+  .ep-select {
+    height: 40px;
+    width: 100%;
+    border-radius: 11px;
+    border: 1px solid rgba(245,166,35,.45);
+    background: #1B1E28;
+    color: #F4F6FA;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 0 12px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -649,7 +686,7 @@
     </div>
 
     <div class="lines" id="linesList"></div>
-    <p class="note-disclaimer">외부 네트워크가 차단된 미니앱 환경이라, 음성은 내장 음성 오디오로 재생되고 유튜브 원본 영상은 위 버튼으로 바로 열 수 있어요.<br>EP.01(0:00~1:25 · Easy Japanese Drama: After Work) · EP.02(0:02~1:26 · Making Future Plans, 1 Dreams for the Future 章) · EP.03(0:05~2:44 · ごっこ倶楽部「帰る場所 2話」, 영상 2:46) 모두 원본 영상 화면의 실제 일본어 자막을 그대로 옮겼습니다.<br>EP.03 확인 타임스탬프: 0:07~0:09 · 0:12 · 0:14~0:16 · 0:19~0:20 · 1:03 · 1:11~1:12 · 1:13~1:20 · 1:33 · 1:40~1:43 · 1:56 · 2:13~2:19 · 2:20~2:24 · 2:34 · 2:40</p>
+    <p class="note-disclaimer">문장 카드 음성은 학습용 AI 음성으로 제작됐어요. 원본 영상은 위 플레이어에서 바로 재생할 수 있어요.</p>
   </section>
 
   <!-- TAB 2: Quiz -->
@@ -1150,24 +1187,55 @@ function updateStats(){
   progressFill.style.width = `${Math.round((epDone / epLines.length) * 100)}%`;
 }
 
+function selectEpisodeByIdx(idx){
+  if (idx < 0 || idx >= EPISODES.length || idx === currentEpIdx) return;
+  audioEl.pause();
+  playAll = false;
+  playAllBtn.textContent = "▶ 전체 연속 듣기";
+  currentIdx = -1;
+  currentEpIdx = idx;
+  if (typeof ytActiveSeg !== "undefined") ytActiveSeg = null;
+  renderAll();
+}
+
 function renderEpSwitcher(){
   epSwitcher.innerHTML = "";
-  EPISODES.forEach((ep, idx) => {
-    const b = document.createElement("button");
-    b.id = "epTab" + String(idx + 1).padStart(2, "0");
-    b.className = "ep-chip" + (idx === currentEpIdx ? " active" : "");
-    b.textContent = ep.label;
-    b.addEventListener("click", () => {
-      if (idx === currentEpIdx) return;
-      audioEl.pause();
-      playAll = false;
-      playAllBtn.textContent = "▶ 전체 연속 듣기";
-      currentIdx = -1;
-      currentEpIdx = idx;
-      renderAll();
-    });
-    epSwitcher.appendChild(b);
-  });
+  epSwitcher.className = "ep-nav-bar";
+
+  const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.className = "ep-arrow-btn";
+  prevBtn.textContent = "◀";
+  prevBtn.title = "이전 에피소드";
+  prevBtn.disabled = currentEpIdx <= 0;
+  prevBtn.addEventListener("click", () => selectEpisodeByIdx(currentEpIdx - 1));
+
+  const sel = document.createElement("select");
+  sel.className = "ep-select";
+  sel.setAttribute("aria-label", "에피소드 선택");
+  for (let i = EPISODES.length - 1; i >= 0; i--) {
+    const ep = EPISODES[i];
+    const doneCnt = ep.lines.filter(l => doneIds.has(l.id)).length;
+    const mark = doneCnt === ep.lines.length ? " ✓" : (doneCnt > 0 ? ` (${doneCnt}/${ep.lines.length})` : "");
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = `${ep.label}${mark}`;
+    if (i === currentEpIdx) opt.selected = true;
+    sel.appendChild(opt);
+  }
+  sel.addEventListener("change", () => selectEpisodeByIdx(Number(sel.value)));
+
+  const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.className = "ep-arrow-btn";
+  nextBtn.textContent = "▶";
+  nextBtn.title = "다음 에피소드";
+  nextBtn.disabled = currentEpIdx >= EPISODES.length - 1;
+  nextBtn.addEventListener("click", () => selectEpisodeByIdx(currentEpIdx + 1));
+
+  epSwitcher.appendChild(prevBtn);
+  epSwitcher.appendChild(sel);
+  epSwitcher.appendChild(nextBtn);
 }
 
 function renderHeader(){
@@ -1435,7 +1503,12 @@ renderAll();
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-const YT_TEST_VIDS = { ep03: "m-6ICNPjy3A" };
+const YT_TEST_VIDS = {
+  ep01: "FkX4A-ZLBrc",
+  ep02: "HLG7HxxwDJQ",
+  ep03: "m-6ICNPjy3A"
+};
+let ytLoadedVid = "m-6ICNPjy3A";
 let ytPlayer = null;
 let ytReady = false;
 let ytPendingKey = null;
@@ -1490,8 +1563,18 @@ function onYouTubeIframeAPIReady() {
   });
 }
 
-// EP.03 각 문장의 실제 영상 대사 [시작초, 끝초]
-const EP03_SEGS = {
+// EP.01(0~85s), EP.02(2~86s), EP.03(실제 확인 타임스탬프) 문장 구간 [시작초, 끝초]
+const ALL_SEGS = {
+  // EP.01 (After Work 0:00~1:25)
+  1: [1.0, 6.0], 2: [6.0, 12.0], 3: [12.0, 18.0], 4: [18.0, 24.0], 5: [24.0, 30.0],
+  6: [30.0, 36.0], 7: [36.0, 42.0], 8: [42.0, 48.0], 9: [48.0, 54.0], 10: [54.0, 60.0],
+  11: [60.0, 66.0], 12: [66.0, 72.0], 13: [72.0, 78.0], 14: [78.0, 85.0],
+  // EP.02 (Making Future Plans 0:02~1:26)
+  101: [2.0, 6.5], 102: [6.5, 11.5], 103: [11.5, 16.5], 104: [16.5, 21.0],
+  105: [21.0, 26.0], 106: [26.0, 31.0], 107: [31.0, 36.0], 108: [36.0, 41.0],
+  109: [41.0, 46.0], 110: [46.0, 51.0], 111: [51.0, 56.0], 112: [56.0, 61.0],
+  113: [61.0, 66.0], 114: [66.0, 71.0], 115: [71.0, 76.0], 116: [76.0, 81.0], 117: [81.0, 86.0],
+  // EP.03 (帰る場所 2話 확인 타임스탬프)
   201: [6.0, 10.5], 202: [11.0, 13.5], 203: [13.5, 17.0], 204: [18.0, 22.0],
   205: [62.0, 65.5], 206: [70.0, 73.0], 207: [72.5, 82.0], 208: [92.0, 96.0],
   209: [99.0, 104.5], 210: [115.0, 118.5], 211: [132.0, 140.0], 212: [139.5, 146.5],
@@ -1500,7 +1583,7 @@ const EP03_SEGS = {
 
 function syncYtToLine(line) {
   if (!ytReady || !ytPlayer || !line) return;
-  const seg = EP03_SEGS[line.id];
+  const seg = ALL_SEGS[line.id];
   if (!seg) { ytActiveSeg = null; return; }
   ytActiveSeg = seg;
   try {
@@ -1527,6 +1610,13 @@ function syncYtVideo(epKey) {
   card.classList.remove("hidden");
   if (!ytReady || !ytPlayer) { ytPendingKey = epKey; return; }
   ytPendingKey = null;
+  if (ytLoadedVid !== vid && ytPlayer.cueVideoById) {
+    ytLoadedVid = vid;
+    const startSec = epKey === "ep03" ? 5 : (epKey === "ep02" ? 2 : 0);
+    ytPlayer.cueVideoById({ videoId: vid, startSeconds: startSec });
+    const lb = document.getElementById("ytLoopSeg");
+    if (lb) lb.textContent = ytLoopOn ? "🔁 선택 문장 구간 반복 ON" : "🔁 선택 문장 구간 반복 OFF";
+  }
 }
 
 document.querySelectorAll("[data-ytspeed]").forEach(btn => {
