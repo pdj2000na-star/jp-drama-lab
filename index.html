@@ -507,6 +507,12 @@
   .drama-act-btn.done-on { background:rgba(52,211,153,.2); border-color:rgba(52,211,153,.6); color:#a7f3d0; }
   .compact-prog { display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); font-size:12px; font-weight:700; color:#fde68a; }
 
+
+.unified-prog-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;margin:10px 0;border-radius:12px;border:1px solid rgba(245,158,11,.35);background:rgba(255,255,255,.06);color:#f8efe2}
+.unified-prog-box.bottom{margin:14px 0 6px}
+.up-label{font-size:13px;font-weight:700;color:#d8cbb8}
+.up-val{font-size:14px;font-weight:800;color:#fbbf24}
+
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1C1E26">
@@ -639,7 +645,10 @@
           <p class="ep-meta" id="epMeta"></p>
         </div>
       </div>
-      <div class="compact-prog">진행 <span id="progressPctText">0 / 10</span></div>
+    </div>
+    <div class="unified-prog-box" id="progBoxTop">
+      <span class="up-label">학습 진행률</span>
+      <span class="up-val" id="progressPctText">0 / 10 (0%)</span>
     </div>
   </header>
 
@@ -692,6 +701,10 @@
     </div>
 
     <div class="lines" id="linesList"></div>
+    <div class="unified-prog-box bottom" id="progBoxBottom">
+      <span class="up-label">학습 진행률</span>
+      <span class="up-val" id="progressPctTextBottom">0 / 10 (0%)</span>
+    </div>
     <p class="note-disclaimer">문장 카드 음성은 학습용 AI 음성으로 제작됐어요. 원본 영상은 위 플레이어에서 바로 재생할 수 있어요.</p>
   </section>
 
@@ -1304,8 +1317,11 @@ function updateStats(){
   donePill.textContent = `${epDone} / ${epLines.length}`;
   const pct = Math.round((epDone / epLines.length) * 100);
   if (progressFill) progressFill.style.width = `${pct}%`;
+  const txt = `${epDone} / ${epLines.length} (${pct}%)`;
   const pTxt = document.getElementById("progressPctText");
-  if (pTxt) pTxt.textContent = `${epDone} / ${epLines.length} (${pct}%)`;
+  const pTxtB = document.getElementById("progressPctTextBottom");
+  if (pTxt) pTxt.textContent = txt;
+  if (pTxtB) pTxtB.textContent = txt;
 }
 
 function selectEpisodeByIdx(idx){
@@ -1789,13 +1805,27 @@ document.querySelectorAll("[data-ytspeed]").forEach(btn => {
 });
 document.getElementById("ytBack2").addEventListener("click", () => {
   if (ytReady && ytPlayer && ytPlayer.getCurrentTime) {
-    ytPlayer.seekTo(Math.max(0, ytPlayer.getCurrentTime() - 2), true);
+    const target = Math.max(0, ytPlayer.getCurrentTime() - 2);
+    window.__ytManualUntil = Date.now() + 3500;
+    if (ytActiveSeg && target < ytActiveSeg[0]) {
+      ytActiveSeg = [Math.floor(target), ytActiveSeg[1]];
+      const lb = document.getElementById("ytLoopSeg");
+      if (lb && ytLoopOn) lb.textContent = `🔁 선택 문장 구간 반복 ON (${ytActiveSeg[0]}s~${ytActiveSeg[1]}s)`;
+    }
+    ytPlayer.seekTo(target, true);
   }
 });
 document.getElementById("ytFwd2").addEventListener("click", () => {
   if (ytReady && ytPlayer && ytPlayer.getCurrentTime) {
     const dur = (ytPlayer.getDuration && ytPlayer.getDuration()) || 99999;
-    ytPlayer.seekTo(Math.min(dur, ytPlayer.getCurrentTime() + 2), true);
+    const target = Math.min(dur, ytPlayer.getCurrentTime() + 2);
+    window.__ytManualUntil = Date.now() + 3500;
+    if (ytActiveSeg && target >= ytActiveSeg[1]) {
+      ytActiveSeg = [ytActiveSeg[0], Math.ceil(target + 2)];
+      const lb = document.getElementById("ytLoopSeg");
+      if (lb && ytLoopOn) lb.textContent = `🔁 선택 문장 구간 반복 ON (${ytActiveSeg[0]}s~${ytActiveSeg[1]}s)`;
+    }
+    ytPlayer.seekTo(target, true);
   }
 });
 document.getElementById("ytTogglePlay").addEventListener("click", () => {
