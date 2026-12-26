@@ -492,6 +492,13 @@
     .wrap { padding: 24px 24px 40px; }
     .opts { display: grid; grid-template-columns: 1fr 1fr; }
   }
+
+  .progress-meta { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:12px; color:#d8cbb8; font-weight:600; }
+  .progress-bar { height:8px; margin-top:6px; }
+  .footer-btn-row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .footer-yt-link { display:inline-flex; align-items:center; justify-content:center; padding:11px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff; text-decoration:none; font-size:13.5px; font-weight:700; }
+  .footer-yt-link.hidden { display:none !important; }
+
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1C1E26">
@@ -623,19 +630,8 @@
           <p class="ep-title" id="epTitle"></p>
           <p class="ep-meta" id="epMeta"></p>
         </div>
-        <a class="yt-link" id="epLink01" href="https://www.youtube.com/watch?v=FkX4A-ZLBrc" target="_blank" rel="noopener">
-          ▶ 원본 드라마 영상
-        </a>
-        <a class="yt-link hidden" id="epLink02" href="https://www.youtube.com/watch?v=HLG7HxxwDJQ" target="_blank" rel="noopener">
-          ▶ 원본 드라마 영상
-        </a>
-        <a class="yt-link hidden" id="epLink03" href="https://www.youtube.com/watch?v=m-6ICNPjy3A" target="_blank" rel="noopener">
-          ▶ 원본 드라마 영상
-        </a>
-        <a class="yt-link hidden" id="epLink04" href="https://www.youtube.com/watch?v=58TE-rMWtOU" target="_blank" rel="noopener">
-          ▶ 원본 드라마 영상
-        </a>
       </div>
+      <div class="progress-meta"><span>학습 진행률</span><span id="progressPctText">0% · 0 / 10문장</span></div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
   </header>
@@ -680,7 +676,7 @@
         <button class="chip on" id="togFuri">후리가나</button>
         <button class="chip on" id="togPron">한글 발음</button>
         <button class="chip on" id="togKo">해석</button>
-        <button class="chip active" id="togNote">뉘앙스 해설</button>
+        <button class="chip on" id="togNote">뉘앙스 해설</button>
       </div>
       <div class="now-playing">
         <span id="statusText">문장을 탭하면 해당 대사만 바로 재생돼요.</span>
@@ -707,9 +703,13 @@
   </section>
 
   <div class="footer-cta">
-    <a class="prompt-link" href="prompt:일본어 드라마 랩에 다음 중급 일상 대화 에피소드(EP.04)도 만들어서 추가해줘.">
-      ✨ 다음 에피소드(EP.04) 추가 부탁하기
-    </a>
+    <div class="footer-btn-row" id="footerYtRow">
+      <a class="footer-yt-link hidden" id="epLink01" href="https://www.youtube.com/watch?v=FkX4A-ZLBrc" target="_blank" rel="noopener">유튜브에서 보기</a>
+      <a class="footer-yt-link hidden" id="epLink02" href="https://www.youtube.com/watch?v=HLG7HxxwDJQ" target="_blank" rel="noopener">유튜브에서 보기</a>
+      <a class="footer-yt-link hidden" id="epLink03" href="https://www.youtube.com/watch?v=m-6ICNPjy3A" target="_blank" rel="noopener">유튜브에서 보기</a>
+      <a class="footer-yt-link" id="epLink04" href="https://www.youtube.com/watch?v=58TE-rMWtOU" target="_blank" rel="noopener">유튜브에서 보기</a>
+      <a class="prompt-link" href="prompt:일본어 드라마 랩에 다음 에피소드(EP.05)도 만들어서 추가해줘.">✨ 다음 에피소드 추가 부탁하기</a>
+    </div>
   </div>
 </div>
 
@@ -1133,6 +1133,7 @@ const EPISODES = [
   },
   {
     key: "ep04",
+    label: "EP.04 ママったら 3話",
     badge: "EP.04",
     short: "ママったら 3話",
     title: "ママったら 3話 · ごっこ倶楽部 (실제 배우 숏드라마)",
@@ -1294,7 +1295,10 @@ function updateStats(){
   const epDone = epLines.filter(l => doneIds.has(l.id)).length;
   xpPill.textContent = `XP ${xp}`;
   donePill.textContent = `${epDone} / ${epLines.length}`;
-  progressFill.style.width = `${Math.round((epDone / epLines.length) * 100)}%`;
+  const pct = Math.round((epDone / epLines.length) * 100);
+  progressFill.style.width = `${pct}%`;
+  const pTxt = document.getElementById("progressPctText");
+  if (pTxt) pTxt.textContent = `${pct}% · ${epDone} / ${epLines.length}문장`;
 }
 
 function selectEpisodeByIdx(idx){
