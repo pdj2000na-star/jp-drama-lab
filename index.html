@@ -632,6 +632,9 @@
         <a class="yt-link hidden" id="epLink03" href="https://www.youtube.com/watch?v=m-6ICNPjy3A" target="_blank" rel="noopener">
           ▶ 원본 드라마 영상
         </a>
+        <a class="yt-link hidden" id="epLink04" href="https://www.youtube.com/watch?v=58TE-rMWtOU" target="_blank" rel="noopener">
+          ▶ 원본 드라마 영상
+        </a>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
@@ -1127,6 +1130,112 @@ const EPISODES = [
       { q: "5. 「送り出してあげたい！でも…心配なの！」の気持ちに合うのは?", jp: "送り出してあげたい！でも、音羽が一人で生きていけるか心配なの！", opts: ["당장 데리러 가고 싶다", "혼내 주고 싶다", "부탁하고 싶다", "떠나보내 주고 싶지만 걱정된다"], ans: 3, exp: "送り出す = (집을 나가는 사람을) 내보내다. 「〜てあげたい」= ~해 주고 싶다, 「心配なの」= 걱정돼." },
       { q: "6. 「もう、1週間も帰ってきてないんだぞ！？」の意味は?", jp: "もう、1週間も帰ってきてないんだぞ！？", opts: ["일주일 동안 매일 왔지!?", "일주일이나 집에 안 들어왔잖아!?", "일주일만 더 있어라!", "일주일 뒤에 돌아와!"], ans: 1, exp: "「〜も」= ‘~이나’(강조), 「帰ってきてない」= 帰ってきていない의 구어체로 ‘돌아오지 않았다’." }
     ]
+  },
+  {
+    key: "ep04",
+    badge: "EP.04",
+    short: "ママったら 3話",
+    title: "ママったら 3話 · ごっこ倶楽部 (실제 배우 숏드라마)",
+    meta: "실제 일본 배우 숏드라마 · 원본 1:29 · 10문장",
+    videoUrl: "https://www.youtube.com/watch?v=58TE-rMWtOU",
+    lines: [
+      {
+        id: 301, ep: "EP.04", speaker: "f2", name: "엄마 (光里)", audio: "audio/ep04_01.mp3",
+        jp: "自分の誕生日、忘れてたのに。",
+        furi: "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>、<ruby>忘<rt>わす</rt></ruby>れてたのに。",
+        pron: "지분노 탄죠오비, 와스레테타노니.",
+        ko: "내 생일도 잊고 있었는데.",
+        expr: "〜てたのに",
+        note: "<strong>忘れてた</strong>는 忘れていた의 회화 축약. <strong>のに</strong>는 ‘~인데(아쉽거나 예상 밖)’ 뉘앙스를 담아 혼잣말에 자주 써요(0:08)."
+      },
+      {
+        id: 302, ep: "EP.04", speaker: "f3", name: "할머니", audio: "audio/ep04_02.mp3",
+        jp: "これ、食べてみて。",
+        furi: "これ、<ruby>食<rt>た</rt></ruby>べてみて。",
+        pron: "코레, 타베테 미테.",
+        ko: "이거 먹어 봐.",
+        expr: "〜てみる",
+        note: "<strong>〜てみて</strong>는 ‘~해 봐’라고 가볍게 권할 때 쓰는 대표 회화 표현이에요(0:16)."
+      },
+      {
+        id: 303, ep: "EP.04", speaker: "f2", name: "엄마 (光里)", audio: "audio/ep04_03.mp3",
+        jp: "おいしい！",
+        furi: "おいしい！",
+        pron: "오이시이!",
+        ko: "맛있어!",
+        expr: "감탄",
+        note: "한 입 먹고 바로 터져 나오는 짧은 감탄사예요(0:24)."
+      },
+      {
+        id: 304, ep: "EP.04", speaker: "f2", name: "엄마 (光里)", audio: "audio/ep04_04.mp3",
+        jp: "やっぱりママはダメダメだね。",
+        furi: "やっぱりママはダメダメだね。",
+        pron: "얏파리 마마와 다메다메다네.",
+        ko: "역시 엄마는 엉망이네.",
+        expr: "やっぱり / ダメダメ",
+        note: "<strong>やっぱり</strong> = 역시, <strong>ダメダメ</strong> = 아주 서툴거나 엉망인 상태. 스스로를 낮춰 말할 때 자주 써요(0:30)."
+      },
+      {
+        id: 305, ep: "EP.04", speaker: "f3", name: "할머니", audio: "audio/ep04_05.mp3",
+        jp: "ばあばも料理、得意な方じゃなくて。",
+        furi: "ばあばも<ruby>料理<rt>りょうり</rt></ruby>、<ruby>得意<rt>とくい</rt></ruby>な<ruby>方<rt>ほう</rt></ruby>じゃなくて。",
+        pron: "바아바모 료오리, 토쿠이나 호오쟈 나쿠테.",
+        ko: "할머니도 요리를 잘하는 편은 아니라서.",
+        expr: "〜な方(ほう)じゃない",
+        note: "<strong>得意(とくい)</strong> = 잘함, 특기. <strong>〜な方じゃない</strong>는 ‘~한 편은 아니다’로 부드럽게 겸손히 말하는 표현이에요(0:36)."
+      },
+      {
+        id: 306, ep: "EP.04", speaker: "f3", name: "할머니", audio: "audio/ep04_06.mp3",
+        jp: "これ使ったら、私にもできたの。",
+        furi: "これ<ruby>使<rt>つか</rt></ruby>ったら、<ruby>私<rt>わたし</rt></ruby>にもできたの。",
+        pron: "코레 츠캇타라, 와타시니모 데키타노.",
+        ko: "이거 썼더니 나도 할 수 있었어.",
+        expr: "〜たら / 〜にもできた",
+        note: "<strong>使ったら</strong> = 써 보았더니. 문장 끝 <strong>の</strong>는 부드럽게 이유나 상황을 전하는 여성·가족 회화 어미예요(0:42)."
+      },
+      {
+        id: 307, ep: "EP.04", speaker: "f1", name: "딸 (久遠)", audio: "audio/ep04_07.mp3",
+        jp: "愛情込めて言ってるつもりだったんだけど…",
+        furi: "<ruby>愛情<rt>あいじょう</rt></ruby><ruby>込<rt>こ</rt></ruby>めて<ruby>言<rt>い</rt></ruby>ってるつもりだったんだけど…",
+        pron: "아이죠오 코메테 잇테루 츠모리닷탄다케도…",
+        ko: "애정을 담아 말한 거였는데…",
+        expr: "〜つもりだったんだけど",
+        note: "<strong>愛情を込める</strong> = 애정을 담다. <strong>〜つもりだった</strong> = ~할 생각이었다/그럴 의도였다(0:49)."
+      },
+      {
+        id: 308, ep: "EP.04", speaker: "f1", name: "딸 (久遠)", audio: "audio/ep04_08.mp3",
+        jp: "ちょっと嫌な言い方だったのかも。ごめんなさい。",
+        furi: "ちょっと<ruby>嫌<rt>いや</rt></ruby>な<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>だったのかも。ごめんなさい。",
+        pron: "춋토 이야나 이이카타닷타노카모. 고멘나사이.",
+        ko: "좀 기분 나쁜 말투였나 봐. 미안해.",
+        expr: "〜のかも",
+        note: "<strong>言い方(いいかた)</strong> = 말투, 말하는 방식. <strong>〜のかも</strong>는 ‘~인지도 몰라(のかも知れない의 줄임)’(0:57)."
+      },
+      {
+        id: 309, ep: "EP.04", speaker: "f1", name: "딸 (久遠)", audio: "audio/ep04_09.mp3",
+        jp: "ママはすごいんだよ。いつも笑顔で、すぐ気づいてくれるし。",
+        furi: "ママはすごいんだよ。いつも<ruby>笑顔<rt>えがお</rt></ruby>で、すぐ<ruby>気<rt>き</rt></ruby>づいてくれるし。",
+        pron: "마마와 스고인다요. 이츠모 에가오데, 스구 키즈이테 쿠레루시.",
+        ko: "엄마는 대단해. 늘 웃는 얼굴이고 금방 알아채 주잖아.",
+        expr: "〜てくれるし",
+        note: "<strong>気づく(きづく)</strong> = 알아채다. <strong>〜てくれるし</strong>는 고마운 이유를 덧붙여 말할 때 자연스럽게 이어 주는 말이에요(1:00)."
+      },
+      {
+        id: 310, ep: "EP.04", speaker: "f1", name: "딸 (久遠)", audio: "audio/ep04_10.mp3",
+        jp: "私にとってママは100点だよ。",
+        furi: "<ruby>私<rt>わたし</rt></ruby>にとってママは100<ruby>点<rt>てん</rt></ruby>だよ。",
+        pron: "와타시니 톳테 마마와 햐쿠텐다요.",
+        ko: "나한테 엄마는 100점이야.",
+        expr: "〜にとって",
+        note: "<strong>〜にとって</strong> = ‘~에게 있어서, ~한테’. 소중한 사람에 대한 평가를 전할 때 딱 좋은 문형이에요(1:09)."
+      }
+    ],
+    quiz: [
+      { q: "1. 「得意な方じゃなくて」の「得意」の意味は?", jp: "ばあばも料理、得意な方じゃなくて。", opts: ["잘함·특기", "귀찮음", "싫어함", "익숙함"], ans: 0, exp: "得意(とくい) = 잘하다, 특기다. 「得意な方じゃない」= 잘하는 편은 아니다." },
+      { q: "2. 「ちょっと嫌な言い方だったのかも」の「〜のかも」は?", jp: "ちょっと嫌な言い方だったのかも。", opts: ["~해야 한다", "~하지 마라", "~인지도 몰라", "~하고 싶다"], ans: 2, exp: "「〜のかも(知れない)」= ~인지도 몰라, ~였나 봐." },
+      { q: "3. 「すぐ気づいてくれるし」の「気づく」の意味は?", jp: "いつも笑顔で、すぐ気づいてくれるし。", opts: ["화내다", "알아채다·눈치채다", "잊어버리다", "잠들다"], ans: 1, exp: "気づく(きづく) = 알아채다, 깨닫다. 「〜てくれる」와 붙어 고마움을 나타내요." },
+      { q: "4. 「私にとってママは100点だよ」の「〜にとって」の意味は?", jp: "私にとってママは100点だよ。", opts: ["~덕분에", "~대신에", "~때문에", "~에게 있어서"], ans: 3, exp: "「〜にとって」= ~에게 있어서, ~한테는." }
+    ]
   }
 ];
 
@@ -1154,6 +1263,7 @@ const epMeta = document.getElementById("epMeta");
 const epLink01 = document.getElementById("epLink01");
 const epLink02 = document.getElementById("epLink02");
 const epLink03 = document.getElementById("epLink03");
+const epLink04 = document.getElementById("epLink04");
 const linesList = document.getElementById("linesList");
 const reviewList = document.getElementById("reviewList");
 const quizList = document.getElementById("quizList");
@@ -1245,6 +1355,7 @@ function renderHeader(){
   epLink01.classList.toggle("hidden", ep.key !== "ep01");
   epLink02.classList.toggle("hidden", ep.key !== "ep02");
   epLink03.classList.toggle("hidden", ep.key !== "ep03");
+  epLink04.classList.toggle("hidden", ep.key !== "ep04");
   if (typeof syncYtVideo === "function") syncYtVideo(ep.key);
   updateStats();
 }
@@ -1506,7 +1617,8 @@ renderAll();
 const YT_TEST_VIDS = {
   ep01: "FkX4A-ZLBrc",
   ep02: "HLG7HxxwDJQ",
-  ep03: "m-6ICNPjy3A"
+  ep03: "m-6ICNPjy3A",
+  ep04: "58TE-rMWtOU"
 };
 let ytLoadedVid = "m-6ICNPjy3A";
 let ytPlayer = null;
@@ -1578,7 +1690,10 @@ const ALL_SEGS = {
   201: [6.0, 10.5], 202: [11.0, 13.5], 203: [13.5, 17.0], 204: [18.0, 22.0],
   205: [62.0, 65.5], 206: [70.0, 73.0], 207: [72.5, 82.0], 208: [92.0, 96.0],
   209: [99.0, 104.5], 210: [115.0, 118.5], 211: [132.0, 140.0], 212: [139.5, 146.5],
-  213: [153.0, 156.5], 214: [159.0, 163.5]
+  213: [153.0, 156.5], 214: [159.0, 163.5],
+  // EP.04 (ママったら 3話 YouTube 타임코드 스크립트)
+  301: [8.0, 15.0], 302: [16.0, 24.0], 303: [24.0, 27.0], 304: [30.0, 36.0], 305: [36.0, 42.0],
+  306: [42.0, 48.0], 307: [49.0, 57.0], 308: [57.0, 60.0], 309: [60.0, 69.0], 310: [69.0, 75.0]
 };
 
 function syncYtToLine(line) {
@@ -1612,7 +1727,7 @@ function syncYtVideo(epKey) {
   ytPendingKey = null;
   if (ytLoadedVid !== vid && ytPlayer.cueVideoById) {
     ytLoadedVid = vid;
-    const startSec = epKey === "ep03" ? 5 : (epKey === "ep02" ? 2 : 0);
+    const startSec = epKey === "ep04" ? 8 : (epKey === "ep03" ? 5 : (epKey === "ep02" ? 2 : 0));
     ytPlayer.cueVideoById({ videoId: vid, startSeconds: startSec });
     const lb = document.getElementById("ytLoopSeg");
     if (lb) lb.textContent = ytLoopOn ? "🔁 선택 문장 구간 반복 ON" : "🔁 선택 문장 구간 반복 OFF";
@@ -1668,7 +1783,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
 });
 
 // 초기 렌더 시 EP.03이면 바로 표시
-syncYtVideo(typeof curEp === "function" ? curEp().key : "ep03");
+syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
 </script>
 </body>
 </html>
