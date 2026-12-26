@@ -28,7 +28,7 @@
     color: var(--ink);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
     line-height: 1.5;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .wrap {
     max-width: 780px;
@@ -499,17 +499,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <style>
   .yt-embed-card {
+    position: -webkit-sticky;
     position: sticky;
     top: 0;
-    z-index: 60;
-    background: rgba(20, 23, 32, 0.96);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(245,166,35,.42);
+    z-index: 100;
+    background: #141720;
+    border: 1px solid rgba(245,166,35,.45);
     border-radius: 16px;
     padding: 10px;
     margin-bottom: 12px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
   }
   .yt-frame-wrap {
     position: relative;
@@ -528,23 +527,38 @@
   }
   .yt-ctrl-row {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    margin-top: 8px;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 9px;
   }
-  .yt-speeds { display: flex; gap: 4px; flex-wrap: wrap; }
+  .yt-speeds {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    width: 100%;
+  }
+  .yt-transport {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 7px;
+    width: 100%;
+  }
   .yt-btn-sm {
-    min-height: 36px;
-    padding: 0 10px;
-    border-radius: 9px;
+    min-height: 38px;
+    padding: 0 6px;
+    border-radius: 10px;
     border: 1px solid rgba(255,255,255,.16);
     background: #232734;
     color: #E8EBF2;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
+    text-align: center;
+  }
+  .yt-btn-sm.primary-play {
+    background: rgba(245,166,35,.18);
+    border-color: rgba(245,166,35,.55);
+    color: #FFD27D;
   }
   .yt-btn-sm.active {
     background: #F5A623;
@@ -597,7 +611,6 @@
     <div class="yt-embed-card hidden" id="ytEmbedCard">
       <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
       <div class="yt-ctrl-row">
-        <button class="yt-btn-sm" id="ytBack2" type="button">↺ 2초</button>
         <div class="yt-speeds" aria-label="영상 배속">
           <button class="yt-btn-sm" data-ytspeed="0.5" type="button">0.5x</button>
           <button class="yt-btn-sm" data-ytspeed="0.75" type="button">0.75x</button>
@@ -605,9 +618,10 @@
           <button class="yt-btn-sm" data-ytspeed="1.25" type="button">1.25x</button>
           <button class="yt-btn-sm" data-ytspeed="1.5" type="button">1.5x</button>
         </div>
-        <div style="display:flex;gap:5px;">
+        <div class="yt-transport" aria-label="영상 이동 및 재생">
+          <button class="yt-btn-sm" id="ytBack2" type="button">↺ 2초</button>
+          <button class="yt-btn-sm primary-play" id="ytTogglePlay" type="button">⏯ 재생/정지</button>
           <button class="yt-btn-sm" id="ytFwd2" type="button">2초 ↻</button>
-          <button class="yt-btn-sm" id="ytTogglePlay" type="button">⏯ 재생</button>
         </div>
       </div>
     </div>
