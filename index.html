@@ -1238,6 +1238,7 @@ function renderReview(){
 function playLine(idx){
   const lines = curEp().lines;
   if (idx < 0 || idx >= lines.length) return;
+  if (typeof syncYtToLine === "function") syncYtToLine(lines[idx]);
   currentIdx = idx;
   const line = lines[idx];
   audioEl.src = line.audio;
@@ -1428,6 +1429,21 @@ function onYouTubeIframeAPIReady() {
       }
     }
   });
+}
+
+const EP03_TIMES = {
+  201: 7, 202: 12, 203: 14, 204: 19, 205: 63, 206: 71, 207: 73,
+  208: 93, 209: 100, 210: 116, 211: 133, 212: 140, 213: 154, 214: 160
+};
+
+function syncYtToLine(line) {
+  if (!ytReady || !ytPlayer || !line) return;
+  const sec = EP03_TIMES[line.id];
+  if (sec === undefined) return;
+  try {
+    ytPlayer.seekTo(sec, true);
+    ytPlayer.pauseVideo();
+  } catch (e) {}
 }
 
 function syncYtVideo(epKey) {
