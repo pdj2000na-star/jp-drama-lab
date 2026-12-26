@@ -499,6 +499,14 @@
   .footer-yt-link { display:inline-flex; align-items:center; justify-content:center; padding:11px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff; text-decoration:none; font-size:13.5px; font-weight:700; }
   .footer-yt-link.hidden { display:none !important; }
 
+
+  .drama-btn-row { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:10px; }
+  .drama-act-btn { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); color:#f1e8da; border-radius:10px; padding:8px 4px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; text-align:center; }
+  .drama-act-btn.play { background:rgba(245,158,11,.2); border-color:rgba(245,158,11,.55); color:#fde68a; }
+  .drama-act-btn.bm-on { background:rgba(250,204,21,.22); border-color:rgba(250,204,21,.6); color:#fef08a; }
+  .drama-act-btn.done-on { background:rgba(52,211,153,.2); border-color:rgba(52,211,153,.6); color:#a7f3d0; }
+  .compact-prog { display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); font-size:12px; font-weight:700; color:#fde68a; }
+
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1C1E26">
@@ -631,8 +639,7 @@
           <p class="ep-meta" id="epMeta"></p>
         </div>
       </div>
-      <div class="progress-meta"><span>학습 진행률</span><span id="progressPctText">0% · 0 / 10문장</span></div>
-      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="compact-prog">진행 <span id="progressPctText">0 / 10</span></div>
     </div>
   </header>
 
@@ -1296,9 +1303,9 @@ function updateStats(){
   xpPill.textContent = `XP ${xp}`;
   donePill.textContent = `${epDone} / ${epLines.length}`;
   const pct = Math.round((epDone / epLines.length) * 100);
-  progressFill.style.width = `${pct}%`;
+  if (progressFill) progressFill.style.width = `${pct}%`;
   const pTxt = document.getElementById("progressPctText");
-  if (pTxt) pTxt.textContent = `${pct}% · ${epDone} / ${epLines.length}문장`;
+  if (pTxt) pTxt.textContent = `${epDone} / ${epLines.length} (${pct}%)`;
 }
 
 function selectEpisodeByIdx(idx){
@@ -1380,10 +1387,6 @@ function makeLineCard(line, idx, forReview=false){
         <span class="speaker ${line.speaker}">${line.name}</span>
         <span class="line-idx">${dispIdx} · ${line.expr}</span>
       </div>
-      <div class="line-actions">
-        <button class="icon-btn ${isBm ? "on-bm" : ""}" data-act="bm" aria-label="복습장 저장">${isBm ? "★ 복습" : "☆ 복습"}</button>
-        <button class="icon-btn ${isDone ? "on-done" : ""}" data-act="done" aria-label="따라 말하기 완료">${isDone ? "✓ 완료" : "○ 완료"}</button>
-      </div>
     </div>
     <div class="line-tap" data-act="play">
       <div class="jp ${showFuri ? "" : "hide-furi"}">${line.jp}</div>
@@ -1391,6 +1394,12 @@ function makeLineCard(line, idx, forReview=false){
       ${showKo ? `<div class="ko">${line.ko}</div>` : ""}
     </div>
     ${(showNote || forReview) ? `<div class="note-box">${line.note}</div>` : ""}
+    <div class="drama-btn-row">
+      <button class="drama-act-btn play" type="button" data-act="play1">♪ 듣기</button>
+      <button class="drama-act-btn" type="button" data-act="play075">0.75x</button>
+      <button class="drama-act-btn ${isBm ? "bm-on" : ""}" type="button" data-act="bm">${isBm ? "★ 복습" : "☆ 복습"}</button>
+      <button class="drama-act-btn ${isDone ? "done-on" : ""}" type="button" data-act="done">${isDone ? "✓ 완료" : "○ 완료"}</button>
+    </div>
   `;
 
   card.querySelector('[data-act="play"]').addEventListener("click", () => {
@@ -1403,6 +1412,39 @@ function makeLineCard(line, idx, forReview=false){
       audioEl.play().catch(() => {});
     } else {
       playLine(idx);
+    }
+  });
+  
+  card.querySelector('[data-act="play1"]').addEventListener("click", (e) => {
+    e.stopPropagation();
+    playAll = false;
+    playAllBtn.textContent = "▶ 전체 연속 듣기";
+    const prevSpeed = speed;
+    if (forReview) {
+      audioEl.src = line.audio;
+      audioEl.playbackRate = 1.0;
+      audioEl.loop = false;
+      audioEl.play().catch(() => {});
+    } else {
+      speed = 1.0;
+      playLine(idx);
+      speed = prevSpeed;
+    }
+  });
+  card.querySelector('[data-act="play075"]').addEventListener("click", (e) => {
+    e.stopPropagation();
+    playAll = false;
+    playAllBtn.textContent = "▶ 전체 연속 듣기";
+    const prevSpeed = speed;
+    if (forReview) {
+      audioEl.src = line.audio;
+      audioEl.playbackRate = 0.75;
+      audioEl.loop = false;
+      audioEl.play().catch(() => {});
+    } else {
+      speed = 0.75;
+      playLine(idx);
+      speed = prevSpeed;
     }
   });
   card.querySelector('[data-act="bm"]').addEventListener("click", (e) => {
