@@ -499,11 +499,17 @@
 <meta name="mobile-web-app-capable" content="yes">
 <style>
   .yt-embed-card {
-    background: #141720;
-    border: 1px solid rgba(245,166,35,.38);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(20, 23, 32, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(245,166,35,.42);
     border-radius: 16px;
     padding: 10px;
     margin-bottom: 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
   }
   .yt-frame-wrap {
     position: relative;
@@ -591,6 +597,7 @@
     <div class="yt-embed-card hidden" id="ytEmbedCard">
       <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
       <div class="yt-ctrl-row">
+        <button class="yt-btn-sm" id="ytBack2" type="button">↺ 2초</button>
         <div class="yt-speeds" aria-label="영상 배속">
           <button class="yt-btn-sm" data-ytspeed="0.5" type="button">0.5x</button>
           <button class="yt-btn-sm" data-ytspeed="0.75" type="button">0.75x</button>
@@ -599,7 +606,7 @@
           <button class="yt-btn-sm" data-ytspeed="1.5" type="button">1.5x</button>
         </div>
         <div style="display:flex;gap:5px;">
-          <button class="yt-btn-sm" id="ytBack5" type="button">↺ 5초</button>
+          <button class="yt-btn-sm" id="ytFwd2" type="button">2초 ↻</button>
           <button class="yt-btn-sm" id="ytTogglePlay" type="button">⏯ 재생</button>
         </div>
       </div>
@@ -1467,9 +1474,15 @@ document.querySelectorAll("[data-ytspeed]").forEach(btn => {
     if (ytReady && ytPlayer && ytPlayer.setPlaybackRate) ytPlayer.setPlaybackRate(r);
   });
 });
-document.getElementById("ytBack5").addEventListener("click", () => {
+document.getElementById("ytBack2").addEventListener("click", () => {
   if (ytReady && ytPlayer && ytPlayer.getCurrentTime) {
-    ytPlayer.seekTo(Math.max(0, ytPlayer.getCurrentTime() - 5), true);
+    ytPlayer.seekTo(Math.max(0, ytPlayer.getCurrentTime() - 2), true);
+  }
+});
+document.getElementById("ytFwd2").addEventListener("click", () => {
+  if (ytReady && ytPlayer && ytPlayer.getCurrentTime) {
+    const dur = (ytPlayer.getDuration && ytPlayer.getDuration()) || 99999;
+    ytPlayer.seekTo(Math.min(dur, ytPlayer.getCurrentTime() + 2), true);
   }
 });
 document.getElementById("ytTogglePlay").addEventListener("click", () => {
