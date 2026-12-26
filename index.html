@@ -623,6 +623,7 @@
           <button class="yt-btn-sm primary-play" id="ytTogglePlay" type="button">⏯ 재생/정지</button>
           <button class="yt-btn-sm" id="ytFwd2" type="button">2초 ↻</button>
         </div>
+        <button class="yt-btn-sm active" id="ytLoopSeg" type="button" style="width:100%;">🔁 선택 문장 구간 반복 ON</button>
       </div>
     </div>
     <div class="player-bar">
@@ -1439,6 +1440,35 @@ let ytPlayer = null;
 let ytReady = false;
 let ytPendingKey = null;
 
+let ytLoopOn = true;
+let ytActiveSeg = null;
+let ytLoopTimer = null;
+
+function stopCardAudio() {
+  try {
+    if (typeof audioEl !== "undefined" && audioEl) audioEl.pause();
+    if (typeof playAll !== "undefined") playAll = false;
+    const pab = document.getElementById("playAllBtn");
+    if (pab) pab.textContent = "▶ 전체 연속 듣기";
+  } catch (e) {}
+}
+
+function startYtLoopWatch() {
+  stopYtLoopWatch();
+  ytLoopTimer = setInterval(() => {
+    if (!ytLoopOn || !ytActiveSeg || !ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
+    if (ytPlayer.getPlayerState() !== 1) return;
+    const t = ytPlayer.getCurrentTime();
+    if (t >= ytActiveSeg[1]) {
+      ytPlayer.seekTo(ytActiveSeg[0], true);
+    }
+  }, 150);
+}
+
+function stopYtLoopWatch() {
+  if (ytLoopTimer) { clearInterval(ytLoopTimer); ytLoopTimer = null; }
+}
+
 function onYouTubeIframeAPIReady() {
   ytPlayer = new YT.Player("ytPlayer", {
     videoId: "m-6ICNPjy3A",
@@ -1447,24 +1477,42 @@ function onYouTubeIframeAPIReady() {
       onReady: () => {
         ytReady = true;
         if (ytPendingKey) syncYtVideo(ytPendingKey);
+      },
+      onStateChange: (ev) => {
+        if (ev.data === 1) { // PLAYING -> 문장 카드 AI 음성 자동 정지!
+          stopCardAudio();
+          startYtLoopWatch();
+        } else if (ev.data === 2 || ev.data === 0) {
+          stopYtLoopWatch();
+        }
       }
     }
   });
 }
 
-const EP03_TIMES = {
-  201: 7, 202: 12, 203: 14, 204: 19, 205: 63, 206: 71, 207: 73,
-  208: 93, 209: 100, 210: 116, 211: 133, 212: 140, 213: 154, 214: 160
+// EP.03 각 문장의 실제 영상 대사 [시작초, 끝초]
+const EP03_SEGS = {
+  201: [6.0, 10.5], 202: [11.0, 13.5], 203: [13.5, 17.0], 204: [18.0, 22.0],
+  205: [62.0, 65.5], 206: [70.0, 73.0], 207: [72.5, 82.0], 208: [92.0, 96.0],
+  209: [99.0, 104.5], 210: [115.0, 118.5], 211: [132.0, 140.0], 212: [139.5, 146.5],
+  213: [153.0, 156.5], 214: [159.0, 163.5]
 };
 
 function syncYtToLine(line) {
   if (!ytReady || !ytPlayer || !line) return;
-  const sec = EP03_TIMES[line.id];
-  if (sec === undefined) return;
+  const seg = EP03_SEGS[line.id];
+  if (!seg) { ytActiveSeg = null; return; }
+  ytActiveSeg = seg;
   try {
-    ytPlayer.seekTo(sec, true);
+    ytPlayer.seekTo(seg[0], true);
     ytPlayer.pauseVideo();
   } catch (e) {}
+  const lb = document.getElementById("ytLoopSeg");
+  if (lb) {
+    lb.textContent = ytLoopOn
+      ? `🔁 선택 문장 구간 반복 ON (${seg[0]}s~${seg[1]}s)`
+      : `🔁 선택 문장 구간 반복 OFF`;
+  }
 }
 
 function syncYtVideo(epKey) {
@@ -1502,8 +1550,31 @@ document.getElementById("ytFwd2").addEventListener("click", () => {
 document.getElementById("ytTogglePlay").addEventListener("click", () => {
   if (!ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
   const st = ytPlayer.getPlayerState();
-  if (st === 1) ytPlayer.pauseVideo();
-  else ytPlayer.playVideo();
+  if (st === 1) {
+    ytPlayer.pauseVideo();
+  } else {
+    stopCardAudio();
+    if (ytLoopOn && ytActiveSeg) {
+      const t = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+      if (t < ytActiveSeg[0] - 0.3 || t >= ytActiveSeg[1]) {
+        ytPlayer.seekTo(ytActiveSeg[0], true);
+      }
+    }
+    ytPlayer.playVideo();
+  }
+});
+
+document.getElementById("ytLoopSeg").addEventListener("click", () => {
+  ytLoopOn = !ytLoopOn;
+  const lb = document.getElementById("ytLoopSeg");
+  lb.classList.toggle("active", ytLoopOn);
+  if (ytLoopOn && ytActiveSeg) {
+    lb.textContent = `🔁 선택 문장 구간 반복 ON (${ytActiveSeg[0]}s~${ytActiveSeg[1]}s)`;
+  } else if (ytLoopOn) {
+    lb.textContent = "🔁 선택 문장 구간 반복 ON";
+  } else {
+    lb.textContent = "🔁 선택 문장 구간 반복 OFF";
+  }
 });
 
 // 초기 렌더 시 EP.03이면 바로 표시
