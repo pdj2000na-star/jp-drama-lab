@@ -677,7 +677,7 @@
         <button class="chip on" id="togFuri">후리가나</button>
         <button class="chip on" id="togPron">한글 발음</button>
         <button class="chip on" id="togKo">해석</button>
-        <button class="chip" id="togNote">뉘앙스 해설</button>
+        <button class="chip active" id="togNote">뉘앙스 해설</button>
       </div>
       <div class="now-playing">
         <span id="statusText">문장을 탭하면 해당 대사만 바로 재생돼요.</span>
@@ -1145,7 +1145,7 @@ let speed = 1;
 let loopOne = false;
 let playAll = false;
 let currentIdx = -1;
-let showFuri = true, showPron = true, showKo = true, showNote = false;
+let showFuri = true, showPron = true, showKo = true, showNote = true;
 
 const audioEl = document.getElementById("audioEl");
 const epSwitcher = document.getElementById("epSwitcher");
