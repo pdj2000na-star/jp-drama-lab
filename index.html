@@ -1592,7 +1592,7 @@ function makeLineCard(line, idx, forReview=false){
 
 function renderLines(){
   const lob = document.getElementById("lecOpenBtn");
-  if (lob) lob.classList.toggle("hidden", !curEp || curEp().id !== "ep04");
+  if (lob) lob.classList.toggle("hidden", !curEp || curEp().key !== "ep04");
   linesList.innerHTML = "";
   curEp().lines.forEach((l, i) => linesList.appendChild(makeLineCard(l, i, false)));
 }
@@ -2119,7 +2119,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
   }));
   // Initial visibility check
   setTimeout(() => {
-    if (openBtn && typeof curEp === "function" && curEp() && curEp().id === "ep04") openBtn.classList.remove("hidden");
+    if (openBtn && typeof curEp === "function" && curEp() && curEp().key === "ep04") openBtn.classList.remove("hidden");
   }, 50);
 })();
 </script>
