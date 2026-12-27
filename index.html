@@ -6,7 +6,7 @@
 <title>일본어 드라마 랩</title>
 <style>
   :root {
-    --bg: #ECE6DC;
+    --bg: #EDE7DD;
     --surface: #FFFFFF;
     --surface-soft: #E3DBCE;
     --ink: #1E242B;
@@ -17,7 +17,7 @@
     --green-soft: #E6F4EC;
     --gold: #C88A1E;
     --gold-soft: #FDF3DF;
-    --border: #D1C7B7;
+    --border: #D7CFC2;
     --radius: 16px;
     --shadow: 0 4px 18px rgba(30, 36, 43, 0.06);
   }
@@ -611,6 +611,84 @@
 .lec-exi:first-of-type { border-top: 0; }
 .lec-exi b { color: #fef9c3; }
 .lec-exi span { color: #9eb4ac; font-size: 11.5px; text-align: right; }
+
+
+/* === Unified Warm Paper Light Concept === */
+.drama-act-btn {
+  background: #F4EFE6 !important;
+  border: 1.5px solid #C9BFAF !important;
+  color: #1E242B !important;
+  font-weight: 800 !important;
+}
+.drama-act-btn.play {
+  background: #D9483B !important;
+  border-color: #B83A2F !important;
+  color: #FFFFFF !important;
+}
+.drama-act-btn.bm-on {
+  background: #FEF3C7 !important;
+  border-color: #D97706 !important;
+  color: #B45309 !important;
+}
+.drama-act-btn.done-on {
+  background: #DCFCE7 !important;
+  border-color: #16A34A !important;
+  color: #166534 !important;
+}
+/* Warm cream YT controls & progress cards instead of heavy black */
+.yt-embed-card {
+  background: #FFFFFF !important;
+  border: 1.5px solid #D7CFC2 !important;
+  box-shadow: 0 4px 16px rgba(30,36,43,0.08) !important;
+}
+.yt-ctrl-row {
+  background: #FAF6F0 !important;
+  border-top: 1px solid #E5DDD0 !important;
+}
+.yt-btn-sm {
+  background: #F0E9DE !important;
+  border: 1px solid #C9BFAF !important;
+  color: #1E242B !important;
+  font-weight: 700 !important;
+}
+.yt-btn-sm.active {
+  background: #D9483B !important;
+  border-color: #B83A2F !important;
+  color: #FFFFFF !important;
+}
+.yt-loop-btn {
+  background: #F0E9DE !important;
+  border: 1px solid #C9BFAF !important;
+  color: #1E242B !important;
+}
+.yt-loop-btn.on {
+  background: #FEF3C7 !important;
+  border-color: #D97706 !important;
+  color: #92400E !important;
+}
+.prog-card, .chip-prog-box, .prog-wrap {
+  background: #FFFFFF !important;
+  border: 1.5px solid #D7CFC2 !important;
+  color: #1E242B !important;
+  box-shadow: 0 2px 10px rgba(30,36,43,0.05) !important;
+}
+.prog-card .prog-title, .chip-prog-box .prog-title, .prog-card-title { color: #1E242B !important; }
+.prog-card .prog-count, .chip-prog-box .prog-count, .prog-card-pct { color: #B45309 !important; font-weight: 800 !important; }
+.prog-chip, .p-chip {
+  background: #F0E9DE !important;
+  border: 1px solid #C9BFAF !important;
+  color: #475569 !important;
+}
+.prog-chip.done, .p-chip.done {
+  background: #D9483B !important;
+  border-color: #B83A2F !important;
+  color: #FFFFFF !important;
+}
+.compact-prog {
+  background: #FEF3C7 !important;
+  border: 1px solid #EAB308 !important;
+  color: #92400E !important;
+}
 
 </style>
 <link rel="manifest" href="manifest.json">
@@ -2128,4 +2206,3 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
 </body>
 </html>
 
-<style>.btn-4, .h-btn, .card-actions button, .line-foot button { color: #1E242B !important; border-color: #B8AD9B !important; background: #F5F0E7 !important; font-weight: 700 !important; }</style>
