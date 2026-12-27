@@ -835,8 +835,7 @@
   .yt-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; }
   .yt-head-title { font-size:12px; font-weight:800; color:#5C5346; }
   .yt-fold-btn { border:1.5px solid #C9BFAF; background:#F0E9DE; color:#1E242B; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; font-family:inherit; white-space:nowrap; }
-  .yt-embed-card.collapsed .yt-frame-wrap, .yt-embed-card.collapsed .yt-ctrl-row { display:none !important; }
-  .yt-embed-card.collapsed .yt-head { margin-bottom:0; }
+  .yt-embed-card.collapsed .yt-ctrl-row { display:none !important; }
   /* #14 싱크 문장 강조 + 자동 스크롤 여백 */
   .line-card { scroll-margin-top: var(--yt-scroll-off, 300px); }
   .line-card.yt-sync-active { border-color:#D97706 !important; background:#FFF7E6 !important; box-shadow:0 0 0 2px rgba(217,119,6,.22) !important; }
@@ -853,6 +852,18 @@
   .lec-bx, .lec-exi, .lec-jp, .lec-box.tip { line-height:2.0 !important; }
   /* 미니 강의 오디오 컨트롤러 상단 고정 */
   .lec-player { position:-webkit-sticky; position:sticky; top:calc(var(--lecHdrH, 44px) - 14px); z-index:4; box-shadow:0 8px 14px rgba(0,0,0,.35); }
+  /* 문장 카드 헤더 4개 앱 통일: #1 · 주요표현(일본어) · 난이도 / 인물명 · 한글표현 */
+  .line-head { display:block; margin-bottom:0; }
+  .ch-top { display:flex; align-items:center; gap:7px; min-width:0; margin:0 0 4px; }
+  .ch-no { flex:0 0 auto; font-family:'JetBrains Mono', monospace; font-size:12.5px; font-weight:800; line-height:1.45; color:#B83529; background:#FBE9E7; border:1px solid #F3CFCB; border-radius:999px; padding:1px 8px; }
+  .ch-expr { flex:1 1 auto; min-width:0; font-size:16.5px; font-weight:800; line-height:1.35; color:var(--ink); overflow-wrap:anywhere; }
+  .ch-top .lv-badge { flex:0 0 auto; margin-left:2px; }
+  .ch-sub { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:0 0 8px; font-size:12.5px; line-height:1.45; color:var(--muted); }
+  .ch-line { min-width:0; overflow-wrap:anywhere; }
+  .ch-sub .speaker { font-size:11px; padding:2px 8px; }
+  .ch-ko { font-weight:600; }
+  .ch-ts { flex:0 0 auto; font-size:11.5px; color:var(--muted); white-space:nowrap; }
+  @media (max-width:360px) { .ch-expr { font-size:15.5px; } .ch-no { font-size:12px; padding:1px 7px; } }
 </style>
 </head>
 <body>
@@ -985,6 +996,8 @@ const EPISODES = [
         pron: "아노, 쇼-고 센파이떼, 오이쿠츠 난데스카?",
         ko: "저기, 쇼고 선배는 몇 살이세요?",
         expr: "〜って / おいくつ",
+        exprJa: "〜って / おいくつ",
+        exprKo: "~는 말이야 / 몇 살",
         lv: "N4", yg: "おいくつ",
         note: "<strong>〜って</strong>는 회화에서 주제(~은/는)를 가볍게 꺼낼 때 아주 자주 써요. <strong>おいくつ</strong>는 나이를 묻는 부드러운 표현(何歳보다 정중)입니다. 영상 자막에는 「しょうご先輩て」로 작은 っ가 빠져 있지만 실제 발음은 せんぱいって예요."
       },
@@ -994,6 +1007,8 @@ const EPISODES = [
         pron: "에? 큐-니?",
         ko: "어? 갑자기?",
         expr: "急に (갑자기)",
+        exprJa: "急に",
+        exprKo: "갑자기",
         lv: "N4", yg: "急に",
         note: "<strong>急に(きゅうに)</strong>는 '갑자기'. え？急に？처럼 짧게 되물을 때 아주 자연스러운 반응이에요."
       },
@@ -1003,6 +1018,8 @@ const EPISODES = [
         pron: "이-카라, 오시에테 쿠다사이요.",
         ko: "그런 말 말고, 알려 주세요!",
         expr: "いいから〜 / 〜てくださいよ",
+        exprJa: "いいから〜 / 〜てくださいよ",
+        exprKo: "됐으니까 ~ / ~해 주세요",
         lv: "N4", yg: "教えてください",
         note: "<strong>いいから</strong>는 '됐으니까/그건 됐고' — 상대가 얼버무릴 때 '그냥 말해 줘요' 하고 밀어붙이는 말투예요. 영상 자막에는 「教えください」로 적혀 있지만 바른 표기는 <strong>教えてください</strong>입니다."
       },
@@ -1012,6 +1029,8 @@ const EPISODES = [
         pron: "니쥬-니사이 다요.",
         ko: "22살이야.",
         expr: "〜歳だよ",
+        exprJa: "〜歳だよ",
+        exprKo: "~살이야",
         lv: "N5", yg: "22歳",
         note: "숫자 + <strong>歳(さい)</strong> = ~살. だよ를 붙여 가볍게 알려 주는 말투예요."
       },
@@ -1021,6 +1040,8 @@ const EPISODES = [
         pron: "에? 오나지도시 쟈나이데스카.",
         ko: "어? 그럼 동갑이잖아요!",
         expr: "同じ年 (동갑) / 〜じゃないですか",
+        exprJa: "同じ年 / 〜じゃないですか",
+        exprKo: "동갑 / ~잖아요",
         lv: "N4", yg: "同じ年",
         note: "<strong>同じ年(おなじどし)</strong>가 '동갑'. <strong>〜じゃないですか</strong>는 '~잖아요!' 하고 놀람·확인을 전할 때 씁니다. タメ(동갑)와 같은 뜻이에요."
       },
@@ -1030,6 +1051,8 @@ const EPISODES = [
         pron: "운, 와타시토 오나지도시 데스.",
         ko: "응, 나랑 동갑이야.",
         expr: "私と〜 / 〜と同じ",
+        exprJa: "私と〜 / 〜と同じ",
+        exprKo: "나와 ~ / ~과 같다",
         lv: "N4", yg: "同じ年",
         note: "쇼고가 아직 존댓말(です)을 쓰며 '응, 나랑 동갑이야'라고 맞장구치는 장면. <strong>私(わたし)</strong>는 남성도 격식 있는 자리에서 쓰는 1인칭이에요."
       },
@@ -1039,6 +1062,8 @@ const EPISODES = [
         pron: "쟈-, 모- 케-고 쟈나쿠테모 이-데스카. 네-, 미즈키?",
         ko: "그럼 이제 존댓말 안 써도 될까요? 있잖아, 미즈키?",
         expr: "敬語 (존댓말) / 〜なくてもいいですか",
+        exprJa: "敬語 / 〜なくてもいいですか",
+        exprKo: "존댓말 / ~지 않아도 될까요",
         lv: "N3", yg: "なくてもいいですか",
         note: "<strong>敬語(けいご)</strong>가 '존댓말'. 일본에서는 동갑이라도 먼저 '말 놓아도 돼요?' 하고 허락을 구해요. ねえ、美月？로 옆의 미즈키에게도 의견을 묻습니다."
       },
@@ -1048,6 +1073,8 @@ const EPISODES = [
         pron: "이야, 와타시와 후타리노 히토츠시타 다카라.",
         ko: "아니, 나는 두 사람보다 한 살 어리니까.",
         expr: "一つ下 (한 살 아래)",
+        exprJa: "一つ下",
+        exprKo: "한 살 아래",
         lv: "N3", yg: "一つ下",
         note: "미즈키가 '나는 두 사람보다 <strong>한 살 아래</strong>'라며 선을 그어요. 二人の一つ下 = 두 사람의 한 살 아래."
       },
@@ -1057,6 +1084,8 @@ const EPISODES = [
         pron: "탓타노 히토츠쟌! 와타시타치닷테 케-고 츠캇테나이시, 네? 이-데쇼?",
         ko: "한 살 차이뿐이잖아! 우리도 서로 존댓말 안 쓰는데, 응? 괜찮지?",
         expr: "たったの〜 / 〜だって〜し",
+        exprJa: "たったの〜 / 〜だって〜し",
+        exprKo: "겨우 ~ / ~도 ~하고",
         lv: "N3", yg: "たったの",
         note: "<strong>たったの一つ</strong>=겨우 한 살 차이. <strong>〜だって</strong>는 '~도/역시', <strong>〜し</strong>는 이유를 가볍게 덧붙여요. ね？いいでしょ？= '응? 괜찮지?'"
       },
@@ -1066,6 +1095,8 @@ const EPISODES = [
         pron: "쇼-고쿤.",
         ko: "쇼고 군.",
         expr: "〜君 (남자 이름 뒤 호칭)",
+        exprJa: "〜君",
+        exprKo: "~군",
         lv: "N5", yg: "君",
         note: "미즈키가 선배 대신 이름에 <strong>君(くん)</strong>을 붙여 불러 봐요. 영상 자막은 「しょうご「君」。」처럼 君에 따옴표를 붙여 '쇼고 군'이라는 호칭 자체를 강조했어요."
       },
@@ -1075,6 +1106,8 @@ const EPISODES = [
         pron: "이야, 모- 타메구치니 낫텐쟌. 마-, 토시와 오나지 카모시레나이케도, 오레, 바이토데와 센파이다요?",
         ko: "이봐, 벌써 반말하고 있잖아. 뭐, 나이가 같을 순 있어도, 나 알바에서는 선배야?",
         expr: "タメ口 / 〜になってんじゃん / 〜かもしれないけど",
+        exprJa: "タメ口 / 〜になってんじゃん / 〜かもしれないけど",
+        exprKo: "반말 / ~하고 있잖아 / ~일지도 모르지만",
         lv: "N3", yg: "かもしれない",
         note: "<strong>タメ口(ためぐち)</strong>가 '반말'. <strong>〜になってんじゃん</strong>은 〜になっているじゃん의 구어체로 '~하고 있잖아'. 俺(おれ)는 남성의 거친 1인칭입니다."
       },
@@ -1084,6 +1117,8 @@ const EPISODES = [
         pron: "아노 미세데, 모- 잇카게츠모 하타라이터루시. 잇카게츠… 탓타, 떼 난다요. 마- 시요-키칸와 오왓테루카라나.",
         ko: "그 가게에서 벌써 한 달이나 일하고 있거든. 한 달……'고작'이라니, 무슨 소리야. 뭐, 수습 기간은 끝났으니까.",
         expr: "〜も働いているし / 〜ってなんだよ / 試用期間",
+        exprJa: "〜も働いているし / 〜ってなんだよ / 試用期間",
+        exprKo: "~나 일하고 있거든 / ~라니 뭐야 / 수습 기간",
         lv: "N3", yg: "試用期間",
         note: "<strong>もう一ヶ月(いっかげつ)も</strong>=벌써 한 달이나. <strong>〜ってなんだよ</strong>는 상대 말을 되받아 '~라니 뭐야'. <strong>試用期間(しようきかん)</strong>=수습 기간."
       },
@@ -1093,6 +1128,8 @@ const EPISODES = [
         pron: "미즈키, 탓타노 잇카게츠다요? 와타시타치토, 호톤도 카완나이쟌.",
         ko: "미즈키, 겨우 한 달이잖아? 우리랑 거의 비슷하잖아.",
         expr: "たったの〜だよ / ほとんど変わんないじゃん",
+        exprJa: "たったの〜だよ / ほとんど変わんないじゃん",
+        exprKo: "겨우 ~이잖아 / 거의 다름없잖아",
         lv: "N3", yg: "ほとんど変わんない",
         note: "<strong>変わんない</strong>는 変わらない의 구어체, <strong>ほとんど</strong>는 '거의'. 〜じゃん은 '~잖아' 하고 가볍게 맞장구치는 말투예요."
       },
@@ -1102,6 +1139,8 @@ const EPISODES = [
         pron: "마-, 타메구치데모 이-케도사.",
         ko: "뭐, 반말 써도 괜찮지만 말이야.",
         expr: "〜てもいいけどさ",
+        exprJa: "〜てもいいけどさ",
+        exprKo: "~해도 괜찮지만 말이야",
         lv: "N4", yg: "でもいいけど",
         note: "<strong>〜てもいいけどさ</strong>= '~해도 괜찮지만 말이야'. 딱 잘라 허락하기보다 쿨하게 허락하는 말투로, 이 장면에서 결국 셋이 반말을 쓰기로 해요."
       }
@@ -1130,6 +1169,8 @@ const EPISODES = [
         pron: "히데킷테, 쇼-라이 나니가 시타이노?",
         ko: "히데키는 앞으로 뭐 하고 싶어?",
         expr: "〜って / 将来 (장래)",
+        exprJa: "〜って / 将来",
+        exprKo: "~는 말이야 / 장래",
         lv: "N4", yg: "将来",
         note: "<strong>〜って</strong>는 이름 뒤에 붙어 ‘~는/말이야’ 하고 화제를 꺼내는 회화 표현이에요. <strong>将来(しょうらい)</strong>는 ‘앞으로, 장래’. 何がしたいの？= ‘뭐 하고 싶어?’. 화면 자막은 이름을 히라가나로 「ひでき」라고 적었어요."
       },
@@ -1139,6 +1180,8 @@ const EPISODES = [
         pron: "오레, 이츠카 지분노 미세오 모치타인다요네.",
         ko: "나, 언젠가 내 가게를 갖고 싶단 말이야.",
         expr: "〜たいんだよね / 店を持つ",
+        exprJa: "〜たいんだよね / 店を持つ",
+        exprKo: "~하고 싶단 말이야 / 가게를 가지다",
         lv: "N3", yg: "店を持ちたい",
         note: "<strong>俺(おれ)</strong>는 남성의 거친 1인칭. <strong>〜たいんだよね</strong>는 ‘~하고 싶단 말이야’ 하고 바람을 부드럽게 꺼내는 말투예요. 店を持つ = 가게를 가지다(장사하다)."
       },
@@ -1148,6 +1191,8 @@ const EPISODES = [
         pron: "난노 미세?",
         ko: "무슨 가게?",
         expr: "何の〜 (무슨 ~)",
+        exprJa: "何の〜",
+        exprKo: "무슨 ~",
         lv: "N5", yg: "何の店",
         note: "<strong>何の店？</strong> = ‘무슨 가게?’. 何는 뒤에 오는 말에 따라 なん/なに로 읽어요. 店(みせ)의 の는 ‘~의’."
       },
@@ -1157,6 +1202,8 @@ const EPISODES = [
         pron: "우미노 치카쿠니 치이사나 카페오 히라키타인다.",
         ko: "바다 근처에 작은 카페를 열고 싶어.",
         expr: "〜の近くに / 開く (열다)",
+        exprJa: "〜の近くに / 開く",
+        exprKo: "~ 근처에 / 열다",
         lv: "N3", yg: "海の近く",
         note: "<strong>海の近く(うみのちかく)</strong> = 바다 근처. <strong>開く(ひらく)</strong>는 가게·회사 등을 ‘열다, 차리다’. 그 직전 0:18에는 「カフェ！」라고 짧게 답하는 말이 이어져요(화면 하드섭으로는 확인되지 않아 문장에는 넣지 않았어요)."
       },
@@ -1166,6 +1213,8 @@ const EPISODES = [
         pron: "이-잔.",
         ko: "좋잖아.",
         expr: "〜じゃん (〜잖아)",
+        exprJa: "〜じゃん",
+        exprKo: "~잖아",
         lv: "N5", yg: "いいじゃん",
         note: "<strong>いいじゃん</strong>은 いいじゃないか의 구어체로 ‘좋잖아, 괜찮잖아’. いいね보다 가볍고 친근한 맞장구예요."
       },
@@ -1175,6 +1224,8 @@ const EPISODES = [
         pron: "이츠 하지메루노?",
         ko: "언제 시작할 거야?",
         expr: "いつ〜の？",
+        exprJa: "いつ〜の？",
+        exprKo: "언제 ~는 거야?",
         lv: "N5", yg: "いつ始めるの",
         note: "<strong>いつ〜の？</strong>는 일상 회화에서 ‘언제 ~할 거야?’ 하고 가볍게 묻는 형태예요. 始める = 시작하다."
       },
@@ -1184,6 +1235,8 @@ const EPISODES = [
         pron: "오카네가 타맛타라네.",
         ko: "돈이 모이면 말이야.",
         expr: "〜たら (〜하면/되면)",
+        exprJa: "〜たら",
+        exprKo: "~하면·되면",
         lv: "N4", yg: "貯まったら",
         note: "<strong>〜たら</strong>는 조건 ‘~하면/되면’. 영상에서 たまったら 부분이 빨갛게 강조돼요. 貯まる(たまる) = (돈이) 모이다. 끝의 ね는 ‘~되면 말이야’ 하고 말끝을 흐리는 느낌."
       },
@@ -1193,6 +1246,8 @@ const EPISODES = [
         pron: "이마, 이쿠라 타맛테루노?",
         ko: "지금 얼마나 모았어?",
         expr: "いくら〜てるの？",
+        exprJa: "いくら〜てるの？",
+        exprKo: "얼마나 ~하고 있어?",
         lv: "N4", yg: "いくら貯まってるの",
         note: "<strong>いくら</strong> = 얼마. <strong>貯まってる</strong>는 貯まっている의 구어체로 ‘모여 있어(모았어)’."
       },
@@ -1202,6 +1257,8 @@ const EPISODES = [
         pron: "마다 쵸킨시테나이요.",
         ko: "아직 저축 안 했어.",
         expr: "まだ〜てない / 貯金する",
+        exprJa: "まだ〜てない / 貯金する",
+        exprKo: "아직 ~하지 않았다 / 저축하다",
         lv: "N4", yg: "貯金してない",
         note: "<strong>まだ〜てない</strong>는 ‘아직 ~하지 않았다’. <strong>貯金(ちょきん)する</strong> = 저축하다(돈을 모으다)."
       },
@@ -1211,8 +1268,10 @@ const EPISODES = [
         pron: "이츠카라 쵸킨스루노?",
         ko: "언제부터 저축할 거야?",
         expr: "いつから〜するの？",
+        exprJa: "いつから〜するの？",
+        exprKo: "언제부터 ~할 거야?",
         lv: "N4", yg: "いつから貯金するの",
-        note: "<strong>いつから</strong> = 언제부터. 108번 「いくら貯まってるの？」와 짝을 이루는 질문이에요."
+        note: "<strong>いつから</strong> = 언제부터. #8 「いくら貯まってるの？」와 짝을 이루는 질문이에요."
       },
       {
         id: 111, ep: "EP.02", speaker: "m2", name: "히데키", audio: "audio/ep02_11.mp3",
@@ -1220,8 +1279,10 @@ const EPISODES = [
         pron: "큐-료-가 아갓타라네.",
         ko: "월급이 오르면 말이야.",
         expr: "〜たらね / 給料が上がる",
+        exprJa: "〜たらね / 給料が上がる",
+        exprKo: "~하면 말이야 / 월급이 오르다",
         lv: "N4", yg: "給料が上がったら",
-        note: "<strong>給料(きゅうりょう)</strong> = 월급. <strong>上がる(あがる)</strong> = 오르다. 107번 「お金が貯まったらね」와 같은 <strong>〜たらね</strong> 패턴이 반복돼요."
+        note: "<strong>給料(きゅうりょう)</strong> = 월급. <strong>上がる(あがる)</strong> = 오르다. #7 「お金が貯まったらね」와 같은 <strong>〜たらね</strong> 패턴이 반복돼요."
       },
       {
         id: 112, ep: "EP.02", speaker: "m2", name: "히데키", audio: "audio/ep02_12.mp3",
@@ -1229,6 +1290,8 @@ const EPISODES = [
         pron: "이마노 큐-료-쟈, 나카나카 쵸킨데키나이요.",
         ko: "지금 월급으로는 돈 모으기가 쉽지 않아.",
         expr: "〜じゃ〜できない / なかなか",
+        exprJa: "〜じゃ〜できない / なかなか",
+        exprKo: "~로는 ~할 수 없다 / 좀처럼",
         lv: "N4", yg: "なかなか貯金できない",
         note: "<strong>〜じゃ</strong>는 〜では의 구어체(‘~로는’). <strong>なかなか〜ない</strong> = 좀처럼 ~하지 않다(쉽지 않다)."
       },
@@ -1238,6 +1301,8 @@ const EPISODES = [
         pron: "쟈-, 못토 큐-료-노 타카이 카이샤니 텐쇼쿠시타라?",
         ko: "그럼 월급 더 많이 주는 회사로 이직하는 게 어때?",
         expr: "〜たら？ (〜하는 게 어때?) / 転職",
+        exprJa: "〜たら？ / 転職",
+        exprKo: "~하는 게 어때? / 이직",
         lv: "N3", yg: "転職したら",
         note: "<strong>〜たら？</strong>는 제안할 때 쓰는 ‘~하면 어때?’ 표현이에요. <strong>転職(てんしょく)</strong> = 이직."
       },
@@ -1247,6 +1312,8 @@ const EPISODES = [
         pron: "이- 카이샤가 미츠캇타라네.",
         ko: "좋은 회사를 찾으면 말이야.",
         expr: "見つかる (찾아지다)",
+        exprJa: "見つかる",
+        exprKo: "찾아지다",
         lv: "N4", yg: "見つかったら",
         note: "<strong>見つかる</strong>는 ‘찾아지다(발견되다)’. 「いい会社が見つかったらね」도 〜たら 조건문이에요. 영상에서 見つかったら가 빨갛게 강조돼요."
       },
@@ -1256,6 +1323,8 @@ const EPISODES = [
         pron: "이마, 사가시테루노?",
         ko: "지금 알아보고 있어?",
         expr: "探す (찾다/알아보다)",
+        exprJa: "探す",
+        exprKo: "찾다·알아보다",
         lv: "N4", yg: "探してる",
         note: "<strong>探す(さがす)</strong> = 찾다, 알아보다. 探してる는 探している의 구어체."
       },
@@ -1265,6 +1334,8 @@ const EPISODES = [
         pron: "이마 촛토 이소가시쿠테…",
         ko: "지금은 좀 바빠서….",
         expr: "〜くて (이유로 말끝 흐리기)",
+        exprJa: "〜くて",
+        exprKo: "~해서",
         lv: "N4", yg: "忙しくて",
         note: "<strong>忙しい(いそがしい)</strong> = 바쁘다. 〜くて로 말을 끊으면 ‘바빠서 (그래서 아직…)’처럼 뒤를 흐리는 말투예요. 화면 자막은 「忙しくて‥‥。」로 적혀 있어요."
       },
@@ -1274,6 +1345,8 @@ const EPISODES = [
         pron: "시고토가 오치츠이타라, 사가스요.",
         ko: "일이 좀 안정되면 알아볼 거야.",
         expr: "落ち着く (안정되다) / 〜たら",
+        exprJa: "落ち着く / 〜たら",
+        exprKo: "안정되다 / ~하면",
         lv: "N3", yg: "落ち着いたら",
         note: "<strong>落ち着く(おちつく)</strong> = 안정되다, 가라앉다. 仕事が落ち着いたら = ‘일이 좀 진정되면’. 영상에서 落ち着いたら가 빨갛게 강조돼요."
       }
@@ -1302,6 +1375,8 @@ const EPISODES = [
         pron: "와타시니 히토리구라시 난테 데키나잇테 키메츠케테쿠루카라…",
         ko: "나보고 혼자 살기는커녕 못 한다고 단정부터 해 대니까…",
         expr: "〜なんて / 決めつける / 〜てくる",
+        exprJa: "〜なんて / 決めつける / 〜てくる",
+        exprKo: "~ 따위 / 단정하다 / ~해 대다",
         lv: "N3", yg: "決めつける",
         note: "<strong>一人暮らし(ひとりぐらし)</strong> = 혼자 살기, 자취. <strong>〜なんて</strong>는 ‘~ 따위/커녕’ 하고 낮춰 말하는 표현이에요. <strong>決めつける(きめつける)</strong> = 단정하다, 몰아붙이다. 「出来ないって」는 「出来ない」 + 「って」(인용)로 ‘못 한다고’. 영상에서는 0:06 「お母さん」에 이어 0:07 「私に一人暮らしなんて出来ないって」, 0:09 「決めつけてくるから…」로 두 줄에 걸쳐 나옵니다."
       },
@@ -1311,6 +1386,8 @@ const EPISODES = [
         pron: "아노코, 마다 나니모 데키나인다카라",
         ko: "저 애는 아직 아무것도 못 하는데…",
         expr: "あの子 / 何も出来ない / 〜んだから",
+        exprJa: "あの子 / 何も出来ない / 〜んだから",
+        exprKo: "저 애 / 아무것도 못 하다 / ~인데",
         lv: "N4", yg: "何も出来ない",
         note: "<strong>あの子(あのこ)</strong> = 저 아이(여기선 딸). <strong>何も出来ない(なにもできない)</strong> = 아무것도 못 하다. <strong>〜んだから</strong>는 ‘~인데(그러니 당연히)’ 하고 상대를 타이르듯 이유를 덧붙이는 말끝이에요."
       },
@@ -1320,6 +1397,8 @@ const EPISODES = [
         pron: "“데키나이” 떼 오시에테카라 이우 코토바쟈나이노카?",
         ko: "'못 해'라는 말은 가르쳐 주고 나서 할 말 아니냐?",
         expr: "〜てから / 言う言葉じゃないのか",
+        exprJa: "〜てから / 言う言葉じゃないのか",
+        exprKo: "~한 다음에 / 할 말이 아니냐",
         lv: "N3", yg: "言葉じゃない",
         note: "0:14 「“出来ない”って」 → 0:16 「教えてから言う言葉じゃないのか？」로 이어지는 아빠의 대사. <strong>〜てから</strong> = ‘~한 다음에’, <strong>言う言葉じゃないのか？</strong> = ‘~할 말이 아니냐?’ 하고 되묻는 표현이에요. 화면 자막은 出来ない에 큰따옴표(“ ”)를 붙여 ‘못 한다’는 말 자체를 강조했어요."
       },
@@ -1329,6 +1408,8 @@ const EPISODES = [
         pron: "코메노 타키카타스라 와카라나이 히토가 지리츠 난테 데키루 와케나이데쇼!",
         ko: "밥 짓는 법조차 모르는 사람이 자립은 무슨 자립이야!",
         expr: "〜すら / 〜わけない / 自立",
+        exprJa: "〜すら / 〜わけない / 自立",
+        exprKo: "~조차 / ~할 리 없다 / 자립",
         lv: "N2", yg: "出来るわけない",
         note: "<strong>すら</strong> = ‘~조차’. <strong>〜わけない</strong> = ‘~할 리가 없다’. <strong>自立(じりつ)</strong> = 자립. <strong>炊き方(たきかた)</strong> = 짓는 법(炊く = 밥을 짓다). 0:19 「米の炊き方すらわからない人が」에 이어 0:20 「自立なんて出来るわけないでしょ！」가 나와요. 자동자막의 「米の炊き方すらわからない人が自立なんてできるわけないでしょう」가 화면 자막과 같은 대사예요."
       },
@@ -1338,6 +1419,8 @@ const EPISODES = [
         pron: "고한니 시츄- 카케루노!?",
         ko: "밥에 스튜를 부어 먹는다고!?",
         expr: "〜にかける / 〜の！？(놀람)",
+        exprJa: "〜にかける / 〜の！？",
+        exprKo: "~에 붓다·끼얹다 / ~라고!?",
         lv: "N4", yg: "ご飯にシチュー",
         note: "<strong>ご飯(ごはん)にシチューをかける</strong> = 밥에 스튜를 붓다·끼얹다. <strong>かける</strong>는 액체·소스를 ‘붓다, 끼얹다’라는 뜻이에요. 영상 제목 「シチューをご飯にかけるのってあり？なし？」의 주제 그 자체인 장면으로, 1:05 「家ではこれが常識…」, 2:04 「ご飯にシチューかけるのって珍しいのかな？」, 2:07 「家ではこれが常識だからね…」로 이어집니다."
       },
@@ -1347,6 +1430,8 @@ const EPISODES = [
         pron: "하나레테카라 키즈쿠 코토떼, 이로이로 아루요네~",
         ko: "떨어져 보고 나서야 깨닫는 것들, 참 여러 가지 있잖아~",
         expr: "離れる / 気付く / 〜ことって",
+        exprJa: "離れる / 気付く / 〜ことって",
+        exprKo: "떨어지다 / 깨닫다 / ~하는 것이란",
         lv: "N3", yg: "気付く",
         note: "<strong>離れる(はなれる)</strong> = 떨어지다, 곁을 떠나다. <strong>気付く(きづく)</strong> = 깨닫다, 눈치채다. <strong>〜ことって</strong> = ‘~하는 것이란’. 1:11~1:12의 딸 나레이션으로, 혼자 살기 시작한 딸이 집의 소중함을 하나씩 떠올리는 장면이에요."
       },
@@ -1356,6 +1441,8 @@ const EPISODES = [
         pron: "후쿠와 시젠니 탄스니 카엣테코나이토카, 이에니 카엣타라 아타리마에노 요-니 아타타카이 고한가 데테쿠루토카, 「오카에리」떼 코토바노 아타타카사토카…",
         ko: "옷은 저절로 옷장으로 돌아오지 않는다든가, 집에 돌아가면 당연한 듯 따뜻한 밥이 차려져 있다든가, '어서 와'라는 말의 따뜻함이라든가…",
         expr: "自然に / 当たり前のように / 〜とか〜とか",
+        exprJa: "自然に / 当たり前のように / 〜とか〜とか",
+        exprKo: "저절로 / 당연한 듯이 / ~라든가 ~라든가",
         lv: "N3", yg: "当たり前のように",
         note: "<strong>自然に(しぜんに)</strong> = 저절로. <strong>当たり前のように(あたりまえのように)</strong> = 당연한 것처럼. <strong>〜とか〜とか</strong> = ‘~라든가 ~라든가’ 하고 예를 나열해요. <strong>「おかえり」</strong>는 집에 돌아온 사람에게 하는 인사(‘어서 와’)이고, 돌아온 사람이 하는 <strong>「ただいま」</strong>와 짝을 이뤄요. 화면 자막은 1:13~1:14 「服は自然にタンスに返ってこないとか」 → 1:16 「家に帰ったら、当たり前のように」 → 1:18 「温かいご飯が出てくるとか」 → 1:20 「「おかえり」って言葉の温かさとか…」 순서로 나옵니다(자동자막에는 帰ってこない로 적혀 있었지만 화면 자막은 返ってこない)."
       },
@@ -1365,6 +1452,8 @@ const EPISODES = [
         pron: "모-, 잇슈-칸모 카엣테키테나인다조!?",
         ko: "야, 일주일이나 집에 안 들어왔잖아!?",
         expr: "〜も (강조) / 〜てないんだぞ",
+        exprJa: "〜も / 〜てないんだぞ",
+        exprKo: "~이나 / ~하지 않았잖아!?",
         lv: "N4", yg: "1週間も",
         note: "1週間(いっしゅうかん)も의 <strong>も</strong> = ‘~이나’(강조). <strong>帰ってきてない</strong>는 帰ってきていない의 구어체로 ‘(아직) 돌아오지 않았다’. <strong>〜んだぞ！？</strong> = 강하게 따지고 다그치는 말투예요. 딸과의 통화 중에 엄마가 ‘일주일이나 집에 안 왔잖아!’ 하고 쏟아붓는 장면(1:33)."
       },
@@ -1374,6 +1463,8 @@ const EPISODES = [
         pron: "오쿠리다시테 아게타이! 데모, 오토하가 히토리데 이키테이케루카 신파이나노!",
         ko: "보내 주고 싶어! 그래도 音羽가 혼자서 살아갈 수 있을지 걱정돼서!",
         expr: "〜てあげたい / 生きていけるか / 心配なの",
+        exprJa: "〜てあげたい / 生きていけるか / 心配なの",
+        exprKo: "~해 주고 싶다 / 살아갈 수 있을지 / 걱정돼",
         lv: "N3", yg: "生きていけるか",
         note: "<strong>送り出す(おくりだす)</strong> = (집을 나가는 사람을) 배웅하다, 내보내다. <strong>〜てあげたい</strong> = ‘~해 주고 싶다’. <strong>生きていけるか</strong> = ‘살아갈 수 있을지’. <strong>〜なの</strong>는 감정을 강조해 말하는 말끝이에요. 1:37 「私だって…」에 이어 1:40 「送り出してあげたい！」 → 1:41 「でも、音羽が一人で生きていけるか」 → 1:43 「心配なの！」로 나오는 엄마의 진심(딸 이름 音羽의 읽는 법은 화면 자막에 표기되지 않아 おとは로 적었어요)."
       },
@@ -1383,6 +1474,8 @@ const EPISODES = [
         pron: "고한, 타케루요-니 낫탄다",
         ko: "밥도 짓게 됐구나",
         expr: "炊ける (지을 수 있다) / 〜ようになる",
+        exprJa: "炊ける / 〜ようになる",
+        exprKo: "지을 수 있다 / ~하게 되다",
         lv: "N4", yg: "炊けるようになった",
         note: "<strong>炊ける(たける)</strong>는 炊く(밥을 짓다)의 가능형 ‘지을 수 있다’. <strong>〜ようになったんだ</strong> = ‘~하게 됐구나’. 0:19의 「米の炊き方すらわからない」와 맞물리는 대사로, 딸의 자취방을 찾아온 엄마가 밥솥을 보고 하는 말(1:56)."
       },
@@ -1392,6 +1485,8 @@ const EPISODES = [
         pron: "아노네… 신파이 카케테 고멘나사이! 와타시노 카에루 바쇼와 코코다요",
         ko: "있잖아… 걱정 끼쳐서 미안해! 내가 돌아갈 곳은 바로 여기야",
         expr: "心配かける / 帰る場所",
+        exprJa: "心配かける / 帰る場所",
+        exprKo: "걱정 끼치다 / 돌아갈 곳",
         lv: "N4", yg: "帰る場所",
         note: "<strong>心配かける</strong> = 걱정 끼치다. <strong>あのね…</strong> = ‘있잖아…’ 하고 조심스럽게 말을 꺼내는 표현. <strong>帰る場所(かえるばしょ)</strong> = 돌아갈 곳. 드라마 제목 「帰る場所」가 그대로 나오는 핵심 대사예요. 화면 자막은 2:13 「あのね…」 → 2:15 「心配かけてごめんなさい！」 → 2:17~2:19 「私の帰る場所はここだよ」."
       },
@@ -1401,6 +1496,8 @@ const EPISODES = [
         pron: "난데모 히토리데 데키루요-니 낫테, 오카-상오 타스케타이. 이마와… 마다 무리다케도",
         ko: "뭐든 혼자 할 수 있게 돼서 엄마를 도와주고 싶어. 지금은… 아직 무리지만",
         expr: "なんでも / 〜ようになって / 助けたい / 〜だけど",
+        exprJa: "なんでも / 〜ようになって / 助けたい / 〜だけど",
+        exprKo: "뭐든 / ~하게 되어 / 돕고 싶다 / ~지만",
         lv: "N3", yg: "助けたい",
         note: "<strong>なんでも</strong> = 무엇이든. <strong>助ける(たすける)</strong> = 돕다. <strong>〜ようになって</strong> = ‘~하게 되어(서)’. <strong>今は…まだ無理だけど</strong> = ‘지금은… 아직 안 되지만’. 화면 자막은 2:20 「なんでも一人で出来るようになって」 → 2:22 「お母さんを助けたい」 → 2:23~2:24 「今は…まだ無理だけど」."
       },
@@ -1410,8 +1507,10 @@ const EPISODES = [
         pron: "타다이마!",
         ko: "다녀왔어!",
         expr: "ただいま (귀가 인사)",
+        exprJa: "ただいま",
+        exprKo: "다녀왔어!",
         lv: "N5", yg: "ただいま",
-        note: "집에 돌아왔을 때 하는 인사 ‘다녀왔어!’. 207번의 <strong>「おかえり」</strong>(‘어서 와’)와 짝을 이루는 말이에요(2:34). 이어서 2:37 「音羽」, 2:40 「いつでも、帰ってきなさい」로 이어집니다."
+        note: "집에 돌아왔을 때 하는 인사 ‘다녀왔어!’. #7의 <strong>「おかえり」</strong>(‘어서 와’)와 짝을 이루는 말이에요(2:34). 이어서 2:37 「音羽」, 2:40 「いつでも、帰ってきなさい」로 이어집니다."
       },
       {
         id: 214, ep: "EP.03", speaker: "f2", name: "엄마", audio: "audio/ep03_14.mp3",
@@ -1419,6 +1518,8 @@ const EPISODES = [
         pron: "이츠데모, 카엣테키나사이",
         ko: "언제든, 돌아오렴",
         expr: "いつでも / 〜なさい",
+        exprJa: "いつでも / 〜なさい",
+        exprKo: "언제든 / ~하렴",
         lv: "N4", yg: "帰ってきなさい",
         note: "<strong>いつでも</strong> = 언제라도. <strong>〜なさい</strong>는 부모가 아이에게 ‘~하렴’ 하고 이르는 말이에요. 벚꽃 아래 엄마의 마지막 대사로, 화면 자막에는 「いつでも、帰ってきなさい」처럼 쉼표가 들어가 있어요(2:40)."
       }
@@ -1449,6 +1550,8 @@ const EPISODES = [
         pron: "지분노 탄죠-비, 와스레테타노니.",
         ko: "내 생일도 잊고 있었는데.",
         expr: "〜てたのに",
+        exprJa: "〜てたのに",
+        exprKo: "~하고 있었는데",
         lv: "N4", yg: "忘れてたのに",
         note: "<strong>忘れてた</strong>는 忘れていた의 회화 축약. <strong>のに</strong>는 ‘~인데(아쉽거나 예상 밖)’ 뉘앙스를 담아 혼잣말에 자주 써요(0:12)."
       },
@@ -1459,6 +1562,8 @@ const EPISODES = [
         pron: "코레, 타베테 미테.",
         ko: "이거 먹어 봐.",
         expr: "〜てみる",
+        exprJa: "〜てみる",
+        exprKo: "~해 봐",
         lv: "N4", yg: "食べてみて",
         note: "<strong>〜てみて</strong>는 ‘~해 봐’라고 가볍게 권할 때 쓰는 대표 회화 표현이에요(0:21)."
       },
@@ -1469,6 +1574,8 @@ const EPISODES = [
         pron: "오이시이!",
         ko: "맛있어!",
         expr: "감탄",
+        exprJa: "おいしい！",
+        exprKo: "맛있어!",
         lv: "N5", yg: "おいしい",
         note: "한 입 먹고 바로 터져 나오는 짧은 감탄사예요(0:25)."
       },
@@ -1479,6 +1586,8 @@ const EPISODES = [
         pron: "얏파리 마마와 다메다메다네.",
         ko: "역시 엄마는 엉망이네.",
         expr: "やっぱり / ダメダメ",
+        exprJa: "やっぱり / ダメダメ",
+        exprKo: "역시 / 엉망이네",
         lv: "N4", yg: "やっぱり",
         note: "<strong>やっぱり</strong> = 역시, <strong>ダメダメ</strong> = 아주 서툴거나 엉망인 상태. 스스로를 낮춰 말할 때 자주 써요(0:31)."
       },
@@ -1489,6 +1598,8 @@ const EPISODES = [
         pron: "바-바모 료-리, 토쿠이나 호-쟈 나쿠테.",
         ko: "할머니도 요리를 잘하는 편은 아니라서.",
         expr: "〜な方(ほう)じゃない",
+        exprJa: "〜な方じゃない",
+        exprKo: "~한 편은 아니다",
         lv: "N3", yg: "得意なほう",
         note: "<strong>得意(とくい)</strong> = 잘함, 특기. <strong>〜な方じゃない</strong>는 ‘~한 편은 아니다’로 부드럽게 겸손히 말하는 표현이에요(0:38)."
       },
@@ -1499,6 +1610,8 @@ const EPISODES = [
         pron: "코레 츠캇타라, 와타시니모 데키타노.",
         ko: "이거 썼더니 나도 할 수 있었어.",
         expr: "〜たら / 〜にもできた",
+        exprJa: "〜たら / 〜にもできた",
+        exprKo: "~하니 / 나도 할 수 있었어",
         lv: "N4", yg: "使ったら",
         note: "<strong>使ったら</strong> = 써 보았더니. 문장 끝 <strong>の</strong>는 부드럽게 이유나 상황을 전하는 여성·가족 회화 어미예요(0:44)."
       },
@@ -1509,6 +1622,8 @@ const EPISODES = [
         pron: "아이죠- 코메테 잇테루 츠모리닷탄다케도…",
         ko: "애정을 담아 말한 거였는데…",
         expr: "〜つもりだったんだけど",
+        exprJa: "〜つもりだったんだけど",
+        exprKo: "~할 생각이었는데…",
         lv: "N3", yg: "つもりだった",
         note: "<strong>愛情を込める</strong> = 애정을 담다. <strong>〜つもりだった</strong> = ~할 생각이었다/그럴 의도였다(0:51)."
       },
@@ -1519,6 +1634,8 @@ const EPISODES = [
         pron: "춋토 이야나 이이카타닷타노카모. 고멘나사이.",
         ko: "좀 기분 나쁜 말투였나 봐. 미안해.",
         expr: "〜のかも",
+        exprJa: "〜のかも",
+        exprKo: "~인지도 몰라",
         lv: "N3", yg: "かもしれない",
         note: "<strong>言い方(いいかた)</strong> = 말투, 말하는 방식. <strong>〜のかも</strong>는 ‘~인지도 몰라(のかも知れない의 줄임)’(0:54)."
       },
@@ -1529,6 +1646,8 @@ const EPISODES = [
         pron: "마마와 스고인다요. 이츠모 에가오데, 스구 키즈이테 쿠레루시.",
         ko: "엄마는 대단해. 늘 웃는 얼굴이고 금방 알아채 주잖아.",
         expr: "〜てくれるし",
+        exprJa: "〜てくれるし",
+        exprKo: "~해 주니까",
         lv: "N4", yg: "気づいてくれる",
         note: "<strong>気づく(きづく)</strong> = 알아채다. <strong>〜てくれるし</strong>는 고마운 이유를 덧붙여 말할 때 자연스럽게 이어 주는 말이에요(1:00)."
       },
@@ -1539,6 +1658,8 @@ const EPISODES = [
         pron: "와타시니 톳테 마마와 햐쿠텐다요.",
         ko: "나한테 엄마는 100점이야.",
         expr: "〜にとって",
+        exprJa: "〜にとって",
+        exprKo: "~에게 있어서",
         lv: "N3", yg: "私にとって",
         note: "<strong>〜にとって</strong> = ‘~에게 있어서, ~한테’. 소중한 사람에 대한 평가를 전할 때 딱 좋은 문형이에요(1:08)."
       }
@@ -1727,16 +1848,23 @@ function makeLineCard(line, idx, forReview=false){
 
   const isBm = bmIds.has(line.id);
   const isDone = doneIds.has(line.id);
-  const dispIdx = forReview ? line.ep : `#${idx + 1}`;
+  let lineNo = idx + 1;
+  if (forReview) {
+    const _ep = EPISODES.find(e => e.lines.some(x => x.id === line.id));
+    if (_ep) lineNo = _ep.lines.findIndex(x => x.id === line.id) + 1;
+  }
   const lv = dramaLvOf(line);
   const yg = dramaYgOf(line);
 
   card.innerHTML = `
     <div class="line-head">
-      <div>
-        <span class="speaker ${line.speaker}">${line.name}</span>
-        <span class="line-idx">${dispIdx} · ${line.expr}</span>
+      <div class="ch-top">
+        <span class="ch-no">#${lineNo}</span>
+        <span class="ch-expr">${line.exprJa || line.expr || ''}</span>
         <span class="lv-badge">${lv}</span>
+      </div>
+      <div class="ch-sub">
+        <span class="ch-line"><span class="speaker ${line.speaker}">${line.name}</span> · <span class="ch-ko">${line.exprKo || ''}</span></span>
       </div>
     </div>
     <div class="line-tap" data-act="play">
@@ -2068,7 +2196,6 @@ function updateYtScrollOffset(){
     const collapsed = card.classList.toggle("collapsed");
     btn.textContent = collapsed ? "펼치기 ▼" : "접기 ▲";
     btn.setAttribute("aria-expanded", String(!collapsed));
-    if (collapsed) { try { if (ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){} }
     updateYtScrollOffset();
   });
 })();
@@ -2309,7 +2436,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
     <div class="lec-cards">
       <div class="lec-card" id="lecCard1">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 1 · #302</span><button class="lec-jump" data-lecjump="1" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-head"><span class="lec-badge">POINT 1 · #2</span><button class="lec-jump" data-lecjump="1" type="button">이 부분 듣기 ▶</button></div>
         <div class="lec-jp"><ruby>食<rt>た</rt></ruby>べて<span class="lec-hl">みて！<svg class="lec-mark" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M2,8 Q40,2 78,7 T118,5"/></svg></span></div>
         <div class="lec-ko">먹어 봐! (부담 없이 권할 때)</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>食<rt>た</rt></ruby>べて!</b>만 쓰면 지시하는 느낌이지만, <b>~てみて</b>를 붙이면 "한 번 맛 좀 봐, 어때?" 하고 부드럽게 권하는 뉘앙스가 됩니다.</div></div>
@@ -2317,7 +2444,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
       </div>
       <div class="lec-card" id="lecCard2">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 2 · #305</span><button class="lec-jump" data-lecjump="2" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-head"><span class="lec-badge">POINT 2 · #5</span><button class="lec-jump" data-lecjump="2" type="button">이 부분 듣기 ▶</button></div>
         <div class="lec-jp">ばあばも<ruby>料理<rt>りょうり</rt></ruby>、<ruby>得意<rt>とくい</rt></ruby><span class="lec-hl">な<ruby>方<rt>ほう</rt></ruby>じゃなくて<svg class="lec-mark" viewBox="0 0 180 12" preserveAspectRatio="none"><path d="M2,7 Q55,1 115,8 T178,4"/></svg></span></div>
         <div class="lec-ko">할머니도 요리는 잘하는 편이 아니라서요.</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx">"못해요"라고 딱 잘라 말하기보다 <b>~な<ruby>方<rt>ほう</rt></ruby>(편)</b>로 쿠션을 깔면 훨씬 부드럽고 어른스럽게 들립니다!</div></div>
@@ -2325,7 +2452,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
       </div>
       <div class="lec-card" id="lecCard3">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 3 · #308</span><button class="lec-jump" data-lecjump="3" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-head"><span class="lec-badge">POINT 3 · #8</span><button class="lec-jump" data-lecjump="3" type="button">이 부분 듣기 ▶</button></div>
         <div class="lec-jp">ちょっと<ruby>嫌<rt>いや</rt></ruby>な<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>だった<span class="lec-hl">のかも<svg class="lec-mark" viewBox="0 0 130 12" preserveAspectRatio="none"><path d="M2,8 Q45,2 88,8 T128,4"/></svg></span></div>
         <div class="lec-ko">조금 기분 나쁜 말투였을지도 몰라요.</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b>~のかもしれない</b>의 일상 줄임말! 단정을 피하면서 조심스럽게 추측·반성할 때 자주 씁니다.</div></div>
