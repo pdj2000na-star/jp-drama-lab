@@ -2092,7 +2092,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
       if (act.idx >= 1 && cards[act.idx]) cards[act.idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }
-  if (openBtn) openBtn.addEventListener("click", () => { pauseOthers(); modal.classList.add("open"); update(); });
+  if (openBtn) openBtn.addEventListener("click", () => { pauseOthers(); modal.classList.add("open"); update(); audio.play().catch(()=>{}); });
   if (closeBtn) closeBtn.addEventListener("click", closeLec);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeLec(); });
   document.querySelectorAll(".tab").forEach(tb => tb.addEventListener("click", closeLec));
