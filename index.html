@@ -662,9 +662,7 @@
     <button class="tab" data-tab="review">⭐ 복습장</button>
   </nav>
 
-  <!-- TAB 1: Shadowing -->
-  <section id="tab-shadow">
-    <div class="yt-embed-card hidden" id="ytEmbedCard">
+  <div class="yt-embed-card hidden" id="ytEmbedCard">
       <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
       <div class="yt-ctrl-row">
         <div class="yt-speeds" aria-label="영상 배속">
@@ -682,6 +680,10 @@
         <button class="yt-btn-sm active" id="ytLoopSeg" type="button" style="width:100%;">🔁 선택 문장 구간 반복 ON</button>
       </div>
     </div>
+
+  <!-- TAB 1: Shadowing -->
+  <section id="tab-shadow">
+    
     <div class="player-bar">
       <div class="ctrl-row">
         <button class="btn primary" id="playAllBtn">▶ 전체 연속 듣기</button>
@@ -1667,6 +1669,9 @@ document.querySelectorAll(".tab").forEach(tab => {
     const target = tab.dataset.tab;
     document.getElementById("tab-shadow").classList.toggle("hidden", target !== "shadow");
     document.getElementById("tab-quiz").classList.toggle("hidden", target !== "quiz");
+    try { playAll = false; if (audioEl) audioEl.pause(); } catch(e){}
+    try { if (typeof ytReady !== "undefined" && ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
+    const _yc = document.getElementById("ytEmbedCard"); if (_yc) _yc.classList.toggle("hidden", target === "quiz");
     document.getElementById("tab-review").classList.toggle("hidden", target !== "review");
     if (target === "review") renderReview();
   });
