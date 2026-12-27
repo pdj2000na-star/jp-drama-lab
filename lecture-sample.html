@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>원포인트 미니 강의 샘플 · EP.04 ママったら 3話</title>
+<style>
+  :root {
+    --bg: #0e1715;
+    --board: #162622;
+    --board-hi: #1d332d;
+    --line: #2d4c44;
+    --chalk: #f5f2e8;
+    --muted: #9eb4ac;
+    --yel: #fde047;
+    --pink: #fb7185;
+    --mint: #5eead4;
+    --sky: #7dd3fc;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--chalk);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
+    overflow-x: clip;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 12px 12px 64px; }
+
+  .hero {
+    background: linear-gradient(135deg, #1b312b, #12201d);
+    border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px 16px; margin-bottom: 10px;
+  }
+  .hero .tag {
+    display: inline-block; font-size: 11px; font-weight: 800; color: #0e1715;
+    background: var(--yel); padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .hero h1 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+  .hero p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+  /* Sticky Player */
+  .player-sticky {
+    position: -webkit-sticky; position: sticky; top: 0; z-index: 40;
+    background: var(--bg); padding: 4px 0 8px;
+  }
+  .player {
+    background: #13221e; border: 1.5px solid #3c665b; border-radius: 16px;
+    padding: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .p-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .play-btn {
+    width: 48px; height: 48px; border-radius: 50%; border: 0; flex-shrink: 0;
+    background: var(--yel); color: #0e1715; font-size: 20px; font-weight: 900;
+    display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(253,224,71,0.3);
+  }
+  .p-meta { flex: 1; min-width: 0; }
+  .p-now { font-size: 13px; font-weight: 800; color: var(--yel); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-time { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .bar-wrap { position: relative; height: 22px; display: flex; align-items: center; cursor: pointer; }
+  .bar-bg { width: 100%; height: 6px; background: #263f38; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint), var(--yel)); border-radius: 999px; transition: width 0.1s linear; }
+  .ctrl-row { display: grid; grid-template-columns: 1fr 1fr repeat(4, 0.85fr); gap: 5px; margin-top: 6px; }
+  .cbtn {
+    border: 1px solid var(--line); background: #0e1715; color: var(--chalk);
+    border-radius: 9px; padding: 6px 2px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .cbtn.active { background: var(--mint); border-color: var(--mint); color: #0b1916; }
+  .sec-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+  .sbtn {
+    border: 1px solid #2b4a42; background: #162823; color: var(--muted);
+    border-radius: 8px; padding: 6px 4px; font-size: 11px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sbtn.on { border-color: var(--yel); color: var(--yel); background: rgba(253,224,71,0.12); }
+
+  /* Chalkboard Cards */
+  .cards { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+  .card {
+    background: var(--board); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 16px 15px; position: relative; transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+    scroll-margin-top: 195px;
+  }
+  .card.active {
+    border-color: var(--yel); background: var(--board-hi);
+    box-shadow: 0 0 0 1px rgba(253,224,71,0.28), 0 10px 28px rgba(0,0,0,0.38);
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .pt-badge {
+    font-size: 11.5px; font-weight: 800; color: #0e1715; background: var(--mint);
+    padding: 3px 9px; border-radius: 999px;
+  }
+  .card.active .pt-badge { background: var(--yel); }
+  .jump-sm {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .card.active .jump-sm { border-color: var(--yel); color: var(--yel); }
+
+  .jp-line {
+    font-size: 22px; font-weight: 800; line-height: 1.75; letter-spacing: 0.01em;
+    margin: 2px 0 6px; position: relative; display: block;
+  }
+  .hl {
+    position: relative; display: inline-block; padding: 0 3px; border-radius: 6px;
+    transition: background 0.45s ease, color 0.45s ease;
+  }
+  .hl-mark {
+    position: absolute; left: -2px; right: -2px; bottom: -6px; width: calc(100% + 4px); height: 12px;
+    pointer-events: none; overflow: visible;
+  }
+  .hl-mark path {
+    fill: none; stroke: var(--pink); stroke-width: 4; stroke-linecap: round;
+    stroke-dasharray: 260; stroke-dashoffset: 260;
+    transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card.stage-1 .hl {
+    background: rgba(253,224,71,0.22); color: #fef9c3;
+  }
+  .card.stage-1 .hl-mark path { stroke-dashoffset: 0; }
+
+  .star-pop {
+    position: absolute; right: 12px; top: 44px; font-size: 26px; color: var(--yel);
+    opacity: 0; transform: scale(0.3) rotate(-25deg);
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none; text-shadow: 0 0 12px rgba(253,224,71,0.55);
+  }
+  .card.stage-1 .star-pop { opacity: 1; transform: scale(1) rotate(8deg); }
+
+  .ko-line { font-size: 13.5px; color: var(--sky); margin-bottom: 10px; }
+
+  .chalk-box {
+    background: rgba(14,23,21,0.58); border: 1px dashed #3d6359; border-radius: 12px;
+    padding: 11px 12px; margin-top: 8px;
+    opacity: 0.42; transform: translateY(4px);
+    transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.45s ease;
+  }
+  .card.stage-1 .chalk-box.tip-box {
+    opacity: 1; transform: translateY(0); border-color: var(--yel);
+  }
+  .card.stage-2 .chalk-box.ex-box {
+    opacity: 1; transform: translateY(0); border-color: var(--mint);
+  }
+  .box-title { font-size: 11.5px; font-weight: 800; color: var(--yel); margin-bottom: 5px; }
+  .ex-box .box-title { color: var(--mint); }
+  .box-text { font-size: 13px; line-height: 1.58; color: var(--chalk); }
+  .ex-item {
+    display: flex; justify-content: space-between; gap: 8px; padding: 6px 0;
+    border-top: 1px solid rgba(255,255,255,0.08); font-size: 13.5px;
+  }
+  .ex-item:first-of-type { border-top: 0; padding-top: 2px; }
+  .ex-jp { font-weight: 800; color: #fef9c3; }
+  .ex-ko { color: var(--muted); font-size: 12.5px; text-align: right; }
+
+  .foot {
+    margin-top: 18px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="tag">SAMPLE · 원포인트 미니 강의</span>
+    <h1>🎓 드라마 랩 EP.04 『ママったら 3話』</h1>
+    <p>재생 버튼을 누르면 선생님 음성에 맞춰 <b>핵심 단어 형광펜 · 밑줄 · 별표 · 응용 예문</b>이 칠판처럼 자동으로 펼쳐집니다! (기존 4개 앱은 건드리지 않은 샘플 전용 페이지예요.)</p>
+  </div>
+
+  <div class="player-sticky">
+    <div class="player">
+      <div class="p-top">
+        <button class="play-btn" id="btnPlay">▶</button>
+        <div class="p-meta">
+          <div class="p-now" id="nowLabel">재생을 눌러 미니 강의를 시작해 보세요 (2분 26초)</div>
+          <div class="p-time"><span id="curTime">0:00</span> / <span id="totTime">2:26</span></div>
+        </div>
+      </div>
+      <div class="bar-wrap" id="barWrap">
+        <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+      </div>
+      <div class="ctrl-row">
+        <button class="cbtn" id="btnBack5">↺ 5초</button>
+        <button class="cbtn" id="btnFwd5">5초 ↻</button>
+        <button class="cbtn" data-spd="0.8">0.8x</button>
+        <button class="cbtn active" data-spd="1">1.0x</button>
+        <button class="cbtn" data-spd="1.25">1.25x</button>
+        <button class="cbtn" data-spd="1.5">1.5x</button>
+      </div>
+      <div class="sec-row">
+        <button class="sbtn on" data-jump="0">인트로</button>
+        <button class="sbtn" data-jump="1">① ~てみて</button>
+        <button class="sbtn" data-jump="2">② ~な方</button>
+        <button class="sbtn" data-jump="3">③ ~のかも</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <!-- Point 1 -->
+    <div class="card" id="card1" data-idx="1">
+      <div class="star-pop">★</div>
+      <div class="card-head">
+        <span class="pt-badge">POINT 1 · #302</span>
+        <button class="jump-sm" data-jump="1">이 부분부터 듣기 ▶</button>
+      </div>
+      <div class="jp-line">
+        食べて<span class="hl">みて！<svg class="hl-mark" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M2,8 Q40,2 78,7 T118,5"/></svg></span>
+      </div>
+      <div class="ko-line">먹어 봐! (부담 없이 권할 때)</div>
+
+      <div class="chalk-box tip-box">
+        <div class="box-title">✏️ 선생님 핵심 팁</div>
+        <div class="box-text"><b>食べて!</b>만 쓰면 "먹어!" 하고 시키는 느낌이지만, <b>~てみて</b>를 붙이면 "한 번 맛 좀 봐, 어때?" 하고 부드럽게 권하는 뉘앙스가 됩니다.</div>
+      </div>
+
+      <div class="chalk-box ex-box">
+        <div class="box-title">🧩 바로 바꿔 쓰는 응용 예문</div>
+        <div class="ex-item"><span class="ex-jp">着てみて！</span><span class="ex-ko">입어 봐! (옷 고를 때)</span></div>
+        <div class="ex-item"><span class="ex-jp">聞いてみて！</span><span class="ex-ko">들어 봐! (노래 추천할 때)</span></div>
+      </div>
+    </div>
+
+    <!-- Point 2 -->
+    <div class="card" id="card2" data-idx="2">
+      <div class="star-pop">★</div>
+      <div class="card-head">
+        <span class="pt-badge">POINT 2 · #305</span>
+        <button class="jump-sm" data-jump="2">이 부분부터 듣기 ▶</button>
+      </div>
+      <div class="jp-line">
+        ばあばも料理、得意<span class="hl">な方じゃなくて<svg class="hl-mark" viewBox="0 0 180 12" preserveAspectRatio="none"><path d="M2,7 Q55,1 115,8 T178,4"/></svg></span>
+      </div>
+      <div class="ko-line">할머니도 요리는 잘하는 편이 아니라서요.</div>
+
+      <div class="chalk-box tip-box">
+        <div class="box-title">✏️ 선생님 핵심 팁</div>
+        <div class="box-text">일본어에선 "못해요"라고 딱 잘라 말하기보다 <b>~な方(편)</b>를 넣어 쿠션을 깔아 주면 훨씬 부드럽고 어른스럽게 들립니다!</div>
+      </div>
+
+      <div class="chalk-box ex-box">
+        <div class="box-title">🧩 바로 바꿔 쓰는 응용 예문</div>
+        <div class="ex-item"><span class="ex-jp">好きじゃない方</span><span class="ex-ko">좋아하는 편은 아닌</span></div>
+        <div class="ex-item"><span class="ex-jp">気が短い方</span><span class="ex-ko">성격이 급한 편</span></div>
+      </div>
+    </div>
+
+    <!-- Point 3 -->
+    <div class="card" id="card3" data-idx="3">
+      <div class="star-pop">★</div>
+      <div class="card-head">
+        <span class="pt-badge">POINT 3 · #308</span>
+        <button class="jump-sm" data-jump="3">이 부분부터 듣기 ▶</button>
+      </div>
+      <div class="jp-line">
+        ちょっと嫌な言い方だった<span class="hl">のかも<svg class="hl-mark" viewBox="0 0 130 12" preserveAspectRatio="none"><path d="M2,8 Q45,2 88,8 T128,4"/></svg></span>
+      </div>
+      <div class="ko-line">조금 기분 나쁜 말투였을지도 몰라요.</div>
+
+      <div class="chalk-box tip-box">
+        <div class="box-title">✏️ 선생님 핵심 팁</div>
+        <div class="box-text">교과서 표현 <b>~のかもしれない</b>의 자연스러운 일상 줄임말! 단정을 피하면서 조심스럽게 추측·반성할 때 드라마에서 정말 자주 나옵니다.</div>
+      </div>
+
+      <div class="chalk-box ex-box">
+        <div class="box-title">🧩 바로 바꿔 쓰는 응용 예문</div>
+        <div class="ex-item"><span class="ex-jp">遅かったのかも</span><span class="ex-ko">늦었을지도 몰라</span></div>
+        <div class="ex-item"><span class="ex-jp">勘違いだったのかも</span><span class="ex-ko">오해였을지도 몰라</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    음성: AI 강사 보이스(Kore) · 약 1.7MB 단일 MP3<br>
+    보시고 마음에 드시면 실제 앱에 넣을지, 어떤 스타일로 다듬을지 편하게 말씀해 주세요!
+  </div>
+</div>
+
+<audio id="lecAudio" src="audio/ep04-lecture-sample.mp3" preload="metadata"></audio>
+
+<script>
+const SECTIONS = [
+  { idx: 0, start: 0.0,    end: 26.82,  label: "인트로 · 오늘의 핵심 3가지" },
+  { idx: 1, start: 26.82,  end: 61.91,  exAt: 46.0,  label: "① 食べてみて！ (~てみて)" },
+  { idx: 2, start: 61.91,  end: 101.02, exAt: 81.5,  label: "② 得意な方じゃなくて (~な方)" },
+  { idx: 3, start: 101.02, end: 146.84, exAt: 124.0, label: "③ 嫌な言い方だったのかも (~のかも)" }
+];
+
+const audio = document.getElementById("lecAudio");
+const btnPlay = document.getElementById("btnPlay");
+const nowLabel = document.getElementById("nowLabel");
+const curTime = document.getElementById("curTime");
+const totTime = document.getElementById("totTime");
+const barFill = document.getElementById("barFill");
+const barWrap = document.getElementById("barWrap");
+const cards = [null, document.getElementById("card1"), document.getElementById("card2"), document.getElementById("card3")];
+const secBtns = Array.from(document.querySelectorAll(".sbtn"));
+
+let lastActiveIdx = -1;
+
+function fmt(s) {
+  s = Math.max(0, Math.floor(s || 0));
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+
+function updateUI() {
+  const t = audio.currentTime || 0;
+  const dur = audio.duration || 146.84;
+  curTime.textContent = fmt(t);
+  totTime.textContent = fmt(dur);
+  barFill.style.width = Math.min(100, (t / dur) * 100) + "%";
+
+  let active = SECTIONS[0];
+  for (const s of SECTIONS) {
+    if (t >= s.start) active = s;
+  }
+  nowLabel.textContent = active.label;
+  secBtns.forEach(b => b.classList.toggle("on", Number(b.dataset.jump) === active.idx));
+
+  for (let i = 1; i <= 3; i++) {
+    const c = cards[i];
+    const sec = SECTIONS[i];
+    const isNow = active.idx === i;
+    const passed = t >= sec.start + 0.3;
+    const showEx = sec.exAt && t >= sec.exAt;
+    c.classList.toggle("active", isNow);
+    c.classList.toggle("stage-1", passed);
+    c.classList.toggle("stage-2", showEx);
+  }
+
+  if (active.idx !== lastActiveIdx) {
+    lastActiveIdx = active.idx;
+    if (active.idx >= 1 && cards[active.idx]) {
+      cards[active.idx].scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+}
+
+btnPlay.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.play().catch(() => {});
+  } else {
+    audio.pause();
+  }
+});
+audio.addEventListener("play", () => { btnPlay.textContent = "❚❚"; });
+audio.addEventListener("pause", () => { btnPlay.textContent = "▶"; });
+audio.addEventListener("ended", () => { btnPlay.textContent = "▶"; });
+audio.addEventListener("timeupdate", updateUI);
+audio.addEventListener("loadedmetadata", updateUI);
+
+barWrap.addEventListener("click", (e) => {
+  const rect = barWrap.getBoundingClientRect();
+  const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+  audio.currentTime = ratio * (audio.duration || 146.84);
+  updateUI();
+});
+
+document.getElementById("btnBack5").addEventListener("click", () => {
+  audio.currentTime = Math.max(0, (audio.currentTime || 0) - 5);
+  updateUI();
+});
+document.getElementById("btnFwd5").addEventListener("click", () => {
+  audio.currentTime = Math.min(audio.duration || 146.84, (audio.currentTime || 0) + 5);
+  updateUI();
+});
+
+document.querySelectorAll(".cbtn[data-spd]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const r = parseFloat(btn.dataset.spd);
+    document.querySelectorAll(".cbtn[data-spd]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    audio.playbackRate = r;
+  });
+});
+
+document.querySelectorAll("[data-jump]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const idx = Number(btn.dataset.jump);
+    const sec = SECTIONS[idx];
+    if (!sec) return;
+    audio.currentTime = sec.start + 0.05;
+    audio.play().catch(() => {});
+    lastActiveIdx = -1;
+    updateUI();
+  });
+});
+</script>
+</body>
+</html>
