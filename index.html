@@ -2367,7 +2367,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
   let lecAutoCloseTimer = null;
   function cancelLecAutoClose(){ if (lecAutoCloseTimer) { clearTimeout(lecAutoCloseTimer); lecAutoCloseTimer = null; } }
   function scheduleLecAutoClose(){ cancelLecAutoClose(); lecAutoCloseTimer = setTimeout(() => { if (modal.classList.contains("open") && audio.ended) closeLec(); }, 3000); }
-  function syncLecHdrH(){ if (lecSheetEl && lecHdrEl) lecSheetEl.style.setProperty("--lecHdrH", Math.round(lecHdrEl.offsetHeight) + "px"); }
+  function syncLecHdrH(){ if (!modal || !modal.classList.contains("open")) return; if (lecSheetEl && lecHdrEl) lecSheetEl.style.setProperty("--lecHdrH", Math.round(lecHdrEl.offsetHeight) + "px"); }
   function closeLec(){
     cancelLecAutoClose();
     modal.classList.remove("open");
@@ -2400,7 +2400,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
       if (act.idx >= 1 && cards[act.idx]) cards[act.idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }
-  if (openBtn) openBtn.addEventListener("click", () => { cancelLecAutoClose(); syncLecHdrH(); pauseOthers(); modal.classList.add("open"); update(); audio.play().catch(()=>{}); });
+  if (openBtn) openBtn.addEventListener("click", () => { cancelLecAutoClose(); pauseOthers(); modal.classList.add("open"); syncLecHdrH(); update(); audio.play().catch(()=>{}); });
   if (closeBtn) closeBtn.addEventListener("click", closeLec);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeLec(); });
   document.querySelectorAll(".tab").forEach(tb => tb.addEventListener("click", closeLec));
