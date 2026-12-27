@@ -6,9 +6,9 @@
 <title>일본어 드라마 랩</title>
 <style>
   :root {
-    --bg: #FAF7F2;
+    --bg: #ECE6DC;
     --surface: #FFFFFF;
-    --surface-soft: #F2ECE3;
+    --surface-soft: #E3DBCE;
     --ink: #1E242B;
     --muted: #64707D;
     --accent: #D9483B;
@@ -17,7 +17,7 @@
     --green-soft: #E6F4EC;
     --gold: #C88A1E;
     --gold-soft: #FDF3DF;
-    --border: #E6DDD0;
+    --border: #D1C7B7;
     --radius: 16px;
     --shadow: 0 4px 18px rgba(30, 36, 43, 0.06);
   }
@@ -520,10 +520,11 @@
 
 /* === EP.04 Mini Lecture Bottom Sheet === */
 .lec-open-btn {
-  width: 100%; margin: 0 0 10px; border: 1.5px solid #fde047;
-  background: linear-gradient(135deg, rgba(253,224,71,0.18), rgba(94,234,212,0.1));
-  color: #fef08a; border-radius: 13px; padding: 11px 12px;
-  font-size: 13.5px; font-weight: 800; cursor: pointer;
+  width: 100%; margin: 0 0 10px; border: 2px solid #eab308;
+  background: linear-gradient(135deg, #162622, #1f3932);
+  color: #fde047; border-radius: 13px; padding: 12px 14px;
+  font-size: 14px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(22, 38, 34, 0.24);
   display: flex; align-items: center; justify-content: center; gap: 6px;
 }
 .lec-open-btn.hidden { display: none !important; }
@@ -2126,3 +2127,5 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
 
 </body>
 </html>
+
+<style>.btn-4, .h-btn, .card-actions button, .line-foot button { color: #1E242B !important; border-color: #B8AD9B !important; background: #F5F0E7 !important; font-weight: 700 !important; }</style>
