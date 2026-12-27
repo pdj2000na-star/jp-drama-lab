@@ -820,6 +820,40 @@
     cursor: pointer;
   }
 </style>
+<style id="ux-20261227">
+  /* #1 회차 선택 줄: 좁은 화면 가로 넘침 방지 */
+  .ep-nav-bar { width:100%; min-width:0; max-width:100%; grid-template-columns:36px minmax(0,1fr) 36px; }
+  .ep-arrow-btn { padding:0; }
+  .ep-select { min-width:0; width:100%; max-width:100%; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
+  @media (max-width:360px) {
+    .ep-nav-bar { grid-template-columns:30px minmax(0,1fr) 30px; gap:5px; }
+    .ep-select { padding:0 8px; font-size:12px; }
+  }
+  /* #2 회차 유형 배지 */
+  .ep-kind-chip { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px; background:#FBE9E7; color:#B83529; border:1px solid #F3CFCB; font-size:11.5px; font-weight:800; white-space:nowrap; }
+  /* #4 영상 접기/펼치기 */
+  .yt-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; }
+  .yt-head-title { font-size:12px; font-weight:800; color:#5C5346; }
+  .yt-fold-btn { border:1.5px solid #C9BFAF; background:#F0E9DE; color:#1E242B; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; font-family:inherit; white-space:nowrap; }
+  .yt-embed-card.collapsed .yt-frame-wrap, .yt-embed-card.collapsed .yt-ctrl-row { display:none !important; }
+  .yt-embed-card.collapsed .yt-head { margin-bottom:0; }
+  /* #14 싱크 문장 강조 + 자동 스크롤 여백 */
+  .line-card { scroll-margin-top: var(--yt-scroll-off, 300px); }
+  .line-card.yt-sync-active { border-color:#D97706 !important; background:#FFF7E6 !important; box-shadow:0 0 0 2px rgba(217,119,6,.22) !important; }
+  /* #9 진행률 번호 칩 버튼 */
+  button.up-chip { font-family:inherit; cursor:pointer; -webkit-appearance:none; appearance:none; }
+  button.up-chip:active { transform:scale(.94); }
+  /* #10 문장별 난이도 배지 */
+  .lv-badge { display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:800; line-height:1.3; padding:2px 6px; border-radius:999px; background:#F1ECE3; color:#6B5F52; border:1px solid #D7CFC2; letter-spacing:.2px; margin-left:6px; vertical-align:middle; }
+  /* YouGlish 더 많은 활용 보기 칩 (쉐도잉 탭 문장 카드 전용) */
+  .yg-row { display:flex; justify-content:flex-end; margin:8px 0 2px; }
+  .yg-chip { display:inline-flex; align-items:center; gap:5px; text-decoration:none; font-size:12px; font-weight:800; color:#1D4ED8; background:#EFF6FF; border:1.5px solid #93C5FD; padding:5px 11px; border-radius:999px; max-width:100%; }
+  .yg-chip:active { background:#DBEAFE; }
+  /* #8 미니 강의 글자 줄 간격 */
+  .lec-bx, .lec-exi, .lec-jp, .lec-box.tip { line-height:2.0 !important; }
+  /* 미니 강의 오디오 컨트롤러 상단 고정 */
+  .lec-player { position:-webkit-sticky; position:sticky; top:calc(var(--lecHdrH, 44px) - 14px); z-index:4; box-shadow:0 8px 14px rgba(0,0,0,.35); }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -839,6 +873,7 @@
         <div>
           <p class="ep-title" id="epTitle"></p>
           <p class="ep-meta" id="epMeta"></p>
+          <div style="margin-top:6px;"><span class="ep-kind-chip" id="epKindChip">숏드라마 · 10문장</span></div>
         </div>
       </div>
     </div>
@@ -855,6 +890,7 @@
   </nav>
 
   <div class="yt-embed-card hidden" id="ytEmbedCard">
+      <div class="yt-head"><span class="yt-head-title">▶ 원본 영상 플레이어</span><button class="yt-fold-btn" id="ytFoldBtn" type="button" aria-expanded="true">접기 ▲</button></div>
       <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
       <div class="yt-ctrl-row">
         <div class="yt-speeds" aria-label="영상 배속">
@@ -936,6 +972,7 @@
 const EPISODES = [
   {
     key: "ep01",
+    kind: "일본어 드라마",
     label: "EP.01 반말/존댓말",
     title: "EP.01 · 퇴근길 벚꽃길, 말 놓아도 될까요?",
     meta: "중급(N3 전후) · 원본 영상 0:00~1:25 실제 일본어 자막 그대로 14문장 (레이카·쇼고·미즈키)",
@@ -948,6 +985,7 @@ const EPISODES = [
         pron: "아노, 쇼-고 센파이떼, 오이쿠츠 난데스카?",
         ko: "저기, 쇼고 선배는 몇 살이세요?",
         expr: "〜って / おいくつ",
+        lv: "N4", yg: "おいくつ",
         note: "<strong>〜って</strong>는 회화에서 주제(~은/는)를 가볍게 꺼낼 때 아주 자주 써요. <strong>おいくつ</strong>는 나이를 묻는 부드러운 표현(何歳보다 정중)입니다. 영상 자막에는 「しょうご先輩て」로 작은 っ가 빠져 있지만 실제 발음은 せんぱいって예요."
       },
       {
@@ -956,6 +994,7 @@ const EPISODES = [
         pron: "에? 큐-니?",
         ko: "어? 갑자기?",
         expr: "急に (갑자기)",
+        lv: "N4", yg: "急に",
         note: "<strong>急に(きゅうに)</strong>는 '갑자기'. え？急に？처럼 짧게 되물을 때 아주 자연스러운 반응이에요."
       },
       {
@@ -964,6 +1003,7 @@ const EPISODES = [
         pron: "이-카라, 오시에테 쿠다사이요.",
         ko: "그런 말 말고, 알려 주세요!",
         expr: "いいから〜 / 〜てくださいよ",
+        lv: "N4", yg: "教えてください",
         note: "<strong>いいから</strong>는 '됐으니까/그건 됐고' — 상대가 얼버무릴 때 '그냥 말해 줘요' 하고 밀어붙이는 말투예요. 영상 자막에는 「教えください」로 적혀 있지만 바른 표기는 <strong>教えてください</strong>입니다."
       },
       {
@@ -972,6 +1012,7 @@ const EPISODES = [
         pron: "니쥬-니사이 다요.",
         ko: "22살이야.",
         expr: "〜歳だよ",
+        lv: "N5", yg: "22歳",
         note: "숫자 + <strong>歳(さい)</strong> = ~살. だよ를 붙여 가볍게 알려 주는 말투예요."
       },
       {
@@ -980,6 +1021,7 @@ const EPISODES = [
         pron: "에? 오나지도시 쟈나이데스카.",
         ko: "어? 그럼 동갑이잖아요!",
         expr: "同じ年 (동갑) / 〜じゃないですか",
+        lv: "N4", yg: "同じ年",
         note: "<strong>同じ年(おなじどし)</strong>가 '동갑'. <strong>〜じゃないですか</strong>는 '~잖아요!' 하고 놀람·확인을 전할 때 씁니다. タメ(동갑)와 같은 뜻이에요."
       },
       {
@@ -988,6 +1030,7 @@ const EPISODES = [
         pron: "운, 와타시토 오나지도시 데스.",
         ko: "응, 나랑 동갑이야.",
         expr: "私と〜 / 〜と同じ",
+        lv: "N4", yg: "同じ年",
         note: "쇼고가 아직 존댓말(です)을 쓰며 '응, 나랑 동갑이야'라고 맞장구치는 장면. <strong>私(わたし)</strong>는 남성도 격식 있는 자리에서 쓰는 1인칭이에요."
       },
       {
@@ -996,6 +1039,7 @@ const EPISODES = [
         pron: "쟈-, 모- 케-고 쟈나쿠테모 이-데스카. 네-, 미즈키?",
         ko: "그럼 이제 존댓말 안 써도 될까요? 있잖아, 미즈키?",
         expr: "敬語 (존댓말) / 〜なくてもいいですか",
+        lv: "N3", yg: "なくてもいいですか",
         note: "<strong>敬語(けいご)</strong>가 '존댓말'. 일본에서는 동갑이라도 먼저 '말 놓아도 돼요?' 하고 허락을 구해요. ねえ、美月？로 옆의 미즈키에게도 의견을 묻습니다."
       },
       {
@@ -1004,6 +1048,7 @@ const EPISODES = [
         pron: "이야, 와타시와 후타리노 히토츠시타 다카라.",
         ko: "아니, 나는 두 사람보다 한 살 어리니까.",
         expr: "一つ下 (한 살 아래)",
+        lv: "N3", yg: "一つ下",
         note: "미즈키가 '나는 두 사람보다 <strong>한 살 아래</strong>'라며 선을 그어요. 二人の一つ下 = 두 사람의 한 살 아래."
       },
       {
@@ -1012,6 +1057,7 @@ const EPISODES = [
         pron: "탓타노 히토츠쟌! 와타시타치닷테 케-고 츠캇테나이시, 네? 이-데쇼?",
         ko: "한 살 차이뿐이잖아! 우리도 서로 존댓말 안 쓰는데, 응? 괜찮지?",
         expr: "たったの〜 / 〜だって〜し",
+        lv: "N3", yg: "たったの",
         note: "<strong>たったの一つ</strong>=겨우 한 살 차이. <strong>〜だって</strong>는 '~도/역시', <strong>〜し</strong>는 이유를 가볍게 덧붙여요. ね？いいでしょ？= '응? 괜찮지?'"
       },
       {
@@ -1020,6 +1066,7 @@ const EPISODES = [
         pron: "쇼-고쿤.",
         ko: "쇼고 군.",
         expr: "〜君 (남자 이름 뒤 호칭)",
+        lv: "N5", yg: "君",
         note: "미즈키가 선배 대신 이름에 <strong>君(くん)</strong>을 붙여 불러 봐요. 영상 자막은 「しょうご「君」。」처럼 君에 따옴표를 붙여 '쇼고 군'이라는 호칭 자체를 강조했어요."
       },
       {
@@ -1028,6 +1075,7 @@ const EPISODES = [
         pron: "이야, 모- 타메구치니 낫텐쟌. 마-, 토시와 오나지 카모시레나이케도, 오레, 바이토데와 센파이다요?",
         ko: "이봐, 벌써 반말하고 있잖아. 뭐, 나이가 같을 순 있어도, 나 알바에서는 선배야?",
         expr: "タメ口 / 〜になってんじゃん / 〜かもしれないけど",
+        lv: "N3", yg: "かもしれない",
         note: "<strong>タメ口(ためぐち)</strong>가 '반말'. <strong>〜になってんじゃん</strong>은 〜になっているじゃん의 구어체로 '~하고 있잖아'. 俺(おれ)는 남성의 거친 1인칭입니다."
       },
       {
@@ -1036,6 +1084,7 @@ const EPISODES = [
         pron: "아노 미세데, 모- 잇카게츠모 하타라이터루시. 잇카게츠… 탓타, 떼 난다요. 마- 시요-키칸와 오왓테루카라나.",
         ko: "그 가게에서 벌써 한 달이나 일하고 있거든. 한 달……'고작'이라니, 무슨 소리야. 뭐, 수습 기간은 끝났으니까.",
         expr: "〜も働いているし / 〜ってなんだよ / 試用期間",
+        lv: "N3", yg: "試用期間",
         note: "<strong>もう一ヶ月(いっかげつ)も</strong>=벌써 한 달이나. <strong>〜ってなんだよ</strong>는 상대 말을 되받아 '~라니 뭐야'. <strong>試用期間(しようきかん)</strong>=수습 기간."
       },
       {
@@ -1044,6 +1093,7 @@ const EPISODES = [
         pron: "미즈키, 탓타노 잇카게츠다요? 와타시타치토, 호톤도 카완나이쟌.",
         ko: "미즈키, 겨우 한 달이잖아? 우리랑 거의 비슷하잖아.",
         expr: "たったの〜だよ / ほとんど変わんないじゃん",
+        lv: "N3", yg: "ほとんど変わんない",
         note: "<strong>変わんない</strong>는 変わらない의 구어체, <strong>ほとんど</strong>는 '거의'. 〜じゃん은 '~잖아' 하고 가볍게 맞장구치는 말투예요."
       },
       {
@@ -1052,6 +1102,7 @@ const EPISODES = [
         pron: "마-, 타메구치데모 이-케도사.",
         ko: "뭐, 반말 써도 괜찮지만 말이야.",
         expr: "〜てもいいけどさ",
+        lv: "N4", yg: "でもいいけど",
         note: "<strong>〜てもいいけどさ</strong>= '~해도 괜찮지만 말이야'. 딱 잘라 허락하기보다 쿨하게 허락하는 말투로, 이 장면에서 결국 셋이 반말을 쓰기로 해요."
       }
     ],
@@ -1066,6 +1117,7 @@ const EPISODES = [
   },
   {
     key: "ep02",
+    kind: "일본어 드라마",
     label: "EP.02 미래의 꿈 · 〜たら",
     title: "EP.02 · 미래의 꿈, 바닷가 카페를 열고 싶어",
     meta: "중급(N5~N3) · 원본 영상 0:02~1:26 (1 Dreams for the Future 章) 실제 일본어 자막 그대로 17문장 (이오리·히데키)",
@@ -1078,6 +1130,7 @@ const EPISODES = [
         pron: "히데킷테, 쇼-라이 나니가 시타이노?",
         ko: "히데키는 앞으로 뭐 하고 싶어?",
         expr: "〜って / 将来 (장래)",
+        lv: "N4", yg: "将来",
         note: "<strong>〜って</strong>는 이름 뒤에 붙어 ‘~는/말이야’ 하고 화제를 꺼내는 회화 표현이에요. <strong>将来(しょうらい)</strong>는 ‘앞으로, 장래’. 何がしたいの？= ‘뭐 하고 싶어?’. 화면 자막은 이름을 히라가나로 「ひでき」라고 적었어요."
       },
       {
@@ -1086,6 +1139,7 @@ const EPISODES = [
         pron: "오레, 이츠카 지분노 미세오 모치타인다요네.",
         ko: "나, 언젠가 내 가게를 갖고 싶단 말이야.",
         expr: "〜たいんだよね / 店を持つ",
+        lv: "N3", yg: "店を持ちたい",
         note: "<strong>俺(おれ)</strong>는 남성의 거친 1인칭. <strong>〜たいんだよね</strong>는 ‘~하고 싶단 말이야’ 하고 바람을 부드럽게 꺼내는 말투예요. 店を持つ = 가게를 가지다(장사하다)."
       },
       {
@@ -1094,6 +1148,7 @@ const EPISODES = [
         pron: "난노 미세?",
         ko: "무슨 가게?",
         expr: "何の〜 (무슨 ~)",
+        lv: "N5", yg: "何の店",
         note: "<strong>何の店？</strong> = ‘무슨 가게?’. 何는 뒤에 오는 말에 따라 なん/なに로 읽어요. 店(みせ)의 の는 ‘~의’."
       },
       {
@@ -1102,6 +1157,7 @@ const EPISODES = [
         pron: "우미노 치카쿠니 치이사나 카페오 히라키타인다.",
         ko: "바다 근처에 작은 카페를 열고 싶어.",
         expr: "〜の近くに / 開く (열다)",
+        lv: "N3", yg: "海の近く",
         note: "<strong>海の近く(うみのちかく)</strong> = 바다 근처. <strong>開く(ひらく)</strong>는 가게·회사 등을 ‘열다, 차리다’. 그 직전 0:18에는 「カフェ！」라고 짧게 답하는 말이 이어져요(화면 하드섭으로는 확인되지 않아 문장에는 넣지 않았어요)."
       },
       {
@@ -1110,6 +1166,7 @@ const EPISODES = [
         pron: "이-잔.",
         ko: "좋잖아.",
         expr: "〜じゃん (〜잖아)",
+        lv: "N5", yg: "いいじゃん",
         note: "<strong>いいじゃん</strong>은 いいじゃないか의 구어체로 ‘좋잖아, 괜찮잖아’. いいね보다 가볍고 친근한 맞장구예요."
       },
       {
@@ -1118,6 +1175,7 @@ const EPISODES = [
         pron: "이츠 하지메루노?",
         ko: "언제 시작할 거야?",
         expr: "いつ〜の？",
+        lv: "N5", yg: "いつ始めるの",
         note: "<strong>いつ〜の？</strong>는 일상 회화에서 ‘언제 ~할 거야?’ 하고 가볍게 묻는 형태예요. 始める = 시작하다."
       },
       {
@@ -1126,6 +1184,7 @@ const EPISODES = [
         pron: "오카네가 타맛타라네.",
         ko: "돈이 모이면 말이야.",
         expr: "〜たら (〜하면/되면)",
+        lv: "N4", yg: "貯まったら",
         note: "<strong>〜たら</strong>는 조건 ‘~하면/되면’. 영상에서 たまったら 부분이 빨갛게 강조돼요. 貯まる(たまる) = (돈이) 모이다. 끝의 ね는 ‘~되면 말이야’ 하고 말끝을 흐리는 느낌."
       },
       {
@@ -1134,6 +1193,7 @@ const EPISODES = [
         pron: "이마, 이쿠라 타맛테루노?",
         ko: "지금 얼마나 모았어?",
         expr: "いくら〜てるの？",
+        lv: "N4", yg: "いくら貯まってるの",
         note: "<strong>いくら</strong> = 얼마. <strong>貯まってる</strong>는 貯まっている의 구어체로 ‘모여 있어(모았어)’."
       },
       {
@@ -1142,6 +1202,7 @@ const EPISODES = [
         pron: "마다 쵸킨시테나이요.",
         ko: "아직 저축 안 했어.",
         expr: "まだ〜てない / 貯金する",
+        lv: "N4", yg: "貯金してない",
         note: "<strong>まだ〜てない</strong>는 ‘아직 ~하지 않았다’. <strong>貯金(ちょきん)する</strong> = 저축하다(돈을 모으다)."
       },
       {
@@ -1150,6 +1211,7 @@ const EPISODES = [
         pron: "이츠카라 쵸킨스루노?",
         ko: "언제부터 저축할 거야?",
         expr: "いつから〜するの？",
+        lv: "N4", yg: "いつから貯金するの",
         note: "<strong>いつから</strong> = 언제부터. 108번 「いくら貯まってるの？」와 짝을 이루는 질문이에요."
       },
       {
@@ -1158,6 +1220,7 @@ const EPISODES = [
         pron: "큐-료-가 아갓타라네.",
         ko: "월급이 오르면 말이야.",
         expr: "〜たらね / 給料が上がる",
+        lv: "N4", yg: "給料が上がったら",
         note: "<strong>給料(きゅうりょう)</strong> = 월급. <strong>上がる(あがる)</strong> = 오르다. 107번 「お金が貯まったらね」와 같은 <strong>〜たらね</strong> 패턴이 반복돼요."
       },
       {
@@ -1166,6 +1229,7 @@ const EPISODES = [
         pron: "이마노 큐-료-쟈, 나카나카 쵸킨데키나이요.",
         ko: "지금 월급으로는 돈 모으기가 쉽지 않아.",
         expr: "〜じゃ〜できない / なかなか",
+        lv: "N4", yg: "なかなか貯金できない",
         note: "<strong>〜じゃ</strong>는 〜では의 구어체(‘~로는’). <strong>なかなか〜ない</strong> = 좀처럼 ~하지 않다(쉽지 않다)."
       },
       {
@@ -1174,6 +1238,7 @@ const EPISODES = [
         pron: "쟈-, 못토 큐-료-노 타카이 카이샤니 텐쇼쿠시타라?",
         ko: "그럼 월급 더 많이 주는 회사로 이직하는 게 어때?",
         expr: "〜たら？ (〜하는 게 어때?) / 転職",
+        lv: "N3", yg: "転職したら",
         note: "<strong>〜たら？</strong>는 제안할 때 쓰는 ‘~하면 어때?’ 표현이에요. <strong>転職(てんしょく)</strong> = 이직."
       },
       {
@@ -1182,6 +1247,7 @@ const EPISODES = [
         pron: "이- 카이샤가 미츠캇타라네.",
         ko: "좋은 회사를 찾으면 말이야.",
         expr: "見つかる (찾아지다)",
+        lv: "N4", yg: "見つかったら",
         note: "<strong>見つかる</strong>는 ‘찾아지다(발견되다)’. 「いい会社が見つかったらね」도 〜たら 조건문이에요. 영상에서 見つかったら가 빨갛게 강조돼요."
       },
       {
@@ -1190,6 +1256,7 @@ const EPISODES = [
         pron: "이마, 사가시테루노?",
         ko: "지금 알아보고 있어?",
         expr: "探す (찾다/알아보다)",
+        lv: "N4", yg: "探してる",
         note: "<strong>探す(さがす)</strong> = 찾다, 알아보다. 探してる는 探している의 구어체."
       },
       {
@@ -1198,6 +1265,7 @@ const EPISODES = [
         pron: "이마 촛토 이소가시쿠테…",
         ko: "지금은 좀 바빠서….",
         expr: "〜くて (이유로 말끝 흐리기)",
+        lv: "N4", yg: "忙しくて",
         note: "<strong>忙しい(いそがしい)</strong> = 바쁘다. 〜くて로 말을 끊으면 ‘바빠서 (그래서 아직…)’처럼 뒤를 흐리는 말투예요. 화면 자막은 「忙しくて‥‥。」로 적혀 있어요."
       },
       {
@@ -1206,6 +1274,7 @@ const EPISODES = [
         pron: "시고토가 오치츠이타라, 사가스요.",
         ko: "일이 좀 안정되면 알아볼 거야.",
         expr: "落ち着く (안정되다) / 〜たら",
+        lv: "N3", yg: "落ち着いたら",
         note: "<strong>落ち着く(おちつく)</strong> = 안정되다, 가라앉다. 仕事が落ち着いたら = ‘일이 좀 진정되면’. 영상에서 落ち着いたら가 빨갛게 강조돼요."
       }
     ],
@@ -1220,6 +1289,7 @@ const EPISODES = [
   },
   {
     key: "ep03",
+    kind: "숏드라마",
     label: "EP.03 帰る場所 2話",
     title: "EP.03 · 帰る場所 2話 — 밥에 스튜를 붓는 집의 진심",
     meta: "숏드라마 · ごっこ倶楽部 (2:46) · 원본 0:05~2:44 실제 화면 자막 그대로 14문장 (딸 音羽·엄마·아빠)",
@@ -1232,6 +1302,7 @@ const EPISODES = [
         pron: "와타시니 히토리구라시 난테 데키나잇테 키메츠케테쿠루카라…",
         ko: "나보고 혼자 살기는커녕 못 한다고 단정부터 해 대니까…",
         expr: "〜なんて / 決めつける / 〜てくる",
+        lv: "N3", yg: "決めつける",
         note: "<strong>一人暮らし(ひとりぐらし)</strong> = 혼자 살기, 자취. <strong>〜なんて</strong>는 ‘~ 따위/커녕’ 하고 낮춰 말하는 표현이에요. <strong>決めつける(きめつける)</strong> = 단정하다, 몰아붙이다. 「出来ないって」는 「出来ない」 + 「って」(인용)로 ‘못 한다고’. 영상에서는 0:06 「お母さん」에 이어 0:07 「私に一人暮らしなんて出来ないって」, 0:09 「決めつけてくるから…」로 두 줄에 걸쳐 나옵니다."
       },
       {
@@ -1240,6 +1311,7 @@ const EPISODES = [
         pron: "아노코, 마다 나니모 데키나인다카라",
         ko: "저 애는 아직 아무것도 못 하는데…",
         expr: "あの子 / 何も出来ない / 〜んだから",
+        lv: "N4", yg: "何も出来ない",
         note: "<strong>あの子(あのこ)</strong> = 저 아이(여기선 딸). <strong>何も出来ない(なにもできない)</strong> = 아무것도 못 하다. <strong>〜んだから</strong>는 ‘~인데(그러니 당연히)’ 하고 상대를 타이르듯 이유를 덧붙이는 말끝이에요."
       },
       {
@@ -1248,6 +1320,7 @@ const EPISODES = [
         pron: "“데키나이” 떼 오시에테카라 이우 코토바쟈나이노카?",
         ko: "'못 해'라는 말은 가르쳐 주고 나서 할 말 아니냐?",
         expr: "〜てから / 言う言葉じゃないのか",
+        lv: "N3", yg: "言葉じゃない",
         note: "0:14 「“出来ない”って」 → 0:16 「教えてから言う言葉じゃないのか？」로 이어지는 아빠의 대사. <strong>〜てから</strong> = ‘~한 다음에’, <strong>言う言葉じゃないのか？</strong> = ‘~할 말이 아니냐?’ 하고 되묻는 표현이에요. 화면 자막은 出来ない에 큰따옴표(“ ”)를 붙여 ‘못 한다’는 말 자체를 강조했어요."
       },
       {
@@ -1256,6 +1329,7 @@ const EPISODES = [
         pron: "코메노 타키카타스라 와카라나이 히토가 지리츠 난테 데키루 와케나이데쇼!",
         ko: "밥 짓는 법조차 모르는 사람이 자립은 무슨 자립이야!",
         expr: "〜すら / 〜わけない / 自立",
+        lv: "N2", yg: "出来るわけない",
         note: "<strong>すら</strong> = ‘~조차’. <strong>〜わけない</strong> = ‘~할 리가 없다’. <strong>自立(じりつ)</strong> = 자립. <strong>炊き方(たきかた)</strong> = 짓는 법(炊く = 밥을 짓다). 0:19 「米の炊き方すらわからない人が」에 이어 0:20 「自立なんて出来るわけないでしょ！」가 나와요. 자동자막의 「米の炊き方すらわからない人が自立なんてできるわけないでしょう」가 화면 자막과 같은 대사예요."
       },
       {
@@ -1264,6 +1338,7 @@ const EPISODES = [
         pron: "고한니 시츄- 카케루노!?",
         ko: "밥에 스튜를 부어 먹는다고!?",
         expr: "〜にかける / 〜の！？(놀람)",
+        lv: "N4", yg: "ご飯にシチュー",
         note: "<strong>ご飯(ごはん)にシチューをかける</strong> = 밥에 스튜를 붓다·끼얹다. <strong>かける</strong>는 액체·소스를 ‘붓다, 끼얹다’라는 뜻이에요. 영상 제목 「シチューをご飯にかけるのってあり？なし？」의 주제 그 자체인 장면으로, 1:05 「家ではこれが常識…」, 2:04 「ご飯にシチューかけるのって珍しいのかな？」, 2:07 「家ではこれが常識だからね…」로 이어집니다."
       },
       {
@@ -1272,6 +1347,7 @@ const EPISODES = [
         pron: "하나레테카라 키즈쿠 코토떼, 이로이로 아루요네~",
         ko: "떨어져 보고 나서야 깨닫는 것들, 참 여러 가지 있잖아~",
         expr: "離れる / 気付く / 〜ことって",
+        lv: "N3", yg: "気付く",
         note: "<strong>離れる(はなれる)</strong> = 떨어지다, 곁을 떠나다. <strong>気付く(きづく)</strong> = 깨닫다, 눈치채다. <strong>〜ことって</strong> = ‘~하는 것이란’. 1:11~1:12의 딸 나레이션으로, 혼자 살기 시작한 딸이 집의 소중함을 하나씩 떠올리는 장면이에요."
       },
       {
@@ -1280,6 +1356,7 @@ const EPISODES = [
         pron: "후쿠와 시젠니 탄스니 카엣테코나이토카, 이에니 카엣타라 아타리마에노 요-니 아타타카이 고한가 데테쿠루토카, 「오카에리」떼 코토바노 아타타카사토카…",
         ko: "옷은 저절로 옷장으로 돌아오지 않는다든가, 집에 돌아가면 당연한 듯 따뜻한 밥이 차려져 있다든가, '어서 와'라는 말의 따뜻함이라든가…",
         expr: "自然に / 当たり前のように / 〜とか〜とか",
+        lv: "N3", yg: "当たり前のように",
         note: "<strong>自然に(しぜんに)</strong> = 저절로. <strong>当たり前のように(あたりまえのように)</strong> = 당연한 것처럼. <strong>〜とか〜とか</strong> = ‘~라든가 ~라든가’ 하고 예를 나열해요. <strong>「おかえり」</strong>는 집에 돌아온 사람에게 하는 인사(‘어서 와’)이고, 돌아온 사람이 하는 <strong>「ただいま」</strong>와 짝을 이뤄요. 화면 자막은 1:13~1:14 「服は自然にタンスに返ってこないとか」 → 1:16 「家に帰ったら、当たり前のように」 → 1:18 「温かいご飯が出てくるとか」 → 1:20 「「おかえり」って言葉の温かさとか…」 순서로 나옵니다(자동자막에는 帰ってこない로 적혀 있었지만 화면 자막은 返ってこない)."
       },
       {
@@ -1288,6 +1365,7 @@ const EPISODES = [
         pron: "모-, 잇슈-칸모 카엣테키테나인다조!?",
         ko: "야, 일주일이나 집에 안 들어왔잖아!?",
         expr: "〜も (강조) / 〜てないんだぞ",
+        lv: "N4", yg: "1週間も",
         note: "1週間(いっしゅうかん)も의 <strong>も</strong> = ‘~이나’(강조). <strong>帰ってきてない</strong>는 帰ってきていない의 구어체로 ‘(아직) 돌아오지 않았다’. <strong>〜んだぞ！？</strong> = 강하게 따지고 다그치는 말투예요. 딸과의 통화 중에 엄마가 ‘일주일이나 집에 안 왔잖아!’ 하고 쏟아붓는 장면(1:33)."
       },
       {
@@ -1296,6 +1374,7 @@ const EPISODES = [
         pron: "오쿠리다시테 아게타이! 데모, 오토하가 히토리데 이키테이케루카 신파이나노!",
         ko: "보내 주고 싶어! 그래도 音羽가 혼자서 살아갈 수 있을지 걱정돼서!",
         expr: "〜てあげたい / 生きていけるか / 心配なの",
+        lv: "N3", yg: "生きていけるか",
         note: "<strong>送り出す(おくりだす)</strong> = (집을 나가는 사람을) 배웅하다, 내보내다. <strong>〜てあげたい</strong> = ‘~해 주고 싶다’. <strong>生きていけるか</strong> = ‘살아갈 수 있을지’. <strong>〜なの</strong>는 감정을 강조해 말하는 말끝이에요. 1:37 「私だって…」에 이어 1:40 「送り出してあげたい！」 → 1:41 「でも、音羽が一人で生きていけるか」 → 1:43 「心配なの！」로 나오는 엄마의 진심(딸 이름 音羽의 읽는 법은 화면 자막에 표기되지 않아 おとは로 적었어요)."
       },
       {
@@ -1304,6 +1383,7 @@ const EPISODES = [
         pron: "고한, 타케루요-니 낫탄다",
         ko: "밥도 짓게 됐구나",
         expr: "炊ける (지을 수 있다) / 〜ようになる",
+        lv: "N4", yg: "炊けるようになった",
         note: "<strong>炊ける(たける)</strong>는 炊く(밥을 짓다)의 가능형 ‘지을 수 있다’. <strong>〜ようになったんだ</strong> = ‘~하게 됐구나’. 0:19의 「米の炊き方すらわからない」와 맞물리는 대사로, 딸의 자취방을 찾아온 엄마가 밥솥을 보고 하는 말(1:56)."
       },
       {
@@ -1312,6 +1392,7 @@ const EPISODES = [
         pron: "아노네… 신파이 카케테 고멘나사이! 와타시노 카에루 바쇼와 코코다요",
         ko: "있잖아… 걱정 끼쳐서 미안해! 내가 돌아갈 곳은 바로 여기야",
         expr: "心配かける / 帰る場所",
+        lv: "N4", yg: "帰る場所",
         note: "<strong>心配かける</strong> = 걱정 끼치다. <strong>あのね…</strong> = ‘있잖아…’ 하고 조심스럽게 말을 꺼내는 표현. <strong>帰る場所(かえるばしょ)</strong> = 돌아갈 곳. 드라마 제목 「帰る場所」가 그대로 나오는 핵심 대사예요. 화면 자막은 2:13 「あのね…」 → 2:15 「心配かけてごめんなさい！」 → 2:17~2:19 「私の帰る場所はここだよ」."
       },
       {
@@ -1320,6 +1401,7 @@ const EPISODES = [
         pron: "난데모 히토리데 데키루요-니 낫테, 오카-상오 타스케타이. 이마와… 마다 무리다케도",
         ko: "뭐든 혼자 할 수 있게 돼서 엄마를 도와주고 싶어. 지금은… 아직 무리지만",
         expr: "なんでも / 〜ようになって / 助けたい / 〜だけど",
+        lv: "N3", yg: "助けたい",
         note: "<strong>なんでも</strong> = 무엇이든. <strong>助ける(たすける)</strong> = 돕다. <strong>〜ようになって</strong> = ‘~하게 되어(서)’. <strong>今は…まだ無理だけど</strong> = ‘지금은… 아직 안 되지만’. 화면 자막은 2:20 「なんでも一人で出来るようになって」 → 2:22 「お母さんを助けたい」 → 2:23~2:24 「今は…まだ無理だけど」."
       },
       {
@@ -1328,6 +1410,7 @@ const EPISODES = [
         pron: "타다이마!",
         ko: "다녀왔어!",
         expr: "ただいま (귀가 인사)",
+        lv: "N5", yg: "ただいま",
         note: "집에 돌아왔을 때 하는 인사 ‘다녀왔어!’. 207번의 <strong>「おかえり」</strong>(‘어서 와’)와 짝을 이루는 말이에요(2:34). 이어서 2:37 「音羽」, 2:40 「いつでも、帰ってきなさい」로 이어집니다."
       },
       {
@@ -1336,6 +1419,7 @@ const EPISODES = [
         pron: "이츠데모, 카엣테키나사이",
         ko: "언제든, 돌아오렴",
         expr: "いつでも / 〜なさい",
+        lv: "N4", yg: "帰ってきなさい",
         note: "<strong>いつでも</strong> = 언제라도. <strong>〜なさい</strong>는 부모가 아이에게 ‘~하렴’ 하고 이르는 말이에요. 벚꽃 아래 엄마의 마지막 대사로, 화면 자막에는 「いつでも、帰ってきなさい」처럼 쉼표가 들어가 있어요(2:40)."
       }
     ],
@@ -1350,6 +1434,7 @@ const EPISODES = [
   },
   {
     key: "ep04",
+    kind: "숏드라마",
     label: "EP.04 ママったら 3話",
     badge: "EP.04",
     short: "ママったら 3話",
@@ -1361,9 +1446,10 @@ const EPISODES = [
         id: 301, ep: "EP.04", speaker: "f2", name: "엄마 (光里)", audio: "audio/ep04_01.mp3",
         jp: "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>、<ruby>忘<rt>わす</rt></ruby>れてたのに。",
         furi: "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>、<ruby>忘<rt>わす</rt></ruby>れてたのに。",
-        pron: "지분노 탄죠오비, 와스레테타노니.",
+        pron: "지분노 탄죠-비, 와스레테타노니.",
         ko: "내 생일도 잊고 있었는데.",
         expr: "〜てたのに",
+        lv: "N4", yg: "忘れてたのに",
         note: "<strong>忘れてた</strong>는 忘れていた의 회화 축약. <strong>のに</strong>는 ‘~인데(아쉽거나 예상 밖)’ 뉘앙스를 담아 혼잣말에 자주 써요(0:12)."
       },
       {
@@ -1373,6 +1459,7 @@ const EPISODES = [
         pron: "코레, 타베테 미테.",
         ko: "이거 먹어 봐.",
         expr: "〜てみる",
+        lv: "N4", yg: "食べてみて",
         note: "<strong>〜てみて</strong>는 ‘~해 봐’라고 가볍게 권할 때 쓰는 대표 회화 표현이에요(0:21)."
       },
       {
@@ -1382,6 +1469,7 @@ const EPISODES = [
         pron: "오이시이!",
         ko: "맛있어!",
         expr: "감탄",
+        lv: "N5", yg: "おいしい",
         note: "한 입 먹고 바로 터져 나오는 짧은 감탄사예요(0:25)."
       },
       {
@@ -1391,15 +1479,17 @@ const EPISODES = [
         pron: "얏파리 마마와 다메다메다네.",
         ko: "역시 엄마는 엉망이네.",
         expr: "やっぱり / ダメダメ",
+        lv: "N4", yg: "やっぱり",
         note: "<strong>やっぱり</strong> = 역시, <strong>ダメダメ</strong> = 아주 서툴거나 엉망인 상태. 스스로를 낮춰 말할 때 자주 써요(0:31)."
       },
       {
         id: 305, ep: "EP.04", speaker: "f3", name: "할머니", audio: "audio/ep04_05.mp3",
         jp: "ばあばも<ruby>料理<rt>りょうり</rt></ruby>、<ruby>得意<rt>とくい</rt></ruby>な<ruby>方<rt>ほう</rt></ruby>じゃなくて。",
         furi: "ばあばも<ruby>料理<rt>りょうり</rt></ruby>、<ruby>得意<rt>とくい</rt></ruby>な<ruby>方<rt>ほう</rt></ruby>じゃなくて。",
-        pron: "바아바모 료오리, 토쿠이나 호오쟈 나쿠테.",
+        pron: "바-바모 료-리, 토쿠이나 호-쟈 나쿠테.",
         ko: "할머니도 요리를 잘하는 편은 아니라서.",
         expr: "〜な方(ほう)じゃない",
+        lv: "N3", yg: "得意なほう",
         note: "<strong>得意(とくい)</strong> = 잘함, 특기. <strong>〜な方じゃない</strong>는 ‘~한 편은 아니다’로 부드럽게 겸손히 말하는 표현이에요(0:38)."
       },
       {
@@ -1409,15 +1499,17 @@ const EPISODES = [
         pron: "코레 츠캇타라, 와타시니모 데키타노.",
         ko: "이거 썼더니 나도 할 수 있었어.",
         expr: "〜たら / 〜にもできた",
+        lv: "N4", yg: "使ったら",
         note: "<strong>使ったら</strong> = 써 보았더니. 문장 끝 <strong>の</strong>는 부드럽게 이유나 상황을 전하는 여성·가족 회화 어미예요(0:44)."
       },
       {
         id: 307, ep: "EP.04", speaker: "f1", name: "딸 (久遠)", audio: "audio/ep04_07.mp3",
         jp: "<ruby>愛情<rt>あいじょう</rt></ruby><ruby>込<rt>こ</rt></ruby>めて<ruby>言<rt>い</rt></ruby>ってるつもりだったんだけど…",
         furi: "<ruby>愛情<rt>あいじょう</rt></ruby><ruby>込<rt>こ</rt></ruby>めて<ruby>言<rt>い</rt></ruby>ってるつもりだったんだけど…",
-        pron: "아이죠오 코메테 잇테루 츠모리닷탄다케도…",
+        pron: "아이죠- 코메테 잇테루 츠모리닷탄다케도…",
         ko: "애정을 담아 말한 거였는데…",
         expr: "〜つもりだったんだけど",
+        lv: "N3", yg: "つもりだった",
         note: "<strong>愛情を込める</strong> = 애정을 담다. <strong>〜つもりだった</strong> = ~할 생각이었다/그럴 의도였다(0:51)."
       },
       {
@@ -1427,6 +1519,7 @@ const EPISODES = [
         pron: "춋토 이야나 이이카타닷타노카모. 고멘나사이.",
         ko: "좀 기분 나쁜 말투였나 봐. 미안해.",
         expr: "〜のかも",
+        lv: "N3", yg: "かもしれない",
         note: "<strong>言い方(いいかた)</strong> = 말투, 말하는 방식. <strong>〜のかも</strong>는 ‘~인지도 몰라(のかも知れない의 줄임)’(0:54)."
       },
       {
@@ -1436,6 +1529,7 @@ const EPISODES = [
         pron: "마마와 스고인다요. 이츠모 에가오데, 스구 키즈이테 쿠레루시.",
         ko: "엄마는 대단해. 늘 웃는 얼굴이고 금방 알아채 주잖아.",
         expr: "〜てくれるし",
+        lv: "N4", yg: "気づいてくれる",
         note: "<strong>気づく(きづく)</strong> = 알아채다. <strong>〜てくれるし</strong>는 고마운 이유를 덧붙여 말할 때 자연스럽게 이어 주는 말이에요(1:00)."
       },
       {
@@ -1445,11 +1539,12 @@ const EPISODES = [
         pron: "와타시니 톳테 마마와 햐쿠텐다요.",
         ko: "나한테 엄마는 100점이야.",
         expr: "〜にとって",
+        lv: "N3", yg: "私にとって",
         note: "<strong>〜にとって</strong> = ‘~에게 있어서, ~한테’. 소중한 사람에 대한 평가를 전할 때 딱 좋은 문형이에요(1:08)."
       }
     ],
     quiz: [
-      { q: "1. 「得意な方じゃなくて」の「得意」の意味は?", jp: "ばあばも料理、得意な方じゃなくて。", opts: ["잘함·특기", "귀찮음", "싫어함", "익숙함"], ans: 0, exp: "得意(とくい) = 잘하다, 특기다. 「得意な方じゃない」= 잘하는 편은 아니다." },
+      { q: "1. 「得意な方じゃなくて」の「得意」の意味は?", jp: "ばあばも料理、得意な方じゃなくて。", opts: ["잘함·특기", "서툼·못함", "싫어함", "익숙함"], ans: 0, exp: "得意(とくい) = 잘하다, 특기다. 「得意な方じゃない」= 잘하는 편은 아니다." },
       { q: "2. 「ちょっと嫌な言い方だったのかも」の「〜のかも」は?", jp: "ちょっと嫌な言い方だったのかも。", opts: ["~해야 한다", "~하지 마라", "~인지도 몰라", "~하고 싶다"], ans: 2, exp: "「〜のかも(知れない)」= ~인지도 몰라, ~였나 봐." },
       { q: "3. 「すぐ気づいてくれるし」の「気づく」の意味は?", jp: "いつも笑顔で、すぐ気づいてくれるし。", opts: ["화내다", "알아채다·눈치채다", "잊어버리다", "잠들다"], ans: 1, exp: "気づく(きづく) = 알아채다, 깨닫다. 「〜てくれる」와 붙어 고마움을 나타내요." },
       { q: "4. 「私にとってママは100点だよ」の「〜にとって」の意味は?", jp: "私にとってママは100点だよ。", opts: ["~덕분에", "~대신에", "~때문에", "~에게 있어서"], ans: 3, exp: "「〜にとって」= ~에게 있어서, ~한테는." }
@@ -1495,6 +1590,34 @@ const loopBtn = document.getElementById("loopBtn");
 
 function curEp(){ return EPISODES[currentEpIdx]; }
 
+function dramaKindOf(ep){
+  if (ep && ep.kind) return ep.kind;
+  const t = ((ep && ep.label) || "") + " " + ((ep && ep.title) || "") + " " + ((ep && ep.meta) || "");
+  if (/복습|주간/.test(t)) return "주간 복습";
+  if (/숏드라마|ごっこ/.test(t)) return "숏드라마";
+  if (/드라마/.test(t)) return "일본어 드라마";
+  return "회차";
+}
+function dramaLvOf(l){
+  if (l && l.lv) return l.lv;
+  const pl = String((l && l.jp) || "").replace(/<[^>]*>/g, "");
+  const k = (pl.match(/[\u4e00-\u9fff]/g) || []).length;
+  if (k <= 1) return "N5";
+  if (k <= 3) return "N4";
+  if (k <= 6) return "N3";
+  return "N2";
+}
+function dramaYgOf(l){
+  if (l && l.yg) return l.yg;
+  let t = String((l && (l.yg || l.expr || "")) || "");
+  t = t.replace(/〜/g, " ").replace(/[()（）]/g, " ").replace(/[가-힣]+/g, " ");
+  return t.split("/")[0].trim().split(/\s+/)[0] || "";
+}
+function dramaYgChip(yg){
+  if (!yg) return '';
+  return '<div class="yg-row"><a class="yg-chip" href="https://youglish.com/pronounce/' + encodeURIComponent(yg) + '/japanese" target="_blank" rel="noopener">🔊 더 많은 활용 보기 · ' + yg + '</a></div>';
+}
+
 function saveXP(delta){
   xp += delta;
   localStorage.setItem("jp_lab_xp", String(xp));
@@ -1519,7 +1642,7 @@ function updateStats(){
   const pTxtB = document.getElementById("progressPctTextBottom");
   if (pTxt) pTxt.textContent = txt;
   if (pTxtB) pTxtB.textContent = txt;
-  const chipsHtml = epLines.map((l, i) => `<span class="up-chip${doneIds.has(l.id) ? " on" : ""}">${i + 1}</span>`).join("");
+  const chipsHtml = epLines.map((l, i) => `<button type="button" class="up-chip${doneIds.has(l.id) ? " on" : ""}" data-line-idx="${i}">${i + 1}</button>`).join("");
   const c1 = document.getElementById("progChipsTop");
   const c2 = document.getElementById("progChipsBottom");
   if (c1) c1.innerHTML = chipsHtml;
@@ -1528,9 +1651,13 @@ function updateStats(){
 
 function selectEpisodeByIdx(idx){
   if (idx < 0 || idx >= EPISODES.length || idx === currentEpIdx) return;
+  const _actTab = document.querySelector(".tab.active");
+  if (_actTab && _actTab.dataset.tab === "review") { const _st = document.querySelector('.tab[data-tab="shadow"]'); if (_st) _st.click(); }
   audioEl.pause();
   playAll = false;
   playAllBtn.textContent = "▶ 전체 연속 듣기";
+  window.__ytSyncLineId = null;
+  window.__ytSyncIdx = -1;
   currentIdx = -1;
   currentEpIdx = idx;
   if (typeof ytActiveSeg !== "undefined") ytActiveSeg = null;
@@ -1581,6 +1708,8 @@ function renderHeader(){
   const ep = curEp();
   epTitle.textContent = ep.title;
   epMeta.textContent = ep.meta;
+  const kc = document.getElementById("epKindChip");
+  if (kc) kc.textContent = dramaKindOf(ep) + " · " + ep.lines.length + "문장";
   epLink01.classList.toggle("hidden", ep.key !== "ep01");
   epLink02.classList.toggle("hidden", ep.key !== "ep02");
   epLink03.classList.toggle("hidden", ep.key !== "ep03");
@@ -1592,18 +1721,22 @@ function renderHeader(){
 function makeLineCard(line, idx, forReview=false){
   const card = document.createElement("div");
   const isPlaying = !forReview && currentIdx === idx;
-  card.className = "line-card" + (isPlaying ? " playing" : "") + (doneIds.has(line.id) ? " checked" : "");
+  const isSynced = !forReview && window.__ytSyncLineId === line.id;
+  card.className = "line-card" + (isPlaying ? " playing" : "") + (doneIds.has(line.id) ? " checked" : "") + (isSynced ? " yt-sync-active" : "");
   card.dataset.id = line.id;
 
   const isBm = bmIds.has(line.id);
   const isDone = doneIds.has(line.id);
   const dispIdx = forReview ? line.ep : `#${idx + 1}`;
+  const lv = dramaLvOf(line);
+  const yg = dramaYgOf(line);
 
   card.innerHTML = `
     <div class="line-head">
       <div>
         <span class="speaker ${line.speaker}">${line.name}</span>
         <span class="line-idx">${dispIdx} · ${line.expr}</span>
+        <span class="lv-badge">${lv}</span>
       </div>
     </div>
     <div class="line-tap" data-act="play">
@@ -1612,6 +1745,7 @@ function makeLineCard(line, idx, forReview=false){
       ${showKo ? `<div class="ko">${line.ko}</div>` : ""}
     </div>
     ${(showNote || forReview) ? `<div class="note-box">${line.note}</div>` : ""}
+    ${forReview ? "" : dramaYgChip(yg)}
     <div class="drama-btn-row">
       <button class="drama-act-btn play" type="button" data-act="play1">♪ 듣기</button>
       <button class="drama-act-btn" type="button" data-act="play075">0.75x</button>
@@ -1746,7 +1880,7 @@ playAllBtn.addEventListener("click", () => {
   loopBtn.setAttribute("aria-pressed", "false");
   audioEl.loop = false;
   playAll = true;
-  playAllBtn.textContent = "⏸ 정지하기";
+  playAllBtn.textContent = "■ 정지";
   playLine(0);
 });
 
@@ -1883,6 +2017,16 @@ function renderAll(){
   updateQuizSummary();
 }
 renderAll();
+
+/* #9 진행률 번호 칩 클릭 → 해당 문장 카드로 부드럽게 스크롤 */
+document.addEventListener("click", (e) => {
+  const t = e.target;
+  const chip = (t && t.closest) ? t.closest(".up-chip[data-line-idx]") : null;
+  if (!chip) return;
+  const cards = linesList.querySelectorAll(".line-card");
+  const c = cards[Number(chip.dataset.lineIdx)];
+  if (c) c.scrollIntoView({ behavior: "smooth", block: "center" });
+});
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
@@ -1910,15 +2054,63 @@ function stopCardAudio() {
   } catch (e) {}
 }
 
+function updateYtScrollOffset(){
+  const card = document.getElementById("ytEmbedCard");
+  if (!card) return;
+  const h = card.offsetHeight + 12;
+  document.documentElement.style.setProperty("--yt-scroll-off", Math.max(12, Math.round(h)) + "px");
+}
+(function(){
+  const card = document.getElementById("ytEmbedCard");
+  const btn = document.getElementById("ytFoldBtn");
+  if (!card || !btn) return;
+  btn.addEventListener("click", () => {
+    const collapsed = card.classList.toggle("collapsed");
+    btn.textContent = collapsed ? "펼치기 ▼" : "접기 ▲";
+    btn.setAttribute("aria-expanded", String(!collapsed));
+    if (collapsed) { try { if (ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){} }
+    updateYtScrollOffset();
+  });
+})();
+window.addEventListener("resize", updateYtScrollOffset);
+window.addEventListener("load", updateYtScrollOffset);
+
+function ytAutoSyncFromTime(t){
+  const lines = (typeof curEp === "function" && curEp()) ? curEp().lines : [];
+  const list = document.getElementById("linesList");
+  if (!list) return;
+  let idx = -1;
+  for (let i = 0; i < lines.length; i++){
+    const seg = (typeof ALL_SEGS !== "undefined") ? ALL_SEGS[lines[i].id] : null;
+    if (seg && t >= seg[0] && t < seg[1]) { idx = i; break; }
+  }
+  const cards = list.querySelectorAll(".line-card");
+  cards.forEach((c, i) => c.classList.toggle("yt-sync-active", i === idx));
+  window.__ytSyncLineId = idx >= 0 ? lines[idx].id : null;
+  if (idx < 0) { window.__ytSyncIdx = -1; return; }
+  if (Date.now() < (window.__ytScrollYieldUntil || 0)) return;
+  const shadowTab = document.getElementById("tab-shadow");
+  if (!shadowTab || shadowTab.classList.contains("hidden")) return;
+  if (window.__ytSyncIdx !== idx && cards[idx]) {
+    window.__ytSyncIdx = idx;
+    cards[idx].scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+function markYtUserScrollYield(){ window.__ytScrollYieldUntil = Date.now() + 3500; }
+window.addEventListener("touchstart", markYtUserScrollYield, { passive: true });
+window.addEventListener("wheel", markYtUserScrollYield, { passive: true });
+
 function startYtLoopWatch() {
   stopYtLoopWatch();
   ytLoopTimer = setInterval(() => {
-    if (!ytLoopOn || !ytActiveSeg || !ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
+    if (!ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
     if (ytPlayer.getPlayerState() !== 1) return;
     const t = ytPlayer.getCurrentTime();
-    if (t >= ytActiveSeg[1]) {
-      ytPlayer.seekTo(ytActiveSeg[0], true);
+    if (ytLoopOn && ytActiveSeg) {
+      if (t >= ytActiveSeg[1]) ytPlayer.seekTo(ytActiveSeg[0], true);
+      return;
     }
+    ytAutoSyncFromTime(t);
   }, 150);
 }
 
@@ -1938,6 +2130,7 @@ function onYouTubeIframeAPIReady() {
       onStateChange: (ev) => {
         if (ev.data === 1) { // PLAYING -> 문장 카드 AI 음성 자동 정지!
           stopCardAudio();
+          window.__ytSyncIdx = -1;
           startYtLoopWatch();
         } else if (ev.data === 2 || ev.data === 0) {
           stopYtLoopWatch();
@@ -2001,9 +2194,11 @@ function syncYtVideo(epKey) {
   if (!vid) {
     card.classList.add("hidden");
     if (ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+    updateYtScrollOffset();
     return;
   }
   card.classList.remove("hidden");
+  updateYtScrollOffset();
   if (!ytReady || !ytPlayer) { ytPendingKey = epKey; return; }
   ytPendingKey = null;
   if (ytLoadedVid !== vid && ytPlayer.cueVideoById) {
@@ -2151,6 +2346,8 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
   const modal = document.getElementById("lecModal");
   const openBtn = document.getElementById("lecOpenBtn");
   const closeBtn = document.getElementById("lecCloseBtn");
+  const lecSheetEl = document.getElementById("lecSheet");
+  const lecHdrEl = modal ? modal.querySelector(".lec-hdr") : null;
   const audio = document.getElementById("lecAudio");
   const playBtn = document.getElementById("lecPlayBtn");
   const nowEl = document.getElementById("lecNow");
@@ -2167,10 +2364,23 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
     try { if (typeof stopCardAudio === "function") stopCardAudio(); } catch(e){}
     try { if (typeof ytPlayer !== "undefined" && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
   }
+  let lecAutoCloseTimer = null;
+  function cancelLecAutoClose(){ if (lecAutoCloseTimer) { clearTimeout(lecAutoCloseTimer); lecAutoCloseTimer = null; } }
+  function scheduleLecAutoClose(){ cancelLecAutoClose(); lecAutoCloseTimer = setTimeout(() => { if (modal.classList.contains("open") && audio.ended) closeLec(); }, 3000); }
+  function syncLecHdrH(){ if (lecSheetEl && lecHdrEl) lecSheetEl.style.setProperty("--lecHdrH", Math.round(lecHdrEl.offsetHeight) + "px"); }
   function closeLec(){
+    cancelLecAutoClose();
     modal.classList.remove("open");
     try { audio.pause(); } catch(e){}
   }
+  window.addEventListener("resize", syncLecHdrH);
+  if (lecSheetEl) {
+    lecSheetEl.addEventListener("touchstart", cancelLecAutoClose, { passive: true });
+    lecSheetEl.addEventListener("pointerdown", cancelLecAutoClose, { passive: true });
+    lecSheetEl.addEventListener("wheel", cancelLecAutoClose, { passive: true });
+    lecSheetEl.addEventListener("scroll", cancelLecAutoClose, { passive: true });
+  }
+  modal.addEventListener("touchstart", cancelLecAutoClose, { passive: true });
   function update(){
     const t = audio.currentTime || 0, dur = audio.duration || 146.84;
     curEl.textContent = fmt(t); totEl.textContent = fmt(dur);
@@ -2190,14 +2400,14 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
       if (act.idx >= 1 && cards[act.idx]) cards[act.idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }
-  if (openBtn) openBtn.addEventListener("click", () => { pauseOthers(); modal.classList.add("open"); update(); audio.play().catch(()=>{}); });
+  if (openBtn) openBtn.addEventListener("click", () => { cancelLecAutoClose(); syncLecHdrH(); pauseOthers(); modal.classList.add("open"); update(); audio.play().catch(()=>{}); });
   if (closeBtn) closeBtn.addEventListener("click", closeLec);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeLec(); });
   document.querySelectorAll(".tab").forEach(tb => tb.addEventListener("click", closeLec));
-  playBtn.addEventListener("click", () => { if (audio.paused) { pauseOthers(); audio.play().catch(()=>{}); } else audio.pause(); });
-  audio.addEventListener("play", () => playBtn.textContent = "❚❚");
+  playBtn.addEventListener("click", () => { cancelLecAutoClose(); if (audio.paused) { pauseOthers(); audio.play().catch(()=>{}); } else audio.pause(); });
+  audio.addEventListener("play", () => { cancelLecAutoClose(); playBtn.textContent = "❚❚"; });
   audio.addEventListener("pause", () => playBtn.textContent = "▶");
-  audio.addEventListener("ended", () => playBtn.textContent = "▶");
+  audio.addEventListener("ended", () => { playBtn.textContent = "▶"; scheduleLecAutoClose(); });
   audio.addEventListener("timeupdate", update);
   audio.addEventListener("loadedmetadata", update);
   barWrap.addEventListener("click", (e) => {
