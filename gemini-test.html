@@ -47,13 +47,14 @@
   .diff { font-size: 11px; color: #fbbf24; }
   .jp { font-size: 16px; font-weight: 700; line-height: 1.45; margin-bottom: 4px; }
   .jp-gem { font-size: 13px; color: #bae6fd; margin-bottom: 8px; line-height: 1.4; }
-  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .b-old, .b-gem {
+  .btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .b-old, .b-gem, .b-pad {
     border: 0; border-radius: 10px; padding: 10px 8px; font-size: 12px; font-weight: 700; cursor: pointer; color: #fff;
   }
   .b-old { background: var(--old); }
   .b-gem { background: var(--gem); color: #082f49; }
-  .b-old.sel, .b-gem.sel { outline: 2px solid #fff; }
+  .b-pad { background: #16a34a; color: #f0fdf4; }
+  .b-old.sel, .b-gem.sel, .b-pad.sel { outline: 2px solid #fff; }
   .note { margin-top: 16px; text-align: center; font-size: 12px; color: var(--muted); }
 </style>
 </head>
@@ -113,7 +114,7 @@ function setStatus(txt) {
 function playSeg(seg, label, btnEl) {
   activeSeg = [seg[0], seg[1]];
   manualUntil = 0;
-  document.querySelectorAll(".b-old, .b-gem").forEach(b => b.classList.remove("sel"));
+  document.querySelectorAll(".b-old, .b-gem, .b-pad").forEach(b => b.classList.remove("sel"));
   if (btnEl) btnEl.classList.add("sel");
   setStatus(`${label} · ${seg[0]}s ~ ${seg[1]}s`);
   if (!ytReady || !ytPlayer) return;
@@ -135,13 +136,16 @@ ITEMS.forEach(it => {
     <div class="jp">${it.jpOld}</div>
     <div class="jp-gem">🎧 Gemini: ${it.jpGem}</div>
     <div class="btns">
-      <button class="b-old">기존 (${it.old[0]}s~${it.old[1]}s)</button>
-      <button class="b-gem">Gemini (${it.gem[0]}s~${it.gem[1]}s)</button>
+      <button class="b-old">기존<br>${it.old[0]}~${it.old[1]}s</button>
+      <button class="b-gem">Gemini<br>${it.gem[0]}~${it.gem[1]}s</button>
+      <button class="b-pad">${(it.gem[1]-it.gem[0])<=3 ? '여유+0.5s<br>'+(Math.max(0,it.gem[0]-0.5))+'~'+(it.gem[1]+0.5)+'s' : '긴문장(유지)<br>'+it.gem[0]+'~'+it.gem[1]+'s'}</button>
     </div>
   `;
-  const [bo, bg] = card.querySelectorAll("button");
+  const [bo, bg, bp] = card.querySelectorAll("button");
+  const padSeg = (it.gem[1]-it.gem[0])<=3 ? [Math.max(0,it.gem[0]-0.5), it.gem[1]+0.5] : it.gem;
   bo.addEventListener("click", () => playSeg(it.old, `#${it.id} 기존`, bo));
   bg.addEventListener("click", () => playSeg(it.gem, `#${it.id} Gemini`, bg));
+  bp.addEventListener("click", () => playSeg(padSeg, `#${it.id} +0.5s`, bp));
   listEl.appendChild(card);
 });
 
