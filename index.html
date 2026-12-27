@@ -1432,6 +1432,7 @@ function makeLineCard(line, idx, forReview=false){
     playAll = false;
     playAllBtn.textContent = "▶ 전체 연속 듣기";
     if (forReview) {
+      if (typeof syncYtToLine === "function") syncYtToLine(line);
       audioEl.src = line.audio;
       audioEl.playbackRate = speed;
       audioEl.loop = false;
@@ -1447,6 +1448,7 @@ function makeLineCard(line, idx, forReview=false){
     playAllBtn.textContent = "▶ 전체 연속 듣기";
     const prevSpeed = speed;
     if (forReview) {
+      if (typeof syncYtToLine === "function") syncYtToLine(line);
       audioEl.src = line.audio;
       audioEl.playbackRate = 1.0;
       audioEl.loop = false;
@@ -1463,6 +1465,7 @@ function makeLineCard(line, idx, forReview=false){
     playAllBtn.textContent = "▶ 전체 연속 듣기";
     const prevSpeed = speed;
     if (forReview) {
+      if (typeof syncYtToLine === "function") syncYtToLine(line);
       audioEl.src = line.audio;
       audioEl.playbackRate = 0.75;
       audioEl.loop = false;
@@ -1772,20 +1775,29 @@ const ALL_SEGS = {
 };
 
 function syncYtToLine(line) {
-  if (!ytReady || !ytPlayer || !line) return;
+  if (!line) return;
   const seg = ALL_SEGS[line.id];
   if (!seg) { ytActiveSeg = null; return; }
   ytActiveSeg = seg;
-  try {
-    ytPlayer.seekTo(seg[0], true);
-    ytPlayer.pauseVideo();
-  } catch (e) {}
   const lb = document.getElementById("ytLoopSeg");
   if (lb) {
     lb.textContent = ytLoopOn
       ? `🔁 선택 문장 구간 반복 ON (${seg[0]}s~${seg[1]}s)`
       : `🔁 선택 문장 구간 반복 OFF`;
   }
+  if (!ytReady || !ytPlayer) return;
+  try {
+    const epKey = (line.ep || "").toLowerCase().replace(".", "");
+    const targetVid = (typeof YT_TEST_VIDS !== "undefined" && YT_TEST_VIDS[epKey]) ? YT_TEST_VIDS[epKey] : null;
+    const curData = ytPlayer.getVideoData ? ytPlayer.getVideoData() : null;
+    const curVid = curData && curData.video_id ? curData.video_id : null;
+    if (targetVid && curVid && targetVid !== curVid && ytPlayer.cueVideoById) {
+      ytPlayer.cueVideoById({ videoId: targetVid, startSeconds: seg[0] });
+    } else {
+      ytPlayer.seekTo(seg[0], true);
+      ytPlayer.pauseVideo();
+    }
+  } catch (e) {}
 }
 
 function syncYtVideo(epKey) {
