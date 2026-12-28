@@ -188,20 +188,15 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
   }
 
-  /* Controls */
+  /* Controls — 히게단 1:1 통일(2026-12-28): 박스 배경·테두리·패딩 제거하고 .controls-row만 노출 */
   .player-bar {
-    position: sticky;
-    top: 8px;
-    z-index: 20;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 10px 12px;
-    box-shadow: 0 6px 20px rgba(30, 36, 43, 0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 14px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    display: block;
+    margin-bottom: 0;
   }
   .ctrl-row {
     display: flex;
@@ -876,11 +871,11 @@
   .yt-play-btn { flex:1 1 auto; min-width:54px; padding:0 6px; background:#D9483B; border-color:#D9483B; color:#FFFFFF; font-size:10.5px; }
   .yt-play-btn.is-playing { background:#9B3128; border-color:#9B3128; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
 
-  /* === 컨트롤러 폭 재조정 v4 (2026-12-28): 재생 54px 고정 + 속도 −/+ 28px 이상 확대 === */
-  .yt-speedgrp { flex:1 1 84px; min-width:84px; max-width:160px; }
-  .yt-speed-btn { flex:1 1 0; width:auto; min-width:28px; }
-  .yt-speed-val { flex:0 0 26px; min-width:26px; }
-  .yt-play-btn { flex:0 0 54px; width:54px; min-width:54px; max-width:54px; padding:0 2px; }
+  /* === 컨트롤러 폭 재조정 v5 (2026-12-28): 속도 −/+ 26px 고정 + 배속표시 30px + 재생 버튼만 남는 폭 흡수(최대 110px) === */
+  .yt-speedgrp { flex:0 0 auto; min-width:0; max-width:none; }
+  .yt-speed-btn { flex:0 0 26px; width:26px; min-width:26px; }
+  .yt-speed-val { flex:0 0 30px; min-width:30px; }
+  .yt-play-btn { flex:1 1 54px; width:auto; min-width:54px; max-width:110px; padding:0 6px; }
   @media (max-width: 380px) {
     .yt-slim-row { gap:2px; }
     .yt-pill-btn { padding:0 2px; }
@@ -932,10 +927,10 @@
   .ch-meta { margin-left:auto; display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; min-width:0; }
   .ch-ko { flex:0 1 auto; min-width:0; font-size:12.5px; font-weight:600; line-height:1.45; color:var(--muted); overflow-wrap:anywhere; }
   @media (max-width:360px) { .ch-expr { font-size:16px; padding:3px 8px; } .ch-no { font-size:12px; padding:1px 7px; } }
-  /* === 학습창 상단 히게단 스타일 통일 v2 (2026-12-28): 전체 듣기+토글 4개 단 1줄 === */
-  .controls-row { display:flex; align-items:center; gap:4px; margin-bottom:0; flex-wrap:nowrap; min-width:0; }
+  /* === 학습창 상단 히게단 1:1 통일 v3 (2026-12-28): flex-wrap: wrap + gap 7px + padding 0 11px (드라마 웜 페이퍼 컬러 유지) === */
+  .controls-row { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
   .mini-btn {
-    flex:0 0 auto; min-height:40px; padding:0 6px; border-radius:11px;
+    flex:0 0 auto; min-height:40px; padding:0 11px; border-radius:11px;
     border:1px solid #D7CFC2; background:#F4EFE6;
     color:#5C5346; font-size:12.5px; font-weight:700;
     cursor:pointer; font-family:inherit; white-space:nowrap;
@@ -946,7 +941,7 @@
   .mini-btn.on { border-color:#2E7D5B; color:#1B543C; background:#E6F4EC; }
   .mini-btn.off { color:#8A8172; background:#F7F2EA; border-color:#D7CFC2; }
   .audio-tools-row, .audio-tools-row[hidden] { display:none !important; }
-  @media (max-width: 349px) { .controls-row { flex-wrap:wrap; row-gap:5px; } }
+  @media (max-width: 349px) { .controls-row { row-gap:5px; } }
 </style>
 </head>
 <body>
@@ -1019,10 +1014,10 @@
     <div class="player-bar">
       <div class="controls-row">
         <button class="mini-btn play-all" id="playAllBtn" type="button">▶ 전체 듣기</button>
-        <button class="mini-btn on" id="togFuri" type="button">후리가나</button>
-        <button class="mini-btn on" id="togPron" type="button">발음</button>
-        <button class="mini-btn on" id="togKo" type="button">해석</button>
-        <button class="mini-btn on" id="togNote" type="button">해설</button>
+        <button class="mini-btn on" id="togFuri" type="button">후리가나 ON</button>
+        <button class="mini-btn on" id="togPron" type="button">발음 ON</button>
+        <button class="mini-btn on" id="togKo" type="button">해석 ON</button>
+        <button class="mini-btn on" id="togNote" type="button">해설 ON</button>
       </div>
       <div class="audio-tools-row" hidden>
         <button class="mini-btn loop-btn" id="loopBtn" type="button" aria-pressed="false">🔁 문장 반복</button>
@@ -1787,6 +1782,19 @@ let currentIdx = -1;
 let showFuri = true, showPron = true, showKo = true, showNote = true;
 
 const audioEl = document.getElementById("audioEl");
+
+/* 개별 문장 카드 듣기 종료(ended) → 원본 YouTube 이어 재생 예약 플래그 (전체 듣기·정지·탭 전환·강의·수동 재생 시 취소) */
+var ytResumeAfterCardKey = null;
+function cancelYtResumeAfterCard(){ ytResumeAfterCardKey = null; }
+function ytResumeAfterCard(){
+  var key = ytResumeAfterCardKey;
+  ytResumeAfterCardKey = null;
+  if (!key) return false;
+  if (typeof ytReady === "undefined" || !ytReady || typeof ytPlayer === "undefined" || !ytPlayer) return false;
+  var seg = (typeof ALL_SEGS !== "undefined") ? ALL_SEGS[key] : null;
+  if (!seg) return false;
+  try { ytPlayer.seekTo(seg[0], true); ytPlayer.playVideo(); return true; } catch(e) { return false; }
+}
 const epSwitcher = document.getElementById("epSwitcher");
 const epTitle = document.getElementById("epTitle");
 const epMeta = document.getElementById("epMeta");
@@ -1873,6 +1881,7 @@ function selectEpisodeByIdx(idx){
   if (_actTab && _actTab.dataset.tab === "review") { const _st = document.querySelector('.tab[data-tab="shadow"]'); if (_st) _st.click(); }
   audioEl.pause();
   playAll = false;
+  cancelYtResumeAfterCard();
   playAllBtn.textContent = "▶ 전체 듣기"; playAllBtn.classList.remove("playing");
   window.__ytSyncLineId = null;
   window.__ytSyncIdx = -1;
@@ -1989,6 +1998,7 @@ function makeLineCard(line, idx, forReview=false){
     playAllBtn.textContent = "▶ 전체 듣기"; playAllBtn.classList.remove("playing");
     if (forReview) {
       if (typeof syncYtToLine === "function") syncYtToLine(line);
+      ytResumeAfterCardKey = line.id;
       audioEl.src = line.audio;
       audioEl.playbackRate = speed;
       audioEl.loop = false;
@@ -2005,6 +2015,7 @@ function makeLineCard(line, idx, forReview=false){
     const prevSpeed = speed;
     if (forReview) {
       if (typeof syncYtToLine === "function") syncYtToLine(line);
+      ytResumeAfterCardKey = line.id;
       audioEl.src = line.audio;
       audioEl.playbackRate = 1.0;
       audioEl.loop = false;
@@ -2022,6 +2033,7 @@ function makeLineCard(line, idx, forReview=false){
     const prevSpeed = speed;
     if (forReview) {
       if (typeof syncYtToLine === "function") syncYtToLine(line);
+      ytResumeAfterCardKey = line.id;
       audioEl.src = line.audio;
       audioEl.playbackRate = 0.75;
       audioEl.loop = false;
@@ -2077,6 +2089,7 @@ function playLine(idx){
   if (typeof syncYtToLine === "function") syncYtToLine(lines[idx]);
   currentIdx = idx;
   const line = lines[idx];
+  ytResumeAfterCardKey = playAll ? null : line.id;
   audioEl.src = line.audio;
   audioEl.playbackRate = speed;
   audioEl.loop = loopOne;
@@ -2093,15 +2106,24 @@ audioEl.addEventListener("ended", () => {
   if (playAll && currentIdx + 1 < lines.length) {
     setTimeout(() => playLine(currentIdx + 1), 350);
   } else {
+    const wasPlayAll = playAll;
     playAll = false;
     playAllBtn.textContent = "▶ 전체 듣기"; playAllBtn.classList.remove("playing");
-    statusText.textContent = "재생이 끝났어요. 다시 듣거나 퀴즈에 도전해 보세요!";
+    if (wasPlayAll) {
+      cancelYtResumeAfterCard();
+      statusText.textContent = "재생이 끝났어요. 다시 듣거나 퀴즈에 도전해 보세요!";
+    } else if (ytResumeAfterCard()) {
+      statusText.textContent = "원본 영상으로 이어서 재생해요.";
+    } else {
+      statusText.textContent = "재생이 끝났어요. 다시 듣거나 퀴즈에 도전해 보세요!";
+    }
   }
 });
 
 playAllBtn.addEventListener("click", () => {
   if (playAll) {
     playAll = false;
+    cancelYtResumeAfterCard();
     audioEl.pause();
     playAllBtn.textContent = "▶ 전체 듣기"; playAllBtn.classList.remove("playing");
     statusText.textContent = "일시 정지했어요.";
@@ -2111,6 +2133,7 @@ playAllBtn.addEventListener("click", () => {
   loopBtn.classList.remove("active-toggle");
   loopBtn.setAttribute("aria-pressed", "false");
   audioEl.loop = false;
+  cancelYtResumeAfterCard();
   playAll = true;
   playAllBtn.textContent = "■ 정지"; playAllBtn.classList.add("playing");
   playLine(0);
@@ -2146,7 +2169,7 @@ function wireToggle(id, getter, setter, label){
     const on = !!getter();
     el.classList.toggle("on", on);
     el.classList.toggle("off", !on);
-    el.textContent = label;
+    el.textContent = `${label} ${on ? "ON" : "OFF"}`;
     el.setAttribute("aria-pressed", String(on));
   };
   el.addEventListener("click", () => {
@@ -2239,7 +2262,7 @@ document.querySelectorAll(".tab").forEach(tab => {
     const target = tab.dataset.tab;
     document.getElementById("tab-shadow").classList.toggle("hidden", target !== "shadow");
     document.getElementById("tab-quiz").classList.toggle("hidden", target !== "quiz");
-    try { playAll = false; if (audioEl) audioEl.pause(); } catch(e){}
+    try { playAll = false; cancelYtResumeAfterCard(); if (audioEl) audioEl.pause(); } catch(e){}
     try { if (typeof ytReady !== "undefined" && ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
     const _yc = document.getElementById("ytEmbedCard"); if (_yc) _yc.classList.toggle("hidden", target === "quiz");
     document.getElementById("tab-review").classList.toggle("hidden", target !== "review");
@@ -2287,6 +2310,7 @@ let ytLoopTimer = null;
 
 function stopCardAudio() {
   try {
+    cancelYtResumeAfterCard();
     if (typeof audioEl !== "undefined" && audioEl) audioEl.pause();
     if (typeof playAll !== "undefined") playAll = false;
     const pab = document.getElementById("playAllBtn");
