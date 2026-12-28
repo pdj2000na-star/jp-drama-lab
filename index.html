@@ -583,12 +583,24 @@
 .lec-card.active { border-color: #fde047; background: #1d332d; }
 .lec-badge { display: inline-block; font-size: 11px; font-weight: 800; color: #0e1715; background: #5eead4; padding: 2px 8px; border-radius: 999px; }
 .lec-card.active .lec-badge { background: #fde047; }
-.lec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.lec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; }
+.lec-btns { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; margin-left: auto; }
 .lec-jump {
   border: 1px solid #2d4c44; background: transparent; color: #9eb4ac;
-  border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+  border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
 .lec-card.active .lec-jump { border-color: #fde047; color: #fde047; }
+.lec-expr {
+  border: 1px solid #3c665b; background: rgba(94,234,212,0.10); color: #5eead4;
+  border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.lec-expr.playing { background: #5eead4; border-color: #5eead4; color: #0b1916; }
+.lec-expr:active { transform: scale(.96); }
+@media (max-width: 380px) {
+  .lec-head { gap: 5px 6px; }
+  .lec-btns { gap: 5px; }
+  .lec-expr, .lec-jump { padding: 3px 7px; font-size: 10px; }
+}
 .lec-jp { font-size: 20px; font-weight: 800; line-height: 1.7; margin: 2px 0 4px; color: #f5f2e8; }
 .lec-hl { position: relative; display: inline-block; padding: 0 3px; border-radius: 5px; transition: background .45s, color .45s; }
 .lec-mark { position: absolute; left: -2px; right: -2px; bottom: -5px; width: calc(100% + 4px); height: 11px; pointer-events: none; overflow: visible; }
@@ -1674,7 +1686,7 @@ const EPISODES = [
       { q: "4. 「私にとってママは100点だよ」の「〜にとって」の意味は?", jp: "私にとってママは100点だよ。", opts: ["~덕분에", "~대신에", "~때문에", "~에게 있어서"], ans: 3, exp: "「〜にとって」= ~에게 있어서, ~한테는." }
     ]
   },
-  {"key": "ep05", "kind": "숏드라마", "label": "EP.05 逆さの希望 1話", "badge": "EP.05", "short": "逆さの希望 1話", "title": "逆さの希望 1話 · ごっこ倶楽部 (실제 배우 숏드라마)", "meta": "실제 일본 배우 숏드라마 · 원본 1:47 · 10문장", "videoUrl": "https://www.youtube.com/watch?v=eCNaFOL87S0", "lines": [{"id": 401, "ep": "EP.05", "speaker": "f1", "name": "유우리", "audio": "audio/ep05_01.mp3", "jp": "<ruby>愛想<rt>あいそ</rt></ruby>がないからクビって<ruby>何<rt>なに</rt></ruby>？", "furi": "<ruby>愛想<rt>あいそ</rt></ruby>がないからクビって<ruby>何<rt>なに</rt></ruby>？", "pron": "아이소가 나이카라 쿠비테 나니?", "ko": "애교도 없다고 해고라니, 그게 무슨 말이야?", "expr": "〜って何？", "exprJa": "〜って何？", "exprKo": "그게 무슨 ~야?", "lv": "N3", "yg": "って何", "note": "<strong>愛想(あいそ)がない</strong> = 무뚝뚝하다, 인정머리 없다. <strong>クビ</strong>는 '해고'. <strong>〜って何？</strong>는 앞말을 그대로 되받아 '그게 무슨 ~야?' 하고 따지는 말투예요(0:03)."}, {"id": 402, "ep": "EP.05", "speaker": "f1", "name": "유우리", "audio": "audio/ep05_02.mp3", "jp": "クリスマス<ruby>前<rt>まえ</rt></ruby>に<ruby>最高<rt>さいこう</rt></ruby>のプレゼントだね", "furi": "クリスマス<ruby>前<rt>まえ</rt></ruby>に<ruby>最高<rt>さいこう</rt></ruby>のプレゼントだね", "pron": "쿠리스마스 마에니 사이코-노 프레젠토다네", "ko": "크리스마스 앞두고 최고의 선물이네", "expr": "〜だね", "exprJa": "〜だね", "exprKo": "~이네", "lv": "N5", "yg": "だね", "note": "<strong>最高(さいこう)のプレゼント</strong> = 최고의 선물. 해고를 '크리스마스 선물'에 빗대어 비꼬는 말이에요(0:06)."}, {"id": 403, "ep": "EP.05", "speaker": "m1", "name": "남자친구", "audio": "audio/ep05_03.mp3", "jp": "お<ruby>前<rt>まえ</rt></ruby>、<ruby>遅<rt>おそ</rt></ruby>すぎだろ", "furi": "お<ruby>前<rt>まえ</rt></ruby>、<ruby>遅<rt>おそ</rt></ruby>すぎだろ", "pron": "오마에, 오소스기다로", "ko": "너, 너무 늦잖아", "expr": "〜すぎだろ", "exprJa": "〜すぎだろ", "exprKo": "너무 ~잖아", "lv": "N4", "yg": "すぎだろ", "note": "형용사·동사 어간 + <strong>すぎる</strong> = '너무 ~하다'. だろ는 남자들이 가깝게 말할 때 쓰는 단정적인 말끝이에요(0:17)."}, {"id": 404, "ep": "EP.05", "speaker": "f1", "name": "유우리", "audio": "audio/ep05_04.mp3", "jp": "<ruby>会社<rt>かいしゃ</rt></ruby>クビになった", "furi": "<ruby>会社<rt>かいしゃ</rt></ruby>クビになった", "pron": "카이샤 쿠비니 낫타", "ko": "회사에서 잘렸어", "expr": "クビになる", "exprJa": "クビになる", "exprKo": "해고되다", "lv": "N4", "yg": "クビになる", "note": "<strong>クビになる</strong> = 해고되다, 잘리다. 会社をクビになる라고도 해요(0:20)."}, {"id": 405, "ep": "EP.05", "speaker": "m1", "name": "남자친구", "audio": "audio/ep05_05.mp3", "jp": "もう<ruby>潮時<rt>しおどき</rt></ruby>かな", "furi": "もう<ruby>潮時<rt>しおどき</rt></ruby>かな", "pron": "모- 시오도키카나", "ko": "이제 슬슬 끝낼 때인가 봐", "expr": "潮時", "exprJa": "潮時", "exprKo": "때·적기", "lv": "N2", "yg": "潮時", "note": "<strong>潮時(しおどき)</strong> = 밀물이 빠질 때. '때가 됐다, 슬슬 끝낼 때'라는 뜻으로 이별·그만두기를 말할 때 써요(0:26)."}, {"id": 406, "ep": "EP.05", "speaker": "m1", "name": "남자친구", "audio": "audio/ep05_06.mp3", "jp": "いろいろ<ruby>都合<rt>つごう</rt></ruby>よかったんだけど、もういいかなって", "furi": "いろいろ<ruby>都合<rt>つごう</rt></ruby>よかったんだけど、もういいかなって", "pron": "이로이로 츠고- 요캇탄다케도, 모- 이이카낫테", "ko": "여러모로 맞는 부분도 있었는데, 이제 그만해야겠다 싶어서", "expr": "〜かなって", "exprJa": "〜かなって", "exprKo": "~할까 싶어서", "lv": "N3", "yg": "かなって", "note": "<strong>都合(つごう)がいい</strong> = 형편이 좋다, 서로 맞다. <strong>〜かなって</strong>는 〜かなと思う의 줄임으로 '~할까 싶어서' 하고 혼잣말처럼 끝내는 말투예요(0:33)."}, {"id": 407, "ep": "EP.05", "speaker": "m2", "name": "웃기는 남자", "audio": "audio/ep05_07.mp3", "jp": "じゃあ<ruby>時間<rt>じかん</rt></ruby>あるってことですね。いいとこ<ruby>連<rt>つ</rt></ruby>れてきますよ", "furi": "じゃあ<ruby>時間<rt>じかん</rt></ruby>あるってことですね。いいとこ<ruby>連<rt>つ</rt></ruby>れてきますよ", "pron": "쟈- 지칸 아룻테 코토데스네. 이이토코 츠레테 키마스요", "ko": "그럼 시간 있다는 거네요. 좋은 데 데려다드릴게요", "expr": "〜ってことですね", "exprJa": "〜ってことですね", "exprKo": "~라는 거네요", "lv": "N3", "yg": "ってことですね", "note": "<strong>〜ってことですね</strong> = '그럼 ~이라는 거네요'. 時間ある는 <ruby>時間<rt>じかん</rt></ruby>がある의 회화 줄임. <strong>いいとこ</strong> = いいところ(좋은 곳)의 줄임이에요(0:45)."}, {"id": 408, "ep": "EP.05", "speaker": "f1", "name": "유우리", "audio": "audio/ep05_08.mp3", "jp": "あんなに<ruby>言<rt>い</rt></ruby>われて<ruby>怒<rt>おこ</rt></ruby>られて<ruby>続<rt>つづ</rt></ruby>ける<ruby>理由<rt>りゆう</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりません", "furi": "あんなに<ruby>言<rt>い</rt></ruby>われて<ruby>怒<rt>おこ</rt></ruby>られて<ruby>続<rt>つづ</rt></ruby>ける<ruby>理由<rt>りゆう</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりません", "pron": "안나니 이와레테 오코라레테 츠즈케루 리유-가 와카리마센", "ko": "그렇게 말도 듣고 혼나면서까지 계속하는 이유를 모르겠어요", "expr": "〜続ける", "exprJa": "〜続ける", "exprKo": "계속 ~하다", "lv": "N2", "yg": "続ける", "note": "<strong>言われる</strong>(말을 듣다)·<strong>怒られる</strong>(혼나다)는 수동형. ます형 + <strong>続ける</strong> = '계속 ~하다'예요(1:06)."}, {"id": 409, "ep": "EP.05", "speaker": "m2", "name": "웃기는 남자", "audio": "audio/ep05_09.mp3", "jp": "<ruby>人<rt>ひと</rt></ruby>を<ruby>笑<rt>わら</rt></ruby>わせたい。これが<ruby>僕<rt>ぼく</rt></ruby>の<ruby>夢<rt>ゆめ</rt></ruby>なんで", "furi": "<ruby>人<rt>ひと</rt></ruby>を<ruby>笑<rt>わら</rt></ruby>わせたい。これが<ruby>僕<rt>ぼく</rt></ruby>の<ruby>夢<rt>ゆめ</rt></ruby>なんで", "pron": "히토오 와라와세타이. 코레가 보쿠노 유메난데", "ko": "사람을 웃게 하고 싶어요. 이게 제 꿈이거든요", "expr": "〜なんで", "exprJa": "〜なんで", "exprKo": "~거든요", "lv": "N3", "yg": "なんで", "note": "<strong>笑わせたい</strong> = 웃게 하고 싶다(笑う → 笑わせる). 문장 끝 <strong>〜なんで</strong>는 '~이거든요' 하고 이유를 부드럽게 덧붙이는 말투예요(1:09)."}, {"id": 410, "ep": "EP.05", "speaker": "f1", "name": "유우리", "audio": "audio/ep05_10.mp3", "jp": "<ruby>私<rt>わたし</rt></ruby> <ruby>何<rt>なに</rt></ruby>やってんだろ。もう<ruby>全部<rt>ぜんぶ</rt></ruby>どうでもいいのに", "furi": "<ruby>私<rt>わたし</rt></ruby> <ruby>何<rt>なに</rt></ruby>やってんだろ。もう<ruby>全部<rt>ぜんぶ</rt></ruby>どうでもいいのに", "pron": "와타시 나니 얏텐다로. 모- 젠부 도-데모 이이노니", "ko": "나 뭐 하고 있는 거지. 이제 다 아무래도 좋은데", "expr": "どうでもいい", "exprJa": "どうでもいい", "exprKo": "아무래도 좋다", "lv": "N3", "yg": "どうでもいい", "note": "<strong>何やってんだろ</strong> = 何やっているんだろう의 줄임('뭐 하는 거지'). <strong>どうでもいい</strong> = 아무래도 좋다, 상관없다. <strong>のに</strong>는 '~인데' 하고 씁쓸함을 더해요(1:15)."}], "quiz": [{"q": "1. 「愛想がないからクビって何？」の「クビ」の意味は?", "jp": "愛想がないからクビって何？", "opts": ["해고", "월급", "칭찬", "승진"], "ans": 0, "exp": "クビ = 해고. クビになる = 해고되다."}, {"q": "2. 「もう潮時かな」の意味に合うのは?", "jp": "もう潮時かな", "opts": ["아직 한참 남았어", "슬슬 끝낼 때인가 봐", "꼭 계속할 거야", "처음 시작이야"], "ans": 1, "exp": "潮時(しおどき) = 때, 적기. '이제 그만둘 때'라는 뜻이에요."}, {"q": "3. 「いろいろ都合よかったんだけど、もういいかなって」はどんな気持ち?", "jp": "いろいろ都合よかったんだけど、もういいかなって", "opts": ["더 잘해 주고 싶다", "고마워서 같이 있고 싶다", "미안하지만 이제 그만하고 싶다", "화가 나서 따지고 싶다"], "ans": 2, "exp": "都合がいい = 형편이 좋다·서로 맞다. もういいかなって = 이제 됐나 싶어서."}, {"q": "4. 「人を笑わせたい。これが僕の夢なんで」の「〜なんで」のニュアンスは?", "jp": "人を笑わせたい。これが僕の夢なんで。", "opts": ["~거절", "~때문에 잘못", "~할 예정", "~이거든요(이유 설명)"], "ans": 3, "exp": "〜なんで = '~이거든요' 하고 이유를 부드럽게 덧붙이는 말투예요."}]}
+  {"key": "ep05", "kind": "숏드라마", "label": "EP.05 逆さの希望 1話", "badge": "EP.05", "short": "逆さの希望 1話", "title": "逆さの希望 1話 · ごっこ倶楽部 (실제 배우 숏드라마)", "meta": "실제 일본 배우 숏드라마 · 원본 1:47 · 10문장", "videoUrl": "https://www.youtube.com/watch?v=eCNaFOL87S0", "lines": [{"id": 401, "ep": "EP.05", "speaker": "f1", "name": "유우리", "audio": "audio/ep05_01.mp3", "jp": "<ruby>愛想<rt>あいそ</rt></ruby>がないからクビって<ruby>何<rt>なに</rt></ruby>？", "furi": "<ruby>愛想<rt>あいそ</rt></ruby>がないからクビって<ruby>何<rt>なに</rt></ruby>？", "pron": "아이소가 나이카라 쿠비테 나니?", "ko": "애교도 없다고 해고라니, 그게 무슨 말이야?", "expr": "〜って何？", "exprJa": "〜って何？", "exprKo": "그게 무슨 ~야?", "lv": "N3", "yg": "って何", "note": "<strong>愛想(あいそ)がない</strong> = 무뚝뚝하다, 인정머리 없다. <strong>クビ</strong>는 '해고'. <strong>〜って何？</strong>는 앞말을 그대로 되받아 '그게 무슨 ~야?' 하고 따지는 말투예요(0:03)."}, {"id": 402, "ep": "EP.05", "speaker": "f1", "name": "유우리", "audio": "audio/ep05_02.mp3", "jp": "クリスマス<ruby>前<rt>まえ</rt></ruby>に<ruby>最高<rt>さいこう</rt></ruby>のプレゼントだね", "furi": "クリスマス<ruby>前<rt>まえ</rt></ruby>に<ruby>最高<rt>さいこう</rt></ruby>のプレゼントだね", "pron": "쿠리스마스 마에니 사이코-노 프레젠토다네", "ko": "크리스마스 앞두고 최고의 선물이네", "expr": "〜だね", "exprJa": "〜だね", "exprKo": "~이네", "lv": "N5", "yg": "だね", "note": "<strong>最高(さいこう)のプレゼント</strong> = 최고의 선물. 해고를 '크리스마스 선물'에 빗대어 비꼬는 말이에요(0:06)."}, {"id": 403, "ep": "EP.05", "speaker": "m1", "name": "남자친구", "audio": "audio/ep05_03.mp3", "jp": "お<ruby>前<rt>まえ</rt></ruby>、<ruby>遅<rt>おそ</rt></ruby>すぎだろ", "furi": "お<ruby>前<rt>まえ</rt></ruby>、<ruby>遅<rt>おそ</rt></ruby>すぎだろ", "pron": "오마에, 오소스기다로", "ko": "너, 너무 늦잖아", "expr": "〜すぎだろ", "exprJa": "〜すぎだろ", "exprKo": "너무 ~잖아", "lv": "N4", "yg": "すぎだろ", "note": "형용사·동사 어간 + <strong>すぎる</strong> = '너무 ~하다'. だろ는 남자들이 가깝게 말할 때 쓰는 단정적인 말끝이에요(0:17)."}, {"id": 404, "ep": "EP.05", "speaker": "f1", "name": "유우리", "audio": "audio/ep05_04.mp3", "jp": "<ruby>会社<rt>かいしゃ</rt></ruby>クビになった", "furi": "<ruby>会社<rt>かいしゃ</rt></ruby>クビになった", "pron": "카이샤 쿠비니 낫타", "ko": "회사에서 잘렸어", "expr": "クビになる", "exprJa": "クビになる", "exprKo": "해고되다", "lv": "N4", "yg": "クビになる", "note": "<strong>クビになる</strong> = 해고되다, 잘리다. 会社をクビになる라고도 해요(0:20)."}, {"id": 405, "ep": "EP.05", "speaker": "m1", "name": "남자친구", "audio": "audio/ep05_05.mp3", "jp": "もう<ruby>潮時<rt>しおどき</rt></ruby>かな", "furi": "もう<ruby>潮時<rt>しおどき</rt></ruby>かな", "pron": "모- 시오도키카나", "ko": "이제 슬슬 끝낼 때인가 봐", "expr": "潮時", "exprJa": "潮時", "exprKo": "때·적기", "lv": "N2", "yg": "潮時", "note": "<strong>潮時(しおどき)</strong> = 밀물이 빠질 때. '때가 됐다, 슬슬 끝낼 때'라는 뜻으로 이별·그만두기를 말할 때 써요(0:26)."}, {"id": 406, "ep": "EP.05", "speaker": "m1", "name": "남자친구", "audio": "audio/ep05_06.mp3", "jp": "いろいろ<ruby>都合<rt>つごう</rt></ruby>よかったんだけど、もういいかなって", "furi": "いろいろ<ruby>都合<rt>つごう</rt></ruby>よかったんだけど、もういいかなって", "pron": "이로이로 츠고- 요캇탄다케도, 모- 이이카낫테", "ko": "여러모로 맞는 부분도 있었는데, 이제 그만해야겠다 싶어서", "expr": "〜かなって", "exprJa": "〜かなって", "exprKo": "~할까 싶어서", "lv": "N3", "yg": "かなって", "note": "<strong>都合(つごう)がいい</strong> = 형편이 좋다, 서로 맞다. <strong>〜かなって</strong>는 〜かなと思う의 줄임으로 '~할까 싶어서' 하고 혼잣말처럼 끝내는 말투예요(0:33)."}, {"id": 407, "ep": "EP.05", "speaker": "m2", "name": "웃기는 남자", "audio": "audio/ep05_07.mp3", "jp": "じゃあ<ruby>時間<rt>じかん</rt></ruby>あるってことですね。いいとこ<ruby>連<rt>つ</rt></ruby>れていきますよ", "furi": "じゃあ<ruby>時間<rt>じかん</rt></ruby>あるってことですね。いいとこ<ruby>連<rt>つ</rt></ruby>れていきますよ", "pron": "쟈- 지칸 아룻테 코토데스네. 이이토코 츠레테 이키마스요", "ko": "그럼 시간 있다는 거네요. 좋은 데 데려다드릴게요", "expr": "〜ってことですね", "exprJa": "〜ってことですね", "exprKo": "~라는 거네요", "lv": "N3", "yg": "ってことですね", "note": "<strong>〜ってことですね</strong> = '그럼 ~이라는 거네요'. 時間ある는 <ruby>時間<rt>じかん</rt></ruby>がある의 회화 줄임. <strong>いいとこ</strong> = いいところ(좋은 곳)의 줄임이에요. 실제 배우 발화는 \'い\'가 또렷이 들리는 <strong>連れていきますよ</strong>예요 — 회화에선 \'い\'가 빠진 連れてきますよ로도 자주 쓰여요(0:46)."}, {"id": 408, "ep": "EP.05", "speaker": "f1", "name": "유우리", "audio": "audio/ep05_08.mp3", "jp": "あんなに<ruby>言<rt>い</rt></ruby>われて<ruby>怒<rt>おこ</rt></ruby>られて<ruby>続<rt>つづ</rt></ruby>ける<ruby>理由<rt>りゆう</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりません", "furi": "あんなに<ruby>言<rt>い</rt></ruby>われて<ruby>怒<rt>おこ</rt></ruby>られて<ruby>続<rt>つづ</rt></ruby>ける<ruby>理由<rt>りゆう</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりません", "pron": "안나니 이와레테 오코라레테 츠즈케루 리유-가 와카리마센", "ko": "그렇게 말도 듣고 혼나면서까지 계속하는 이유를 모르겠어요", "expr": "〜続ける", "exprJa": "〜続ける", "exprKo": "계속 ~하다", "lv": "N2", "yg": "続ける", "note": "<strong>言われる</strong>(말을 듣다)·<strong>怒られる</strong>(혼나다)는 수동형. ます형 + <strong>続ける</strong> = '계속 ~하다'예요(1:06)."}, {"id": 409, "ep": "EP.05", "speaker": "m2", "name": "웃기는 남자", "audio": "audio/ep05_09.mp3", "jp": "<ruby>人<rt>ひと</rt></ruby>を<ruby>笑<rt>わら</rt></ruby>わせたい。これが<ruby>僕<rt>ぼく</rt></ruby>の<ruby>夢<rt>ゆめ</rt></ruby>なんで", "furi": "<ruby>人<rt>ひと</rt></ruby>を<ruby>笑<rt>わら</rt></ruby>わせたい。これが<ruby>僕<rt>ぼく</rt></ruby>の<ruby>夢<rt>ゆめ</rt></ruby>なんで", "pron": "히토오 와라와세타이. 코레가 보쿠노 유메난데", "ko": "사람을 웃게 하고 싶어요. 이게 제 꿈이거든요", "expr": "〜なんで", "exprJa": "〜なんで", "exprKo": "~거든요", "lv": "N3", "yg": "なんで", "note": "<strong>笑わせたい</strong> = 웃게 하고 싶다(笑う → 笑わせる). 문장 끝 <strong>〜なんで</strong>는 '~이거든요' 하고 이유를 부드럽게 덧붙이는 말투예요(1:09)."}, {"id": 410, "ep": "EP.05", "speaker": "f1", "name": "유우리", "audio": "audio/ep05_10.mp3", "jp": "<ruby>私<rt>わたし</rt></ruby> <ruby>何<rt>なに</rt></ruby>やってんだろ。もう<ruby>全部<rt>ぜんぶ</rt></ruby>どうでもいいのに", "furi": "<ruby>私<rt>わたし</rt></ruby> <ruby>何<rt>なに</rt></ruby>やってんだろ。もう<ruby>全部<rt>ぜんぶ</rt></ruby>どうでもいいのに", "pron": "와타시 나니 얏텐다로. 모- 젠부 도-데모 이이노니", "ko": "나 뭐 하고 있는 거지. 이제 다 아무래도 좋은데", "expr": "どうでもいい", "exprJa": "どうでもいい", "exprKo": "아무래도 좋다", "lv": "N3", "yg": "どうでもいい", "note": "<strong>何やってんだろ</strong> = 何やっているんだろう의 줄임('뭐 하는 거지'). <strong>どうでもいい</strong> = 아무래도 좋다, 상관없다. <strong>のに</strong>는 '~인데' 하고 씁쓸함을 더해요(1:15)."}], "quiz": [{"q": "1. 「愛想がないからクビって何？」の「クビ」の意味は?", "jp": "愛想がないからクビって何？", "opts": ["해고", "월급", "칭찬", "승진"], "ans": 0, "exp": "クビ = 해고. クビになる = 해고되다."}, {"q": "2. 「もう潮時かな」の意味に合うのは?", "jp": "もう潮時かな", "opts": ["아직 한참 남았어", "슬슬 끝낼 때인가 봐", "꼭 계속할 거야", "처음 시작이야"], "ans": 1, "exp": "潮時(しおどき) = 때, 적기. '이제 그만둘 때'라는 뜻이에요."}, {"q": "3. 「いろいろ都合よかったんだけど、もういいかなって」はどんな気持ち?", "jp": "いろいろ都合よかったんだけど、もういいかなって", "opts": ["더 잘해 주고 싶다", "고마워서 같이 있고 싶다", "미안하지만 이제 그만하고 싶다", "화가 나서 따지고 싶다"], "ans": 2, "exp": "都合がいい = 형편이 좋다·서로 맞다. もういいかなって = 이제 됐나 싶어서."}, {"q": "4. 「人を笑わせたい。これが僕の夢なんで」の「〜なんで」のニュアンスは?", "jp": "人を笑わせたい。これが僕の夢なんで。", "opts": ["~거절", "~때문에 잘못", "~할 예정", "~이거든요(이유 설명)"], "ans": 3, "exp": "〜なんで = '~이거든요' 하고 이유를 부드럽게 덧붙이는 말투예요."}]}
 ];
 
 const ALL_LINES = EPISODES.flatMap(e => e.lines);
@@ -2296,7 +2308,7 @@ const ALL_SEGS = {
   301: [11.5, 14.5], 302: [20.5, 23.5], 303: [24.5, 27.5], 304: [30.5, 34.5], 305: [37.5, 41.5],
   306: [43.5, 47.5], 307: [50.5, 54.5], 308: [54.0, 60.0], 309: [60.0, 68.0], 310: [67.5, 71.5],
   // EP.05 (逆さの希望 1話 Gemini 3.5-flash-lite 타임코드)
-  401: [2.5, 5.5], 402: [5.5, 8.5], 403: [16.5, 19.5], 404: [19.5, 21.5], 405: [25.5, 28.5], 406: [32.5, 36.5], 407: [45.0, 50.0], 408: [65.5, 69.0], 409: [69.0, 71.5], 410: [74.5, 78.5],
+  401: [2.5, 5.5], 402: [5.5, 8.5], 403: [16.5, 19.5], 404: [19.5, 21.5], 405: [25.5, 27.5], 406: [32.5, 36.5], 407: [45.5, 48.5], 408: [65.5, 68.5], 409: [68.5, 71.5], 410: [74.5, 77.5],
 };
 
 function syncYtToLine(line) {
@@ -2424,8 +2436,8 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
       <div class="lec-ptop">
         <button class="lec-play" id="lecPlayBtn" type="button">▶</button>
         <div style="flex:1;min-width:0">
-          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (3:17)</div>
-          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">3:17</span></div>
+          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (3:25)</div>
+          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">3:25</span></div>
         </div>
       </div>
       <div class="lec-bar-wrap" id="lecBarWrap"><div class="lec-bar-bg"><div class="lec-bar-fill" id="lecBarFill"></div></div></div>
@@ -2447,7 +2459,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
     <div class="lec-cards">
       <div class="lec-card" id="lecCard1">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 1 · #1</span><button class="lec-jump" data-lecjump="1" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-head"><span class="lec-badge">POINT 1 · #1</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="1" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="1" type="button">강의 듣기 ▶</button></span></div>
         <div class="lec-jp"><ruby>愛想<rt>あいそ</rt></ruby>がないからクビ<span class="lec-hl">って<ruby>何<rt>なに</rt></ruby>？<svg class="lec-mark" viewBox="0 0 130 12" preserveAspectRatio="none"><path d="M2,8 Q44,2 86,7 T128,5"/></svg></span></div>
         <div class="lec-ko">애교도 없다고 해고라니, 그게 무슨 말이야?</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>愛想<rt>あいそ</rt></ruby>がない</b> = 무뚝뚝하다, 인정머리 없다. <b>クビ</b> = 해고. <b>〜って<ruby>何<rt>なに</rt></ruby>？</b> = 앞말을 되받아 “그게 무슨 ~야?” 하고 따지는 말투!</div></div>
@@ -2455,7 +2467,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
       </div>
       <div class="lec-card" id="lecCard2">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 2 · #6</span><button class="lec-jump" data-lecjump="2" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-head"><span class="lec-badge">POINT 2 · #6</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="2" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="2" type="button">강의 듣기 ▶</button></span></div>
         <div class="lec-jp">いろいろ<ruby>都合<rt>つごう</rt></ruby>よかったんだけど、もういい<span class="lec-hl">かなって<svg class="lec-mark" viewBox="0 0 110 12" preserveAspectRatio="none"><path d="M2,8 Q36,2 70,7 T108,5"/></svg></span></div>
         <div class="lec-ko">여러모로 맞는 부분도 있었는데, 이제 그만해야겠다 싶어서</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>都合<rt>つごう</rt></ruby>がいい</b> = 형편이 좋다, 서로 맞다. <b>〜かなって</b> = 〜かなと<ruby>思<rt>おも</rt></ruby>う의 줄임. '~할까 싶어서' 하고 혼잣말처럼 말을 물리는 말투!</div></div>
@@ -2463,23 +2475,24 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
       </div>
       <div class="lec-card" id="lecCard3">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 3 · #7</span><button class="lec-jump" data-lecjump="3" type="button">이 부분 듣기 ▶</button></div>
-        <div class="lec-jp">じゃあ<ruby>時間<rt>じかん</rt></ruby>ある<span class="lec-hl">ってことですね<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span></div>
-        <div class="lec-ko">그럼 시간 있다는 거네요</div>
-        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b>〜ってことですね</b> = 상대 말을 정리해 “그럼 ~이라는 거네요”. <b><ruby>時間<rt>じかん</rt></ruby>ある</b> = <ruby>時間<rt>じかん</rt></ruby>がある의 회화 줄임. <b>いいとこ</b> = いいところ(좋은 곳).</div></div>
+        <div class="lec-head"><span class="lec-badge">POINT 3 · #7</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="3" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="3" type="button">강의 듣기 ▶</button></span></div>
+        <div class="lec-jp">じゃあ<ruby>時間<rt>じかん</rt></ruby>ある<span class="lec-hl">ってことですね<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span>。いいとこ<ruby>連<rt>つ</rt></ruby>れていきますよ</div>
+        <div class="lec-ko">그럼 시간 있다는 거네요. 좋은 데 데려다드릴게요</div>
+        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b>〜ってことですね</b> = 상대 말을 정리해 “그럼 ~이라는 거네요”. <b><ruby>時間<rt>じかん</rt></ruby>ある</b> = <ruby>時間<rt>じかん</rt></ruby>がある의 회화 줄임. <b>いいとこ</b> = いいところ(좋은 곳). 실제 발화는 <b>連れていきますよ</b>(い 포함)!</div></div>
         <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b>じゃあ、<ruby>行<rt>い</rt></ruby>けるってことですね</b><span>그럼 갈 수 있다는 거네요</span></div><div class="lec-exi"><b>おいしいとこ<ruby>知<rt>し</rt></ruby>ってるよ</b><span>맛있는 데 알아</span></div></div>
       </div>
     </div>
   </div>
 </div>
 <audio id="lecAudio" src="audio/ep05-lecture.mp3" preload="metadata"></audio>
+<audio id="lecExprAudio" preload="none"></audio>
 <script>
 (function(){
   const SECS = [
     { idx: 0, start: 0.0, label: "인트로 · 오늘의 핵심 3가지" },
     { idx: 1, start: 24.43, exAt: 65.52, label: "① 愛想がないからクビって何？ (〜って何？)" },
-    { idx: 2, start: 77.2, exAt: 118.45, label: "② 〜かなって (~할까 싶어서)" },
-    { idx: 3, start: 136.32, exAt: 178.39, label: "③ 〜ってことですね (~라는 거네요)" }
+    { idx: 2, start: 79.65, exAt: 120.9, label: "② 〜かなって (~할까 싶어서)" },
+    { idx: 3, start: 141.22, exAt: 183.29, label: "③ 〜ってことですね (~라는 거네요)" }
   ];
   const modal = document.getElementById("lecModal");
   const openBtn = document.getElementById("lecOpenBtn");
@@ -2487,6 +2500,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
   const lecSheetEl = document.getElementById("lecSheet");
   const lecHdrEl = modal ? modal.querySelector(".lec-hdr") : null;
   const audio = document.getElementById("lecAudio");
+  const exprA = document.getElementById("lecExprAudio");
   const playBtn = document.getElementById("lecPlayBtn");
   const nowEl = document.getElementById("lecNow");
   const curEl = document.getElementById("lecCur");
@@ -2498,9 +2512,11 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
   let lastIdx = -1;
 
   function fmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+  function stopExpr(){ try { if (exprA) { exprA.pause(); exprA.currentTime = 0; } } catch(e){} document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing")); }
   function pauseOthers(){
     try { if (typeof stopCardAudio === "function") stopCardAudio(); } catch(e){}
     try { if (typeof ytPlayer !== "undefined" && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
+    stopExpr();
   }
   let lecAutoCloseTimer = null;
   function cancelLecAutoClose(){ if (lecAutoCloseTimer) { clearTimeout(lecAutoCloseTimer); lecAutoCloseTimer = null; } }
@@ -2510,6 +2526,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
     cancelLecAutoClose();
     modal.classList.remove("open");
     try { audio.pause(); } catch(e){}
+    stopExpr();
   }
   window.addEventListener("resize", syncLecHdrH);
   if (lecSheetEl) {
@@ -2520,7 +2537,7 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
   }
   modal.addEventListener("touchstart", cancelLecAutoClose, { passive: true });
   function update(){
-    const t = audio.currentTime || 0, dur = audio.duration || 196.64;
+    const t = audio.currentTime || 0, dur = audio.duration || 205.12;
     curEl.textContent = fmt(t); totEl.textContent = fmt(dur);
     fillEl.style.width = Math.min(100, (t/dur)*100) + "%";
     let act = SECS[0];
@@ -2550,11 +2567,11 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
   audio.addEventListener("loadedmetadata", update);
   barWrap.addEventListener("click", (e) => {
     const r = barWrap.getBoundingClientRect();
-    audio.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left)/r.width)) * (audio.duration || 196.64);
+    audio.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left)/r.width)) * (audio.duration || 205.12);
     update();
   });
   document.getElementById("lecBack5").addEventListener("click", () => { audio.currentTime = Math.max(0, (audio.currentTime||0)-5); update(); });
-  document.getElementById("lecFwd5").addEventListener("click", () => { audio.currentTime = Math.min(audio.duration||196.64, (audio.currentTime||0)+5); update(); });
+  document.getElementById("lecFwd5").addEventListener("click", () => { audio.currentTime = Math.min(audio.duration||205.12, (audio.currentTime||0)+5); update(); });
   document.querySelectorAll(".lec-cbtn[data-lecspd]").forEach(btn => btn.addEventListener("click", () => {
     document.querySelectorAll(".lec-cbtn[data-lecspd]").forEach(b => b.classList.remove("on"));
     btn.classList.add("on"); audio.playbackRate = parseFloat(btn.dataset.lecspd);
@@ -2563,6 +2580,20 @@ syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
     const s = SECS[Number(btn.dataset.lecjump)]; if (!s) return;
     pauseOthers(); audio.currentTime = s.start + 0.05; audio.play().catch(()=>{}); lastIdx = -1; update();
   }));
+  document.querySelectorAll("[data-lecexpr]").forEach(btn => btn.addEventListener("click", () => {
+    const n = Number(btn.dataset.lecexpr);
+    if (!n) return;
+    cancelLecAutoClose();
+    pauseOthers();
+    try { audio.pause(); } catch(e){}
+    document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing"));
+    exprA.src = "audio/lec-expr-" + n + ".mp3";
+    try { exprA.currentTime = 0; } catch(e){}
+    btn.classList.add("playing");
+    exprA.play().catch(() => btn.classList.remove("playing"));
+  }));
+  exprA.addEventListener("ended", () => { document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing")); });
+  exprA.addEventListener("pause", () => { document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing")); });
   // Initial visibility check
   setTimeout(() => {
     if (openBtn && typeof curEp === "function" && curEp() && curEp().key === "ep05") openBtn.classList.remove("hidden");
