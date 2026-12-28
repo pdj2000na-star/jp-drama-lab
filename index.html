@@ -848,6 +848,18 @@
   .yt-head-title { font-size:12px; font-weight:800; color:#5C5346; }
   .yt-fold-btn { border:1.5px solid #C9BFAF; background:#F0E9DE; color:#1E242B; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; font-family:inherit; white-space:nowrap; }
   .yt-embed-card.collapsed .yt-ctrl-row { display:none !important; }
+
+  /* 싱크 미세조정 미니 UI (접히는 컨트롤러 영역 안) */
+  .yt-sync-adj { display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px; width:100%; min-width:0; margin-top:2px; padding:6px 7px; border-radius:10px; border:1px dashed #D7CFC2; background:#FAF6F0; box-sizing:border-box; }
+  .yt-sync-adj.off { opacity:.6; }
+  .yt-sync-adj-label { font-size:11px; font-weight:800; color:#5C5346; white-space:nowrap; }
+  .yt-sync-adj-val { font-size:11px; font-weight:800; color:#1E242B; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .yt-sync-adj-btns { display:flex; flex-wrap:wrap; gap:4px; flex:1 1 100%; min-width:0; }
+  .yt-sync-adj-btn { flex:0 1 auto; min-height:28px; padding:0 7px; border-radius:8px; border:1px solid #C9BFAF; background:#F0E9DE; color:#1E242B; font-size:11px; font-weight:800; font-family:inherit; cursor:pointer; white-space:nowrap; }
+  .yt-sync-adj-btn:active { transform:scale(.96); }
+  .yt-sync-adj-btn.reset { border-color:#E5B4AA; background:#FBEDEA; color:#B83529; }
+  .rev-head { margin:2px 2px 10px; font-size:13.5px; font-weight:800; color:#1E242B; }
+  .rev-ep-badge { display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; line-height:1; padding:3px 7px; border-radius:999px; background:#FEF3C7; color:#92400E; border:1px solid #EAB308; white-space:nowrap; flex-shrink:0; }
   /* #14 싱크 문장 강조 + 자동 스크롤 여백 */
   .line-card { scroll-margin-top: var(--yt-scroll-off, 300px); }
   .line-card.yt-sync-active { border-color:#D97706 !important; background:#FFF7E6 !important; box-shadow:0 0 0 2px rgba(217,119,6,.22) !important; }
@@ -931,6 +943,17 @@
           <button class="yt-btn-sm" id="ytFwd2" type="button">2초 ↻</button>
         </div>
         <button class="yt-btn-sm active" id="ytLoopSeg" type="button" style="width:100%;">🔁 선택 문장 구간 반복 ON</button>
+        <div class="yt-sync-adj" id="ytSyncAdj" aria-label="선택 문장 싱크 미세조정">
+          <span class="yt-sync-adj-label">싱크 미세조정</span>
+          <span class="yt-sync-adj-val" id="ytSyncAdjVal">—</span>
+          <div class="yt-sync-adj-btns">
+            <button class="yt-sync-adj-btn" type="button" data-syncadj="start-">시작 -0.5</button>
+            <button class="yt-sync-adj-btn" type="button" data-syncadj="start+">시작 +0.5</button>
+            <button class="yt-sync-adj-btn" type="button" data-syncadj="end-">끝 -0.5</button>
+            <button class="yt-sync-adj-btn" type="button" data-syncadj="end+">끝 +0.5</button>
+            <button class="yt-sync-adj-btn reset" type="button" data-syncadj="reset">초기화</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -978,6 +1001,7 @@
 
   <!-- TAB 3: Review -->
   <section id="tab-review" class="hidden">
+    <div class="rev-head" id="reviewHead">☆ 복습장 · 0문장</div>
     <div class="lines" id="reviewList"></div>
   </section>
 
@@ -1799,6 +1823,7 @@ function selectEpisodeByIdx(idx){
   currentIdx = -1;
   currentEpIdx = idx;
   if (typeof ytActiveSeg !== "undefined") ytActiveSeg = null;
+  if (typeof syncAdjOnEpChange === "function") syncAdjOnEpChange();
   renderAll();
 }
 
@@ -1878,6 +1903,7 @@ function makeLineCard(line, idx, forReview=false){
     <div class="line-head">
       <div class="ch-top">
         <span class="ch-main">
+          ${forReview ? `<span class="rev-ep-badge">${line.ep || ''}</span>` : ""}
           <span class="ch-no">#${lineNo}</span>
           <span class="ch-expr">${line.exprJa || line.expr || ''}</span>
         </span>
@@ -1980,6 +2006,8 @@ function renderLines(){
 function renderReview(){
   reviewList.innerHTML = "";
   const saved = ALL_LINES.filter(l => bmIds.has(l.id));
+  const _rh = document.getElementById("reviewHead");
+  if (_rh) _rh.textContent = "☆ 복습장 · " + saved.length + "문장";
   if (!saved.length){
     reviewList.innerHTML = `<div class="empty">아직 저장한 표현이 없어요.<br>쉐도잉 탭에서 <strong>☆ 복습</strong> 버튼을 눌러 나만의 복습장을 채워 보세요!</div>`;
     return;
@@ -2288,34 +2316,133 @@ function onYouTubeIframeAPIReady() {
   });
 }
 
-// EP.01(0~85s), EP.02(2~86s), EP.03(실제 확인 타임스탬프) 문장 구간 [시작초, 끝초]
+// EP.01~EP.05 문장 구간 [시작초, 끝초] — 2026-12-28 Gemini MM:SS 재검증 + start -0.3 / end +1.2 버퍼
 const ALL_SEGS = {
   // EP.01 (After Work 0:00~1:25)
-  1: [1.0, 6.0], 2: [6.0, 12.0], 3: [12.0, 18.0], 4: [18.0, 24.0], 5: [24.0, 30.0],
-  6: [30.0, 36.0], 7: [36.0, 42.0], 8: [42.0, 48.0], 9: [48.0, 54.0], 10: [54.0, 60.0],
-  11: [60.0, 66.0], 12: [66.0, 72.0], 13: [72.0, 78.0], 14: [78.0, 85.0],
+  1: [0.7,5.5], 2: [4.7,8.5], 3: [7.7,11.5], 4: [10.7,14], 5: [13.7,17.2],
+  6: [17.7,21], 7: [20.7,28], 8: [27.7,33.5], 9: [32.7,44], 10: [43.7,46],
+  11: [45.7,57], 12: [56.7,71.2], 13: [71.7,79.2], 14: [79.7,85.2],
   // EP.02 (Making Future Plans 0:02~1:26)
-  101: [2.0, 6.5], 102: [6.5, 11.5], 103: [11.5, 16.5], 104: [16.5, 21.0],
-  105: [21.0, 26.0], 106: [26.0, 31.0], 107: [31.0, 36.0], 108: [36.0, 41.0],
-  109: [41.0, 46.0], 110: [46.0, 51.0], 111: [51.0, 56.0], 112: [56.0, 61.0],
-  113: [61.0, 66.0], 114: [66.0, 71.0], 115: [71.0, 76.0], 116: [76.0, 81.0], 117: [81.0, 86.0],
-  // EP.03 (帰る場所 2話 확인 타임스탬프)
-  201: [6.0, 10.5], 202: [11.0, 13.5], 203: [13.5, 17.0], 204: [18.0, 22.0],
-  205: [62.0, 65.5], 206: [70.0, 73.0], 207: [72.5, 82.0], 208: [92.0, 96.0],
-  209: [99.0, 104.5], 210: [115.0, 118.5], 211: [132.0, 140.0], 212: [139.5, 146.5],
-  213: [153.0, 156.5], 214: [159.0, 163.5],
+  101: [1.7,7], 102: [6.7,14], 103: [13.7,16.2], 104: [18.7,25], 105: [24.7,27],
+  106: [26.7,30], 107: [29.7,33.2], 108: [34.7,38.2], 109: [38.7,42.2], 110: [42.7,47.2],
+  111: [47.7,53], 112: [52.7,59.2], 113: [59.7,69.2], 114: [69.7,75.2], 115: [75.7,80.2],
+  116: [80.7,85], 117: [84.7,91.2],
+  // EP.03 (帰る場所 2話)
+  201: [6.7,10.2], 202: [10.7,13.2], 203: [13.7,17.2], 204: [17.7,22.2], 205: [62.7,66.2],
+  206: [70.7,74], 207: [73.7,82.2], 208: [92.7,96.2], 209: [98.7,105.2], 210: [114.7,118.2],
+  211: [132.7,139.2], 212: [139.7,146.2], 213: [152.7,156.2], 214: [159.7,163.2],
   // EP.04 (ママったら 3話 YouTube 타임코드 스크립트)
-  301: [11.5, 14.5], 302: [20.5, 23.5], 303: [24.5, 27.5], 304: [30.5, 34.5], 305: [37.5, 41.5],
-  306: [43.5, 47.5], 307: [50.5, 54.5], 308: [54.0, 60.0], 309: [60.0, 68.0], 310: [67.5, 71.5],
-  // EP.05 (逆さの希望 1話 Gemini 3.5-flash-lite 타임코드)
-  401: [2.5, 5.5], 402: [5.5, 8.5], 403: [16.5, 19.5], 404: [19.5, 21.5], 405: [25.5, 27.5], 406: [32.5, 36.5], 407: [45.5, 48.5], 408: [65.5, 68.5], 409: [68.5, 71.5], 410: [74.5, 77.5],
+  301: [11.5,14.5], 302: [20.5,23.5], 303: [24.5,27.5], 304: [30.5,34.5], 305: [37.5,41.5],
+  306: [43.5,47.5], 307: [50.5,54.5], 308: [54,60], 309: [60,68], 310: [67.5,71.5],
+  // EP.05 (逆さの希望 1話 Gemini 재검증 + 버퍼)
+  401: [2.7,6], 402: [5.7,9.2], 403: [16.7,20], 404: [19.7,22.2], 405: [25.7,28.2],
+  406: [32.7,37.2], 407: [45.7,49.2], 408: [65.7,69], 409: [68.7,72.2], 410: [74.7,78.2],
 };
+
+const BASE_ALL_SEGS = JSON.parse(JSON.stringify(ALL_SEGS));
+/* === 싱크 미세조정 미니 UI (별도 localStorage 키, 기존 학습 기록 키는 건드리지 않음) === */
+var SYNC_ADJ_KEY = "jp_drama_sync_adj_v1";
+var ytActiveKey = null;
+var syncAdj = (function(){ try { var o = JSON.parse(localStorage.getItem(SYNC_ADJ_KEY) || "{}"); return (o && typeof o === "object" && !Array.isArray(o)) ? o : {}; } catch(e){ return {}; } })();
+(function(){ for (var ep in syncAdj) { var m = syncAdj[ep]; if (!m || typeof m !== "object") { delete syncAdj[ep]; continue; } for (var k in m) { var v = m[k]; if (!Array.isArray(v) || v.length !== 2 || !isFinite(v[0]) || !isFinite(v[1]) || v[0] < 0 || !(v[1] > v[0])) delete m[k]; } if (!Object.keys(m).length) delete syncAdj[ep]; } })();
+function syncAdjCurEp(){ try { return (typeof curEp === "function") ? curEp() : null; } catch(e){ return null; } }
+function syncAdjFor(epKey){ var m = syncAdj[epKey]; return (m && typeof m === "object") ? m : null; }
+function syncAdjSave(){
+  try {
+    var has = false; for (var ep in syncAdj) { if (syncAdj[ep] && Object.keys(syncAdj[ep]).length) { has = true; break; } }
+    if (!has) localStorage.removeItem(SYNC_ADJ_KEY); else localStorage.setItem(SYNC_ADJ_KEY, JSON.stringify(syncAdj));
+  } catch(e){}
+}
+function syncAdjBaseOf(id){ return (typeof BASE_ALL_SEGS !== "undefined" && BASE_ALL_SEGS[id]) ? BASE_ALL_SEGS[id] : ((typeof ALL_SEGS !== "undefined" && ALL_SEGS[id]) ? ALL_SEGS[id] : null); }
+function syncAdjMergeEp(ep){
+  if (!ep || !ep.lines) return;
+  var epAdj = syncAdjFor(ep.key) || {};
+  ep.lines.forEach(function(l){
+    var b = syncAdjBaseOf(l.id);
+    if (!b) return;
+    ALL_SEGS[l.id] = Array.isArray(epAdj[l.id]) ? epAdj[l.id].slice() : b.slice();
+  });
+}
+function syncAdjRender(){
+  var box = document.getElementById("ytSyncAdj");
+  var val = document.getElementById("ytSyncAdjVal");
+  if (!box || !val) return;
+  var ep = syncAdjCurEp();
+  var id = (typeof ytActiveKey !== "undefined" && ytActiveKey !== null) ? ytActiveKey : null;
+  var base = (ep && id !== null) ? syncAdjBaseOf(id) : null;
+  if (!ep || !base) { box.classList.add("off"); val.textContent = "문장 선택 후 조정"; return; }
+  var epAdj = syncAdjFor(ep.key);
+  var adjOk = !!(epAdj && Array.isArray(epAdj[id]));
+  var cur = adjOk ? epAdj[id] : (ALL_SEGS[id] || base);
+  box.classList.remove("off");
+  val.textContent = "[" + Number(cur[0]).toFixed(1) + "s, " + Number(cur[1]).toFixed(1) + "s]" + (adjOk ? " 조정됨" : "");
+}
+function syncAdjSetSeg(epKey, id, arr){
+  var ep = syncAdjCurEp();
+  if (ep && ep.key === epKey) ALL_SEGS[id] = arr;
+  if (typeof ytActiveKey !== "undefined" && ytActiveKey !== null && String(ytActiveKey) === String(id)) {
+    ytActiveSeg = arr;
+    var lb = document.getElementById("ytLoopSeg");
+    if (lb && typeof ytLoopOn !== "undefined") lb.textContent = ytLoopOn ? ("🔁 선택 문장 구간 반복 ON (" + arr[0] + "s~" + arr[1] + "s)") : "🔁 선택 문장 구간 반복 OFF";
+  }
+  syncAdjRender();
+}
+function syncAdjApply(action){
+  var ep = syncAdjCurEp();
+  var id = (typeof ytActiveKey !== "undefined" && ytActiveKey !== null) ? ytActiveKey : null;
+  if (!ep || id === null) return;
+  var base = syncAdjBaseOf(id);
+  if (!base) return;
+  var epAdj = syncAdj[ep.key] || {};
+  var cur = (Array.isArray(epAdj[id]) ? epAdj[id] : (ALL_SEGS[id] || base)).slice();
+  if (action === "reset") {
+    if (syncAdj[ep.key]) { delete syncAdj[ep.key][String(id)]; if (!Object.keys(syncAdj[ep.key]).length) delete syncAdj[ep.key]; }
+    syncAdjSave();
+    syncAdjMergeEp(ep);
+    syncAdjSetSeg(ep.key, id, base.slice());
+    return;
+  }
+  var dur = (typeof ytPlayer !== "undefined" && ytPlayer && ytPlayer.getDuration) ? (Number(ytPlayer.getDuration()) || 9999) : 9999;
+  var s = Number(cur[0]), e = Number(cur[1]);
+  if (action === "start-") s = Math.max(0, s - 0.5);
+  else if (action === "start+") s = Math.min(e - 0.3, s + 0.5);
+  else if (action === "end-") e = Math.max(s + 0.3, e - 0.5);
+  else if (action === "end+") e = Math.min(dur, e + 0.5);
+  s = Math.round(s * 10) / 10; e = Math.round(e * 10) / 10;
+  if (!(e > s)) return;
+  if (s === base[0] && e === base[1]) {
+    if (syncAdj[ep.key]) { delete syncAdj[ep.key][String(id)]; if (!Object.keys(syncAdj[ep.key]).length) delete syncAdj[ep.key]; }
+  } else {
+    if (!syncAdj[ep.key]) syncAdj[ep.key] = {};
+    syncAdj[ep.key][String(id)] = [s, e];
+  }
+  syncAdjSave();
+  syncAdjSetSeg(ep.key, id, [s, e]);
+}
+function syncAdjOnEpChange(){
+  var ep = syncAdjCurEp();
+  syncAdjMergeEp(ep);
+  ytActiveKey = (ep && ep.lines && ep.lines[0]) ? ep.lines[0].id : null;
+  syncAdjRender();
+}
+function syncAdjInit(){
+  var ep = syncAdjCurEp();
+  if (!ep) return;
+  syncAdjMergeEp(ep);
+  ytActiveKey = (ep.lines && ep.lines[0]) ? ep.lines[0].id : null;
+  syncAdjRender();
+}
+document.querySelectorAll("[data-syncadj]").forEach(function(btn){
+  btn.addEventListener("click", function(){ syncAdjApply(btn.dataset.syncadj); });
+});
 
 function syncYtToLine(line) {
   if (!line) return;
   const seg = ALL_SEGS[line.id];
   if (!seg) { ytActiveSeg = null; return; }
   ytActiveSeg = seg;
+  ytActiveKey = line.id;
+  if (typeof syncAdjRender === "function") syncAdjRender();
   const lb = document.getElementById("ytLoopSeg");
   if (lb) {
     lb.textContent = ytLoopOn
@@ -2424,6 +2551,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
 
 // 초기 렌더 시 EP.03이면 바로 표시
 syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
+if (typeof syncAdjInit === "function") syncAdjInit();
 </script>
 
 <div class="lec-modal" id="lecModal" role="dialog" aria-modal="true" aria-label="EP.05 원포인트 미니 강의">
