@@ -858,6 +858,8 @@
   .yt-sync-adj-btn { flex:0 1 auto; min-height:28px; padding:0 7px; border-radius:8px; border:1px solid #C9BFAF; background:#F0E9DE; color:#1E242B; font-size:11px; font-weight:800; font-family:inherit; cursor:pointer; white-space:nowrap; }
   .yt-sync-adj-btn:active { transform:scale(.96); }
   .yt-sync-adj-btn.reset { border-color:#E5B4AA; background:#FBEDEA; color:#B83529; }
+  .yt-sync-adj-btn.copy { border-color:#c9b27a; background:#fbf3e0; color:#7a5a12; }
+  .yt-sync-adj-btn.copy.copied { border-color:#22c55e; background:#dcfce7; color:#166534; }
   .rev-head { margin:2px 2px 10px; font-size:13.5px; font-weight:800; color:#1E242B; }
   .rev-ep-badge { display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; line-height:1; padding:3px 7px; border-radius:999px; background:#FEF3C7; color:#92400E; border:1px solid #EAB308; white-space:nowrap; flex-shrink:0; }
   /* #14 싱크 문장 강조 + 자동 스크롤 여백 */
@@ -952,6 +954,7 @@
             <button class="yt-sync-adj-btn" type="button" data-syncadj="end-">끝 -0.5</button>
             <button class="yt-sync-adj-btn" type="button" data-syncadj="end+">끝 +0.5</button>
             <button class="yt-sync-adj-btn reset" type="button" data-syncadj="reset">초기화</button>
+            <button class="yt-sync-adj-btn copy" id="ytSyncCopyBtn" type="button" aria-label="현재 회차 전체 싱크 복사">📋 싱크 복사</button>
           </div>
         </div>
       </div>
@@ -2435,6 +2438,64 @@ function syncAdjInit(){
 document.querySelectorAll("[data-syncadj]").forEach(function(btn){
   btn.addEventListener("click", function(){ syncAdjApply(btn.dataset.syncadj); });
 });
+
+/* 📋 싱크 복사: 현재 회차 전체 문장의 최종 [start, end] 싱크를 한 줄 JSON으로 클립보드에 복사 */
+function syncAdjCopyToClipboard(text, btn){
+  var orig = btn.dataset.origLabel || btn.textContent;
+  btn.dataset.origLabel = orig;
+  function show(){
+    btn.textContent = "복사됨!";
+    btn.classList.add("copied");
+    if (btn._copyTimer) clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function(){ btn.textContent = orig; btn.classList.remove("copied"); }, 1800);
+  }
+  function fallback(){
+    var ok = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+    } catch(e){ ok = false; }
+    if (ok) show(); else window.prompt("아래 텍스트를 복사하세요", text);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { navigator.clipboard.writeText(text).then(show, fallback); return; } catch(e){}
+  }
+  fallback();
+}
+function syncAdjCopyEp(){
+  var ep = syncAdjCurEp();
+  if (!ep) return null;
+  var epAdj = syncAdjFor(ep.key) || {};
+  var segs = {}, adjusted = [];
+  (ep.lines || []).forEach(function(l){
+    var key = String(l.id);
+    var base = syncAdjBaseOf(l.id);
+    var cur = Array.isArray(epAdj[key]) ? epAdj[key] : (base || ((typeof ALL_SEGS !== "undefined" && ALL_SEGS[l.id]) ? ALL_SEGS[l.id] : null));
+    if (!cur) return;
+    segs[key] = [Number(cur[0]), Number(cur[1])];
+    if (Array.isArray(epAdj[key])) adjusted.push(key);
+  });
+  var vid = (typeof YT_TEST_VIDS !== "undefined" && YT_TEST_VIDS[ep.key]) ? YT_TEST_VIDS[ep.key] : "";
+  if (!vid) {
+    var mm = String(ep.videoUrl || ep.linkUrl || "").match(/[?&]v=([\w-]{6,})/);
+    if (mm) vid = mm[1];
+  }
+  return JSON.stringify({ app: "jp-drama", ep: ep.label, epKey: ep.key, videoId: vid, segs: segs, adjusted: adjusted });
+}
+(function(){
+  var btn = document.getElementById("ytSyncCopyBtn");
+  if (!btn) return;
+  btn.addEventListener("click", function(){
+    var text = syncAdjCopyEp();
+    if (text) syncAdjCopyToClipboard(text, btn);
+  });
+})();
 
 function syncYtToLine(line) {
   if (!line) return;
