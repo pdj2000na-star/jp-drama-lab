@@ -520,11 +520,11 @@
 
 /* === EP.04 Mini Lecture Bottom Sheet === */
 .lec-open-btn {
-  width: 100%; margin: 0 0 10px; border: 2px solid #eab308;
-  background: linear-gradient(135deg, #162622, #1f3932);
-  color: #fde047; border-radius: 13px; padding: 12px 14px;
+  width: 100%; margin: 0 0 10px; border: 2px solid #DC2626;
+  background: #FEE2E2;
+  color: #B91C1C; border-radius: 13px; padding: 12px 14px;
   font-size: 14px; font-weight: 800; cursor: pointer;
-  box-shadow: 0 6px 16px rgba(22, 38, 34, 0.24);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.18);
   display: flex; align-items: center; justify-content: center; gap: 6px;
 }
 .lec-open-btn.hidden { display: none !important; }
@@ -673,8 +673,8 @@
   box-shadow: 0 4px 16px rgba(30,36,43,0.08) !important;
 }
 .yt-ctrl-row {
-  background: #FAF6F0 !important;
-  border-top: 1px solid #E5DDD0 !important;
+  background: transparent !important;
+  border-top: 0 !important;
 }
 .yt-btn-sm {
   background: #F0E9DE !important;
@@ -849,16 +849,45 @@
   .yt-fold-btn { border:1.5px solid #C9BFAF; background:#F0E9DE; color:#1E242B; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; font-family:inherit; white-space:nowrap; }
   .yt-embed-card.collapsed .yt-ctrl-row { display:none !important; }
 
-  /* 싱크 미세조정 미니 UI (접히는 컨트롤러 영역 안) */
-  .yt-sync-adj { display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px; width:100%; min-width:0; margin-top:2px; padding:6px 7px; border-radius:10px; border:1px dashed #D7CFC2; background:#FAF6F0; box-sizing:border-box; }
+  /* === 초슬림 1줄 컨트롤러 v3 (사용자 확정안) === */
+  .yt-ctrl-row { display:flex; flex-direction:column; gap:5px; margin-top:8px; min-width:0; }
+  .yt-slim-row { display:flex; align-items:center; gap:3px; width:100%; min-width:0; flex-wrap:nowrap; }
+  @media (max-width: 349px) { .yt-slim-row { flex-wrap:wrap; } }
+  .yt-pill-btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:2px;
+    height:26px; padding:0 4px; border-radius:8px; flex:0 0 auto; min-width:0;
+    border:1px solid #C9BFAF; background:#F4EFE6; color:#1E242B;
+    font-size:10px; font-weight:800; line-height:1; white-space:nowrap;
+    font-family:inherit; cursor:pointer; box-sizing:border-box;
+  }
+  .yt-pill-btn:active { transform:scale(.96); }
+  .yt-ic { width:12px; height:12px; flex:0 0 12px; display:block; }
+  .yt-loop-btn.active { background:#FEE2E2; border-color:#DC2626; color:#B91C1C; }
+  .yt-speedgrp {
+    display:inline-flex; align-items:stretch; height:26px; flex:0 0 auto; min-width:0;
+    border:1px solid #C9BFAF; background:#F4EFE6; border-radius:8px; overflow:hidden; box-sizing:border-box;
+  }
+  .yt-speed-btn {
+    width:16px; height:100%; border:0; background:transparent; color:#1E242B;
+    font-size:12px; font-weight:800; line-height:1; padding:0; cursor:pointer; font-family:inherit;
+  }
+  .yt-speed-btn:active { background:rgba(128,128,128,.22); }
+  .yt-speed-val { min-width:27px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#1E242B; font-variant-numeric:tabular-nums; line-height:1; }
+  .yt-play-btn { flex:1 1 auto; min-width:54px; padding:0 6px; background:#D9483B; border-color:#D9483B; color:#FFFFFF; font-size:10.5px; }
+  .yt-play-btn.is-playing { background:#9B3128; border-color:#9B3128; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
+  .yt-sync-toggle.active { background:#162622; border-color:#162622; color:#FDE047; }
+  .yt-sync-adj { display:flex; flex-direction:column; gap:4px; width:100%; min-width:0; padding:5px 6px; border-radius:8px; border:1px dashed #D7CFC2; background:#FAF6F0; box-sizing:border-box; }
+  .yt-sync-adj[hidden] { display:none !important; }
   .yt-sync-adj.off { opacity:.6; }
-  .yt-sync-adj-label { font-size:11px; font-weight:800; color:#5C5346; white-space:nowrap; }
-  .yt-sync-adj-val { font-size:11px; font-weight:800; color:#1E242B; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .yt-sync-adj-btns { display:flex; flex-wrap:wrap; gap:4px; flex:1 1 100%; min-width:0; }
-  .yt-sync-adj-btn { flex:0 1 auto; min-height:28px; padding:0 7px; border-radius:8px; border:1px solid #C9BFAF; background:#F0E9DE; color:#1E242B; font-size:11px; font-weight:800; font-family:inherit; cursor:pointer; white-space:nowrap; }
+  .yt-sync-adj-top { display:flex; align-items:center; gap:5px; min-width:0; }
+  .yt-sync-adj-val { font-size:10.5px; font-weight:800; color:#1E242B; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .yt-adj-badge { display:inline-block; margin-left:3px; padding:1px 5px; border-radius:999px; background:#FEF3C7; color:#92400E; border:1px solid #EAB308; font-size:9.5px; font-weight:800; vertical-align:middle; }
+  .yt-sync-adj-btns { display:flex; flex-wrap:nowrap; gap:3px; min-width:0; }
+  @media (max-width: 359px) { .yt-sync-adj-btns { flex-wrap:wrap; } }
+  .yt-sync-adj-btn { flex:0 1 auto; height:22px; min-height:22px; padding:0 4px; border-radius:6px; border:1px solid #C9BFAF; background:#F0E9DE; color:#1E242B; font-size:10px; font-weight:800; font-family:inherit; cursor:pointer; white-space:nowrap; line-height:1; box-sizing:border-box; }
   .yt-sync-adj-btn:active { transform:scale(.96); }
   .yt-sync-adj-btn.reset { border-color:#E5B4AA; background:#FBEDEA; color:#B83529; }
-  .yt-sync-adj-btn.copy { border-color:#c9b27a; background:#fbf3e0; color:#7a5a12; }
+  .yt-sync-adj-btn.copy { border-color:#162622; background:#162622; color:#FDE047; }
   .yt-sync-adj-btn.copy.copied { border-color:#22c55e; background:#dcfce7; color:#166534; }
   .rev-head { margin:2px 2px 10px; font-size:13.5px; font-weight:800; color:#1E242B; }
   .rev-ep-badge { display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; line-height:1; padding:3px 7px; border-radius:999px; background:#FEF3C7; color:#92400E; border:1px solid #EAB308; white-space:nowrap; flex-shrink:0; }
@@ -892,6 +921,24 @@
   .ch-meta { margin-left:auto; display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; min-width:0; }
   .ch-ko { flex:0 1 auto; min-width:0; font-size:12.5px; font-weight:600; line-height:1.45; color:var(--muted); overflow-wrap:anywhere; }
   @media (max-width:360px) { .ch-expr { font-size:16px; padding:3px 8px; } .ch-no { font-size:12px; padding:1px 7px; } }
+  /* === 학습창 상단 히게단 스타일 통일 (2026-12-28) === */
+  .controls-row { display:flex; align-items:center; gap:7px; margin-bottom:8px; flex-wrap:wrap; }
+  .mini-btn {
+    min-height:40px; padding:0 11px; border-radius:11px;
+    border:1px solid #D7CFC2; background:#F4EFE6;
+    color:#5C5346; font-size:12.5px; font-weight:700;
+    cursor:pointer; font-family:inherit; white-space:nowrap;
+  }
+  .mini-btn:active { transform:scale(.97); }
+  .mini-btn.play-all { color:#B83529; border-color:#E5B4AA; background:#FBE9E7; font-weight:800; }
+  .mini-btn.play-all.playing { background:#D9483B; border-color:#B83A2F; color:#FFFFFF; }
+  .mini-btn.on { border-color:#2E7D5B; color:#1B543C; background:#E6F4EC; }
+  .audio-tools-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .audio-tools-row .mini-btn.loop-btn { min-height:32px; padding:0 10px; border-radius:999px; font-size:11.5px; }
+  .audio-tools-row .mini-btn.loop-btn.active-toggle { background:#FEE2E2; border-color:#DC2626; color:#B91C1C; }
+  .audio-tools-row .speed-group { padding:2px; border-radius:9px; }
+  .audio-tools-row .speed-btn { min-height:28px; padding:0 9px; font-size:11.5px; border-radius:7px; }
+  .audio-tools-row .now-playing { flex:1 1 100%; padding-top:2px; }
 </style>
 </head>
 <body>
@@ -932,29 +979,27 @@
       <div class="yt-head"><span class="yt-head-title">▶ 원본 영상 플레이어</span><button class="yt-fold-btn" id="ytFoldBtn" type="button" aria-expanded="true">컨트롤러 접기 ▲</button></div>
       <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
       <div class="yt-ctrl-row">
-        <div class="yt-speeds" aria-label="영상 배속">
-          <button class="yt-btn-sm" data-ytspeed="0.5" type="button">0.5x</button>
-          <button class="yt-btn-sm" data-ytspeed="0.75" type="button">0.75x</button>
-          <button class="yt-btn-sm active" data-ytspeed="1" type="button">1.0x</button>
-          <button class="yt-btn-sm" data-ytspeed="1.25" type="button">1.25x</button>
-          <button class="yt-btn-sm" data-ytspeed="1.5" type="button">1.5x</button>
+        <div class="yt-slim-row">
+          <button class="yt-pill-btn yt-loop-btn active" id="ytLoopSeg" type="button" aria-pressed="true">반복ON</button>
+          <div class="yt-speedgrp" aria-label="영상 배속">
+            <button class="yt-speed-btn" id="ytSpeedMinus" type="button" aria-label="배속 낮추기">−</button>
+            <span class="yt-speed-val" id="ytSpeedVal">1.0x</span>
+            <button class="yt-speed-btn" id="ytSpeedPlus" type="button" aria-label="배속 높이기">+</button>
+          </div>
+          <button class="yt-pill-btn" id="ytBack2" type="button" aria-label="2초 뒤로"><svg class="yt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>2초</button>
+          <button class="yt-pill-btn yt-play-btn" id="ytTogglePlay" type="button">▶ 재생</button>
+          <button class="yt-pill-btn" id="ytFwd2" type="button" aria-label="2초 앞으로">2초<svg class="yt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="yt-pill-btn yt-sync-toggle" id="ytSyncToggle" type="button" aria-expanded="false" aria-controls="ytSyncAdj">싱크▼</button>
         </div>
-        <div class="yt-transport" aria-label="영상 이동 및 재생">
-          <button class="yt-btn-sm" id="ytBack2" type="button">↺ 2초</button>
-          <button class="yt-btn-sm primary-play" id="ytTogglePlay" type="button">⏯ 재생/정지</button>
-          <button class="yt-btn-sm" id="ytFwd2" type="button">2초 ↻</button>
-        </div>
-        <button class="yt-btn-sm active" id="ytLoopSeg" type="button" style="width:100%;">🔁 선택 문장 구간 반복 ON</button>
-        <div class="yt-sync-adj" id="ytSyncAdj" aria-label="선택 문장 싱크 미세조정">
-          <span class="yt-sync-adj-label">싱크 미세조정</span>
-          <span class="yt-sync-adj-val" id="ytSyncAdjVal">—</span>
+        <div class="yt-sync-adj" id="ytSyncAdj" aria-label="선택 문장 싱크 미세조정" hidden>
+          <div class="yt-sync-adj-top"><span class="yt-sync-adj-val" id="ytSyncAdjVal">—</span></div>
           <div class="yt-sync-adj-btns">
             <button class="yt-sync-adj-btn" type="button" data-syncadj="start-">시작 -0.5</button>
             <button class="yt-sync-adj-btn" type="button" data-syncadj="start+">시작 +0.5</button>
             <button class="yt-sync-adj-btn" type="button" data-syncadj="end-">끝 -0.5</button>
             <button class="yt-sync-adj-btn" type="button" data-syncadj="end+">끝 +0.5</button>
             <button class="yt-sync-adj-btn reset" type="button" data-syncadj="reset">초기화</button>
-            <button class="yt-sync-adj-btn copy" id="ytSyncCopyBtn" type="button" aria-label="현재 회차 전체 싱크 복사">📋 싱크 복사</button>
+            <button class="yt-sync-adj-btn copy" id="ytSyncCopyBtn" type="button" aria-label="현재 회차 전체 싱크 복사">복사</button>
           </div>
         </div>
       </div>
@@ -964,24 +1009,24 @@
   <section id="tab-shadow">
     <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (3분 25초) ▶</button>
     <div class="player-bar">
-      <div class="ctrl-row">
-        <button class="btn primary" id="playAllBtn">▶ 전체 연속 듣기</button>
-        <button class="btn" id="loopBtn" aria-pressed="false">🔁 문장 반복</button>
+      <div class="controls-row">
+        <button class="mini-btn play-all" id="playAllBtn" type="button">▶ 전체 듣기</button>
+        <button class="mini-btn on" id="togFuri" type="button">후리가나 ON</button>
+        <button class="mini-btn on" id="togPron" type="button">발음 ON</button>
+        <button class="mini-btn on" id="togKo" type="button">해석 ON</button>
+        <button class="mini-btn on" id="togNote" type="button">해설 ON</button>
+      </div>
+      <div class="audio-tools-row">
+        <button class="mini-btn loop-btn" id="loopBtn" type="button" aria-pressed="false">🔁 문장 반복</button>
         <div class="speed-group" aria-label="재생 속도">
-          <button class="speed-btn" data-speed="0.75">0.75x</button>
-          <button class="speed-btn active" data-speed="1">1.0x</button>
-          <button class="speed-btn" data-speed="1.2">1.2x</button>
+          <button class="speed-btn" data-speed="0.75" type="button">0.75x</button>
+          <button class="speed-btn active" data-speed="1" type="button">1.0x</button>
+          <button class="speed-btn" data-speed="1.2" type="button">1.2x</button>
         </div>
-      </div>
-      <div class="toggles">
-        <button class="chip on" id="togFuri">후리가나</button>
-        <button class="chip on" id="togPron">한글 발음</button>
-        <button class="chip on" id="togKo">해석</button>
-        <button class="chip on" id="togNote">뉘앙스 해설</button>
-      </div>
-      <div class="now-playing">
-        <span id="statusText">문장을 탭하면 해당 대사만 바로 재생돼요.</span>
-        <span id="modeBadge">1.0x</span>
+        <div class="now-playing">
+          <span id="statusText">문장을 탭하면 해당 대사만 바로 재생돼요.</span>
+          <span id="modeBadge">1.0x</span>
+        </div>
       </div>
     </div>
 
@@ -1820,7 +1865,7 @@ function selectEpisodeByIdx(idx){
   if (_actTab && _actTab.dataset.tab === "review") { const _st = document.querySelector('.tab[data-tab="shadow"]'); if (_st) _st.click(); }
   audioEl.pause();
   playAll = false;
-  playAllBtn.textContent = "▶ 전체 연속 듣기";
+  playAllBtn.textContent = "▶ 전체 듣기"; playAllBtn.classList.remove("playing");
   window.__ytSyncLineId = null;
   window.__ytSyncIdx = -1;
   currentIdx = -1;
@@ -1933,7 +1978,7 @@ function makeLineCard(line, idx, forReview=false){
 
   card.querySelector('[data-act="play"]').addEventListener("click", () => {
     playAll = false;
-    playAllBtn.textContent = "▶ 전체 연속 듣기";
+    playAllBtn.textContent = "▶ 전체 듣기"; playAllBtn.classList.remove("playing");
     if (forReview) {
       if (typeof syncYtToLine === "function") syncYtToLine(line);
       audioEl.src = line.audio;
@@ -1948,7 +1993,7 @@ function makeLineCard(line, idx, forReview=false){
   card.querySelector('[data-act="play1"]').addEventListener("click", (e) => {
     e.stopPropagation();
     playAll = false;
-    playAllBtn.textContent = "▶ 전체 연속 듣기";
+    playAllBtn.textContent = "▶ 전체 듣기"; playAllBtn.classList.remove("playing");
     const prevSpeed = speed;
     if (forReview) {
       if (typeof syncYtToLine === "function") syncYtToLine(line);
@@ -1965,7 +2010,7 @@ function makeLineCard(line, idx, forReview=false){
   card.querySelector('[data-act="play075"]').addEventListener("click", (e) => {
     e.stopPropagation();
     playAll = false;
-    playAllBtn.textContent = "▶ 전체 연속 듣기";
+    playAllBtn.textContent = "▶ 전체 듣기"; playAllBtn.classList.remove("playing");
     const prevSpeed = speed;
     if (forReview) {
       if (typeof syncYtToLine === "function") syncYtToLine(line);
@@ -2041,7 +2086,7 @@ audioEl.addEventListener("ended", () => {
     setTimeout(() => playLine(currentIdx + 1), 350);
   } else {
     playAll = false;
-    playAllBtn.textContent = "▶ 전체 연속 듣기";
+    playAllBtn.textContent = "▶ 전체 듣기"; playAllBtn.classList.remove("playing");
     statusText.textContent = "재생이 끝났어요. 다시 듣거나 퀴즈에 도전해 보세요!";
   }
 });
@@ -2050,7 +2095,7 @@ playAllBtn.addEventListener("click", () => {
   if (playAll) {
     playAll = false;
     audioEl.pause();
-    playAllBtn.textContent = "▶ 전체 연속 듣기";
+    playAllBtn.textContent = "▶ 전체 듣기"; playAllBtn.classList.remove("playing");
     statusText.textContent = "일시 정지했어요.";
     return;
   }
@@ -2059,7 +2104,7 @@ playAllBtn.addEventListener("click", () => {
   loopBtn.setAttribute("aria-pressed", "false");
   audioEl.loop = false;
   playAll = true;
-  playAllBtn.textContent = "■ 정지";
+  playAllBtn.textContent = "■ 정지"; playAllBtn.classList.add("playing");
   playLine(0);
 });
 
@@ -2070,7 +2115,7 @@ loopBtn.addEventListener("click", () => {
   audioEl.loop = loopOne;
   if (loopOne) {
     playAll = false;
-    playAllBtn.textContent = "▶ 전체 연속 듣기";
+    playAllBtn.textContent = "▶ 전체 듣기"; playAllBtn.classList.remove("playing");
     statusText.textContent = currentIdx >= 0 ? `#${currentIdx + 1} 문장 무한 반복 중` : "반복할 문장을 탭해 주세요.";
   } else {
     statusText.textContent = "문장 반복을 껐어요.";
@@ -2087,19 +2132,24 @@ document.querySelectorAll(".speed-btn").forEach(btn => {
   });
 });
 
-function wireToggle(id, getter, setter){
+function wireToggle(id, getter, setter, label){
   const el = document.getElementById(id);
+  const paint = () => {
+    const on = !!getter();
+    el.classList.toggle("on", on);
+    el.textContent = `${label} ${on ? "ON" : "OFF"}`;
+  };
   el.addEventListener("click", () => {
-    const next = !getter();
-    setter(next);
-    el.classList.toggle("on", next);
+    setter(!getter());
+    paint();
     renderLines();
   });
+  paint();
 }
-wireToggle("togFuri", () => showFuri, v => showFuri = v);
-wireToggle("togPron", () => showPron, v => showPron = v);
-wireToggle("togKo", () => showKo, v => showKo = v);
-wireToggle("togNote", () => showNote, v => showNote = v);
+wireToggle("togFuri", () => showFuri, v => showFuri = v, "후리가나");
+wireToggle("togPron", () => showPron, v => showPron = v, "발음");
+wireToggle("togKo", () => showKo, v => showKo = v, "해석");
+wireToggle("togNote", () => showNote, v => showNote = v, "해설");
 
 // Quiz
 function getQuizAns(){
@@ -2230,7 +2280,7 @@ function stopCardAudio() {
     if (typeof audioEl !== "undefined" && audioEl) audioEl.pause();
     if (typeof playAll !== "undefined") playAll = false;
     const pab = document.getElementById("playAllBtn");
-    if (pab) pab.textContent = "▶ 전체 연속 듣기";
+    if (pab) { pab.textContent = "▶ 전체 듣기"; pab.classList.remove("playing"); }
   } catch (e) {}
 }
 
@@ -2304,14 +2354,17 @@ function onYouTubeIframeAPIReady() {
     events: {
       onReady: () => {
         ytReady = true;
+        try { ytSpeedApply(); } catch(e){}
         if (ytPendingKey) syncYtVideo(ytPendingKey);
       },
       onStateChange: (ev) => {
         if (ev.data === 1) { // PLAYING -> 문장 카드 AI 음성 자동 정지!
           stopCardAudio();
           window.__ytSyncIdx = -1;
+          ytRenderPlayBtn(true);
           startYtLoopWatch();
         } else if (ev.data === 2 || ev.data === 0) {
+          ytRenderPlayBtn(false);
           stopYtLoopWatch();
         }
       }
@@ -2378,15 +2431,18 @@ function syncAdjRender(){
   var adjOk = !!(epAdj && Array.isArray(epAdj[id]));
   var cur = adjOk ? epAdj[id] : (ALL_SEGS[id] || base);
   box.classList.remove("off");
-  val.textContent = "[" + Number(cur[0]).toFixed(1) + "s, " + Number(cur[1]).toFixed(1) + "s]" + (adjOk ? " 조정됨" : "");
+  var lines = (ep && ep.lines) ? ep.lines : [];
+  var li = -1;
+  for (var i = 0; i < lines.length; i++) { if (String(lines[i].id) === String(id)) { li = i; break; } }
+  var no = (li >= 0) ? (li + 1) : null;
+  val.innerHTML = (no !== null ? "현재 #" + no + " " : "") + "[" + Number(cur[0]).toFixed(1) + "s ~ " + Number(cur[1]).toFixed(1) + "s]" + (adjOk ? ' <span class="yt-adj-badge">조정됨</span>' : "");
 }
 function syncAdjSetSeg(epKey, id, arr){
   var ep = syncAdjCurEp();
   if (ep && ep.key === epKey) ALL_SEGS[id] = arr;
   if (typeof ytActiveKey !== "undefined" && ytActiveKey !== null && String(ytActiveKey) === String(id)) {
     ytActiveSeg = arr;
-    var lb = document.getElementById("ytLoopSeg");
-    if (lb && typeof ytLoopOn !== "undefined") lb.textContent = ytLoopOn ? ("🔁 선택 문장 구간 반복 ON (" + arr[0] + "s~" + arr[1] + "s)") : "🔁 선택 문장 구간 반복 OFF";
+    if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
   }
   syncAdjRender();
 }
@@ -2504,12 +2560,7 @@ function syncYtToLine(line) {
   ytActiveSeg = seg;
   ytActiveKey = line.id;
   if (typeof syncAdjRender === "function") syncAdjRender();
-  const lb = document.getElementById("ytLoopSeg");
-  if (lb) {
-    lb.textContent = ytLoopOn
-      ? `🔁 선택 문장 구간 반복 ON (${seg[0]}s~${seg[1]}s)`
-      : `🔁 선택 문장 구간 반복 OFF`;
-  }
+  if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
   if (!ytReady || !ytPlayer) return;
   try {
     const epKey = (line.ep || "").toLowerCase().replace(".", "");
@@ -2543,26 +2594,60 @@ function syncYtVideo(epKey) {
     ytLoadedVid = vid;
     const startSec = epKey === "ep05" ? 2 : (epKey === "ep04" ? 8 : (epKey === "ep03" ? 5 : (epKey === "ep02" ? 2 : 0)));
     ytPlayer.cueVideoById({ videoId: vid, startSeconds: startSec });
-    const lb = document.getElementById("ytLoopSeg");
-    if (lb) lb.textContent = ytLoopOn ? "🔁 선택 문장 구간 반복 ON" : "🔁 선택 문장 구간 반복 OFF";
+    if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
   }
 }
 
-document.querySelectorAll("[data-ytspeed]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const r = Number(btn.dataset.ytspeed);
-    document.querySelectorAll("[data-ytspeed]").forEach(b => b.classList.toggle("active", b === btn));
-    if (ytReady && ytPlayer && ytPlayer.setPlaybackRate) ytPlayer.setPlaybackRate(r);
-  });
-});
+
+/* === 초슬림 1줄 컨트롤러 v3 동작 === */
+var YT_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5];
+var YT_SPEED_LABELS = ["0.5x", "0.75x", "1.0x", "1.25x", "1.5x"];
+var ytSpeedIdx = 2;
+function ytUpdateLoopBtn(){
+  var lb = document.getElementById("ytLoopSeg");
+  if (!lb) return;
+  lb.classList.toggle("active", !!ytLoopOn);
+  lb.setAttribute("aria-pressed", String(!!ytLoopOn));
+  lb.textContent = ytLoopOn ? "반복ON" : "반복";
+}
+function ytSpeedApply(){
+  var lbl = document.getElementById("ytSpeedVal");
+  if (lbl) lbl.textContent = YT_SPEED_LABELS[ytSpeedIdx];
+  if (ytReady && ytPlayer && ytPlayer.setPlaybackRate) { try { ytPlayer.setPlaybackRate(YT_SPEEDS[ytSpeedIdx]); } catch (e) {} }
+}
+function ytRenderPlayBtn(playing){
+  var pb = document.getElementById("ytTogglePlay");
+  if (!pb) return;
+  pb.classList.toggle("is-playing", !!playing);
+  pb.setAttribute("aria-pressed", String(!!playing));
+  pb.textContent = playing ? "⏸ 정지" : "▶ 재생";
+}
+function ytSyncPaneSet(open){
+  var box = document.getElementById("ytSyncAdj");
+  var btn = document.getElementById("ytSyncToggle");
+  if (!box || !btn) return;
+  box.hidden = !open;
+  btn.classList.toggle("active", !!open);
+  btn.setAttribute("aria-expanded", String(!!open));
+  btn.textContent = open ? "싱크▲" : "싱크▼";
+  if (typeof updateYtScrollOffset === "function") updateYtScrollOffset();
+}
+(function(){
+  var sm = document.getElementById("ytSpeedMinus");
+  var sp = document.getElementById("ytSpeedPlus");
+  var st = document.getElementById("ytSyncToggle");
+  if (sm) sm.addEventListener("click", function(){ ytSpeedIdx = (ytSpeedIdx + YT_SPEEDS.length - 1) % YT_SPEEDS.length; ytSpeedApply(); });
+  if (sp) sp.addEventListener("click", function(){ ytSpeedIdx = (ytSpeedIdx + 1) % YT_SPEEDS.length; ytSpeedApply(); });
+  if (st) st.addEventListener("click", function(){ var b = document.getElementById("ytSyncAdj"); ytSyncPaneSet(!!(b && b.hidden)); });
+  ytUpdateLoopBtn();
+})();
+
 document.getElementById("ytBack2").addEventListener("click", () => {
   if (ytReady && ytPlayer && ytPlayer.getCurrentTime) {
     const target = Math.max(0, ytPlayer.getCurrentTime() - 2);
     window.__ytManualUntil = Date.now() + 3500;
     if (ytActiveSeg && target < ytActiveSeg[0]) {
       ytActiveSeg = [Math.floor(target), ytActiveSeg[1]];
-      const lb = document.getElementById("ytLoopSeg");
-      if (lb && ytLoopOn) lb.textContent = `🔁 선택 문장 구간 반복 ON (${ytActiveSeg[0]}s~${ytActiveSeg[1]}s)`;
     }
     ytPlayer.seekTo(target, true);
   }
@@ -2574,8 +2659,6 @@ document.getElementById("ytFwd2").addEventListener("click", () => {
     window.__ytManualUntil = Date.now() + 3500;
     if (ytActiveSeg && target >= ytActiveSeg[1]) {
       ytActiveSeg = [ytActiveSeg[0], Math.ceil(target + 2)];
-      const lb = document.getElementById("ytLoopSeg");
-      if (lb && ytLoopOn) lb.textContent = `🔁 선택 문장 구간 반복 ON (${ytActiveSeg[0]}s~${ytActiveSeg[1]}s)`;
     }
     ytPlayer.seekTo(target, true);
   }
@@ -2599,20 +2682,13 @@ document.getElementById("ytTogglePlay").addEventListener("click", () => {
 
 document.getElementById("ytLoopSeg").addEventListener("click", () => {
   ytLoopOn = !ytLoopOn;
-  const lb = document.getElementById("ytLoopSeg");
-  lb.classList.toggle("active", ytLoopOn);
-  if (ytLoopOn && ytActiveSeg) {
-    lb.textContent = `🔁 선택 문장 구간 반복 ON (${ytActiveSeg[0]}s~${ytActiveSeg[1]}s)`;
-  } else if (ytLoopOn) {
-    lb.textContent = "🔁 선택 문장 구간 반복 ON";
-  } else {
-    lb.textContent = "🔁 선택 문장 구간 반복 OFF";
-  }
+  ytUpdateLoopBtn();
 });
 
 // 초기 렌더 시 EP.03이면 바로 표시
 syncYtVideo(typeof curEp === "function" ? curEp().key : "ep04");
 if (typeof syncAdjInit === "function") syncAdjInit();
+if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
 </script>
 
 <div class="lec-modal" id="lecModal" role="dialog" aria-modal="true" aria-label="EP.05 원포인트 미니 강의">
