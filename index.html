@@ -875,6 +875,17 @@
   .yt-speed-val { min-width:27px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#1E242B; font-variant-numeric:tabular-nums; line-height:1; }
   .yt-play-btn { flex:1 1 auto; min-width:54px; padding:0 6px; background:#D9483B; border-color:#D9483B; color:#FFFFFF; font-size:10.5px; }
   .yt-play-btn.is-playing { background:#9B3128; border-color:#9B3128; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
+
+  /* === 컨트롤러 폭 재조정 v4 (2026-12-28): 재생 54px 고정 + 속도 −/+ 28px 이상 확대 === */
+  .yt-speedgrp { flex:1 1 84px; min-width:84px; max-width:160px; }
+  .yt-speed-btn { flex:1 1 0; width:auto; min-width:28px; }
+  .yt-speed-val { flex:0 0 26px; min-width:26px; }
+  .yt-play-btn { flex:0 0 54px; width:54px; min-width:54px; max-width:54px; padding:0 2px; }
+  @media (max-width: 380px) {
+    .yt-slim-row { gap:2px; }
+    .yt-pill-btn { padding:0 2px; }
+    .yt-embed-card { padding-left:8px; padding-right:8px; }
+  }
   .yt-sync-toggle.active { background:#162622; border-color:#162622; color:#FDE047; }
   .yt-sync-adj { display:flex; flex-direction:column; gap:4px; width:100%; min-width:0; padding:5px 6px; border-radius:8px; border:1px dashed #D7CFC2; background:#FAF6F0; box-sizing:border-box; }
   .yt-sync-adj[hidden] { display:none !important; }
@@ -921,10 +932,10 @@
   .ch-meta { margin-left:auto; display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; min-width:0; }
   .ch-ko { flex:0 1 auto; min-width:0; font-size:12.5px; font-weight:600; line-height:1.45; color:var(--muted); overflow-wrap:anywhere; }
   @media (max-width:360px) { .ch-expr { font-size:16px; padding:3px 8px; } .ch-no { font-size:12px; padding:1px 7px; } }
-  /* === 학습창 상단 히게단 스타일 통일 (2026-12-28) === */
-  .controls-row { display:flex; align-items:center; gap:7px; margin-bottom:8px; flex-wrap:wrap; }
+  /* === 학습창 상단 히게단 스타일 통일 v2 (2026-12-28): 전체 듣기+토글 4개 단 1줄 === */
+  .controls-row { display:flex; align-items:center; gap:4px; margin-bottom:0; flex-wrap:nowrap; min-width:0; }
   .mini-btn {
-    min-height:40px; padding:0 11px; border-radius:11px;
+    flex:0 0 auto; min-height:40px; padding:0 6px; border-radius:11px;
     border:1px solid #D7CFC2; background:#F4EFE6;
     color:#5C5346; font-size:12.5px; font-weight:700;
     cursor:pointer; font-family:inherit; white-space:nowrap;
@@ -933,12 +944,9 @@
   .mini-btn.play-all { color:#B83529; border-color:#E5B4AA; background:#FBE9E7; font-weight:800; }
   .mini-btn.play-all.playing { background:#D9483B; border-color:#B83A2F; color:#FFFFFF; }
   .mini-btn.on { border-color:#2E7D5B; color:#1B543C; background:#E6F4EC; }
-  .audio-tools-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-  .audio-tools-row .mini-btn.loop-btn { min-height:32px; padding:0 10px; border-radius:999px; font-size:11.5px; }
-  .audio-tools-row .mini-btn.loop-btn.active-toggle { background:#FEE2E2; border-color:#DC2626; color:#B91C1C; }
-  .audio-tools-row .speed-group { padding:2px; border-radius:9px; }
-  .audio-tools-row .speed-btn { min-height:28px; padding:0 9px; font-size:11.5px; border-radius:7px; }
-  .audio-tools-row .now-playing { flex:1 1 100%; padding-top:2px; }
+  .mini-btn.off { color:#8A8172; background:#F7F2EA; border-color:#D7CFC2; }
+  .audio-tools-row, .audio-tools-row[hidden] { display:none !important; }
+  @media (max-width: 349px) { .controls-row { flex-wrap:wrap; row-gap:5px; } }
 </style>
 </head>
 <body>
@@ -980,7 +988,7 @@
       <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
       <div class="yt-ctrl-row">
         <div class="yt-slim-row">
-          <button class="yt-pill-btn yt-loop-btn active" id="ytLoopSeg" type="button" aria-pressed="true">반복ON</button>
+          <button class="yt-pill-btn yt-loop-btn active" id="ytLoopSeg" type="button" aria-pressed="true">반복</button>
           <div class="yt-speedgrp" aria-label="영상 배속">
             <button class="yt-speed-btn" id="ytSpeedMinus" type="button" aria-label="배속 낮추기">−</button>
             <span class="yt-speed-val" id="ytSpeedVal">1.0x</span>
@@ -1011,12 +1019,12 @@
     <div class="player-bar">
       <div class="controls-row">
         <button class="mini-btn play-all" id="playAllBtn" type="button">▶ 전체 듣기</button>
-        <button class="mini-btn on" id="togFuri" type="button">후리가나 ON</button>
-        <button class="mini-btn on" id="togPron" type="button">발음 ON</button>
-        <button class="mini-btn on" id="togKo" type="button">해석 ON</button>
-        <button class="mini-btn on" id="togNote" type="button">해설 ON</button>
+        <button class="mini-btn on" id="togFuri" type="button">후리가나</button>
+        <button class="mini-btn on" id="togPron" type="button">발음</button>
+        <button class="mini-btn on" id="togKo" type="button">해석</button>
+        <button class="mini-btn on" id="togNote" type="button">해설</button>
       </div>
-      <div class="audio-tools-row">
+      <div class="audio-tools-row" hidden>
         <button class="mini-btn loop-btn" id="loopBtn" type="button" aria-pressed="false">🔁 문장 반복</button>
         <div class="speed-group" aria-label="재생 속도">
           <button class="speed-btn" data-speed="0.75" type="button">0.75x</button>
@@ -2137,7 +2145,9 @@ function wireToggle(id, getter, setter, label){
   const paint = () => {
     const on = !!getter();
     el.classList.toggle("on", on);
-    el.textContent = `${label} ${on ? "ON" : "OFF"}`;
+    el.classList.toggle("off", !on);
+    el.textContent = label;
+    el.setAttribute("aria-pressed", String(on));
   };
   el.addEventListener("click", () => {
     setter(!getter());
@@ -2374,25 +2384,25 @@ function onYouTubeIframeAPIReady() {
 
 // EP.01~EP.05 문장 구간 [시작초, 끝초] — 2026-12-28 Gemini MM:SS 재검증 + start -0.3 / end +1.2 버퍼
 const ALL_SEGS = {
-  // EP.01 (After Work 0:00~1:25)
-  1: [0.7,5.5], 2: [4.7,8.5], 3: [7.7,11.5], 4: [10.7,14], 5: [13.7,17.2],
-  6: [17.7,21], 7: [20.7,28], 8: [27.7,33.5], 9: [32.7,44], 10: [43.7,46],
-  11: [45.7,57], 12: [56.7,71.2], 13: [71.7,79.2], 14: [79.7,85.2],
-  // EP.02 (Making Future Plans 0:02~1:26)
-  101: [1.7,7], 102: [6.7,14], 103: [13.7,16.2], 104: [18.7,25], 105: [24.7,27],
-  106: [26.7,30], 107: [29.7,33.2], 108: [34.7,38.2], 109: [38.7,42.2], 110: [42.7,47.2],
-  111: [47.7,53], 112: [52.7,59.2], 113: [59.7,69.2], 114: [69.7,75.2], 115: [75.7,80.2],
-  116: [80.7,85], 117: [84.7,91.2],
+  // EP.01 (반말/존댓말)
+  1: [0.7, 5.5], 2: [5.2, 8], 3: [7.7, 11.5], 4: [11.2, 13.5], 5: [13.7, 16.7],
+  6: [17.7, 21], 7: [20.7, 27.5], 8: [27.7, 33.5], 9: [33.2, 44], 10: [43.7, 46],
+  11: [45.7, 56.5], 12: [56.7, 70.2], 13: [72.7, 79.2], 14: [79.7, 83.7],
+  // EP.02 (미래의 꿈 · 〜たら)
+  101: [1.7, 6], 102: [6.7, 14], 103: [13.7, 16.2], 104: [18.7, 25], 105: [24.7, 26.5],
+  106: [26.7, 29], 107: [29.7, 32.7], 108: [34.7, 37.7], 109: [38.7, 42.2], 110: [42.7, 46.7],
+  111: [47.7, 53], 112: [52.7, 59.2], 113: [59.7, 69.2], 114: [69.7, 75.2], 115: [75.7, 80.2],
+  116: [80.7, 85], 117: [84.7, 91.2],
   // EP.03 (帰る場所 2話)
-  201: [6.7,10.2], 202: [10.7,13.2], 203: [13.7,17.2], 204: [17.7,22.2], 205: [62.7,66.2],
-  206: [70.7,74], 207: [73.7,82.2], 208: [92.7,96.2], 209: [98.7,105.2], 210: [114.7,118.2],
-  211: [132.7,139.2], 212: [139.7,146.2], 213: [152.7,156.2], 214: [159.7,163.2],
-  // EP.04 (ママったら 3話 YouTube 타임코드 스크립트)
-  301: [11.5,14.5], 302: [20.5,23.5], 303: [24.5,27.5], 304: [30.5,34.5], 305: [37.5,41.5],
-  306: [43.5,47.5], 307: [50.5,54.5], 308: [54,60], 309: [60,68], 310: [67.5,71.5],
-  // EP.05 (逆さの希望 1話 Gemini 재검증 + 버퍼)
-  401: [2.7,6], 402: [5.7,9.2], 403: [16.7,20], 404: [19.7,22.2], 405: [25.7,28.2],
-  406: [32.7,37.2], 407: [45.7,49.2], 408: [65.7,69], 409: [68.7,72.2], 410: [74.7,78.2],
+  201: [6.7, 10.2], 202: [10.2, 12.2], 203: [13.7, 16.7], 204: [17.7, 22.2], 205: [63.2, 65.2],
+  206: [70.7, 73.5], 207: [73.7, 81.7], 208: [92.7, 94.7], 209: [98.7, 105.2], 210: [114.7, 117.7],
+  211: [133.2, 139.2], 212: [139.7, 146.2], 213: [152.7, 156.2], 214: [160.2, 163.2],
+  // EP.04 (ママったら 3話)
+  301: [11.5, 14.5], 302: [21.5, 23.5], 303: [25.5, 27.5], 304: [30.5, 33.5], 305: [38, 41],
+  306: [43.5, 47.5], 307: [52, 54.5], 308: [55.5, 60], 309: [60, 69], 310: [68.5, 71.5],
+  // EP.05 (逆さの希望 1話)
+  401: [3.2, 5.5], 402: [5.7, 8.7], 403: [17.2, 19], 404: [19.7, 21.2], 405: [26.7, 28.2],
+  406: [32.7, 37.2], 407: [45.7, 49.2], 408: [65.7, 69.5], 409: [68.7, 72.2], 410: [74.7, 78.2]
 };
 
 const BASE_ALL_SEGS = JSON.parse(JSON.stringify(ALL_SEGS));
@@ -2608,7 +2618,7 @@ function ytUpdateLoopBtn(){
   if (!lb) return;
   lb.classList.toggle("active", !!ytLoopOn);
   lb.setAttribute("aria-pressed", String(!!ytLoopOn));
-  lb.textContent = ytLoopOn ? "반복ON" : "반복";
+  lb.textContent = "반복";
 }
 function ytSpeedApply(){
   var lbl = document.getElementById("ytSpeedVal");
