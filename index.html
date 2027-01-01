@@ -602,8 +602,6 @@
 .lec-mark path { fill: none; stroke: #fb7185; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; transition: stroke-dashoffset .75s ease; }
 .lec-card.s1 .lec-hl { background: rgba(253,224,71,0.22); color: #fef9c3; }
 .lec-card.s1 .lec-mark path { stroke-dashoffset: 0; }
-.lec-star { position: absolute; right: 12px; top: 84px; font-size: 24px; color: #fde047; opacity: 0; transform: scale(.3) rotate(-25deg); transition: all .45s ease; pointer-events: none; }
-.lec-card.s1 .lec-star { opacity: 1; transform: scale(1) rotate(8deg); }
 .lec-ko { font-size: 13px; color: #7dd3fc; margin-bottom: 8px; }
 .lec-card .ch-top { margin: 0 0 8px; }
 .lec-card .ch-ko { color: #7dd3fc; }
@@ -1023,7 +1021,7 @@
 
   <!-- TAB 1: Shadowing -->
   <section id="tab-shadow">
-    <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (2분 26초) ▶</button>
+    <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (2분 28초) ▶</button>
     <div class="player-bar">
       <div class="controls-row">
         <button class="mini-btn play-all" id="playAllBtn" type="button">▶ 전체 듣기</button>
@@ -2467,7 +2465,7 @@ const ALL_SEGS = {
   // EP.08 (逆さの希望 2話 재활용 — Muse 검증 캐시 타임코드)
   701: [0, 2], 702: [65.2, 69.2], 703: [74.7, 76], 704: [95.7, 98.5], 705: [98.7, 100],
   // EP.09 (逆さの希望 3話 — Gemini 받아쓰기 1차 타임코드)
-  801: [3.7, 7.2], 802: [7.7, 8.8], 803: [14.7, 18.2], 804: [72.7, 76.2], 805: [135.7, 139]
+  801: [3.7, 6.7], 802: [7.7, 9.3], 803: [15.2, 17.7], 804: [73.2, 75.2], 805: [136.7, 139]
 };
 
 const BASE_ALL_SEGS = JSON.parse(JSON.stringify(ALL_SEGS));
@@ -2783,8 +2781,8 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
       <div class="lec-ptop">
         <button class="lec-play" id="lecPlayBtn" type="button">▶</button>
         <div style="flex:1;min-width:0">
-          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (2:26)</div>
-          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">2:26</span></div>
+          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (2:28)</div>
+          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">2:28</span></div>
         </div>
       </div>
       <div class="lec-bar-wrap" id="lecBarWrap"><div class="lec-bar-bg"><div class="lec-bar-fill" id="lecBarFill"></div></div></div>
@@ -2804,7 +2802,6 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
     </div>
     <div class="lec-cards">
       <div class="lec-card" id="lecCard1">
-        <div class="lec-star">★</div>
         <div class="ch-top lec-expr-row"><span class="ch-main"><span class="ch-no">#1</span><span class="ch-expr">断れなくて</span></span><span class="ch-meta"><span class="lv-badge lv-n3">N3</span><span class="ch-ko">거절할 수 없어서</span></span></div>
         <div class="lec-head"><span class="lec-badge">POINT 1 · #1</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="1" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="1" type="button">강의 듣기 ▶</button></span></div>
         <div class="lec-jp"><ruby>先輩<rt>せんぱい</rt></ruby>に<ruby>飲<rt>の</rt></ruby>み<ruby>会<rt>かい</rt></ruby><ruby>誘<rt>さそ</rt></ruby>われて<span class="lec-hl"><ruby>断<rt>ことわ</rt></ruby>れなくて<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span>。</div>
@@ -2813,7 +2810,6 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
         <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b><ruby>誘<rt>さそ</rt></ruby>いを断れなくて</b><span>초대를 거절하지 못해서</span></div><div class="lec-exi"><b><ruby>言<rt>い</rt></ruby>えなくて</b><span>말하지 못해서</span></div></div>
       </div>
       <div class="lec-card" id="lecCard2">
-        <div class="lec-star">★</div>
         <div class="ch-top lec-expr-row"><span class="ch-main"><span class="ch-no">#4</span><span class="ch-expr">〜なくてよかった</span></span><span class="ch-meta"><span class="lv-badge lv-n4">N4</span><span class="ch-ko">~하지 않아서 다행이다</span></span></div>
         <div class="lec-head"><span class="lec-badge">POINT 2 · #4</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="2" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="2" type="button">강의 듣기 ▶</button></span></div>
         <div class="lec-jp"><ruby>通報<rt>つうほう</rt></ruby>され<span class="lec-hl">なくてよかった<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span>です。</div>
@@ -2830,8 +2826,8 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
 (function(){
   const SECS = [
     { idx: 0, start: 0.0, label: "인트로 · 오늘의 핵심 2가지" },
-    { idx: 1, start: 20.88, exAt: 68.93, label: "① 断れなくて (거절할 수 없어서)" },
-    { idx: 2, start: 84.94, exAt: 126.95, label: "② 〜なくてよかった (~하지 않아서 다행이다)" }
+    { idx: 1, start: 20.88, exAt: 69.34, label: "① 断れなくて (거절할 수 없어서)" },
+    { idx: 2, start: 85.76, exAt: 127.79, label: "② 〜なくてよかった (~하지 않아서 다행이다)" }
   ];
   const modal = document.getElementById("lecModal");
   const openBtn = document.getElementById("lecOpenBtn");
@@ -2876,7 +2872,7 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
   }
   modal.addEventListener("touchstart", cancelLecAutoClose, { passive: true });
   function update(){
-    const t = audio.currentTime || 0, dur = audio.duration || 145.52;
+    const t = audio.currentTime || 0, dur = audio.duration || 147.55;
     curEl.textContent = fmt(t); totEl.textContent = fmt(dur);
     fillEl.style.width = Math.min(100, (t/dur)*100) + "%";
     let act = SECS[0];
@@ -2915,11 +2911,11 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
   audio.addEventListener("loadedmetadata", update);
   barWrap.addEventListener("click", (e) => {
     const r = barWrap.getBoundingClientRect();
-    audio.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left)/r.width)) * (audio.duration || 145.52);
+    audio.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left)/r.width)) * (audio.duration || 147.55);
     update();
   });
   document.getElementById("lecBack5").addEventListener("click", () => { audio.currentTime = Math.max(0, (audio.currentTime||0)-5); update(); });
-  document.getElementById("lecFwd5").addEventListener("click", () => { audio.currentTime = Math.min(audio.duration||145.52, (audio.currentTime||0)+5); update(); });
+  document.getElementById("lecFwd5").addEventListener("click", () => { audio.currentTime = Math.min(audio.duration||147.55, (audio.currentTime||0)+5); update(); });
   document.querySelectorAll(".lec-cbtn[data-lecspd]").forEach(btn => btn.addEventListener("click", () => {
     document.querySelectorAll(".lec-cbtn[data-lecspd]").forEach(b => b.classList.remove("on"));
     btn.classList.add("on"); audio.playbackRate = parseFloat(btn.dataset.lecspd);
@@ -3051,20 +3047,6 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
       }
     }
   };
-  /* 별(★)은 문장(.lec-jp) 첫 줄 오른쪽에 오도록 */
-  function placeLecStars(){
-    var cards = document.querySelectorAll("#lecModal .lec-card");
-    for (var i=0;i<cards.length;i++){
-      var jp = cards[i].querySelector(".lec-jp"), st = cards[i].querySelector(".lec-star");
-      if (jp && st) st.style.top = Math.max(0, jp.offsetTop - 3) + "px";
-    }
-  }
-  window.addEventListener("resize", placeLecStars);
-  var lmEl = document.getElementById("lecModal");
-  if (lmEl && window.MutationObserver) {
-    new MutationObserver(function(){ if (lmEl.classList.contains("open")) placeLecStars(); }).observe(lmEl, {attributes:true, attributeFilter:["class"]});
-  }
-  placeLecStars();
 })();
 </script>
 </body>
